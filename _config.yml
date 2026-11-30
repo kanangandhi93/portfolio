@@ -4,6 +4,7 @@ markdown: kramdown
 
 include:
   - cases
+  - angular
   - .nojekyll
 
 collections:

@@ -1,0 +1,154 @@
+---
+layout: null
+---
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reactive Forms Validation | Angular Bug Fixing Case Study - Kanan Gandhi</title>
+  <meta name="description" content="Independent Technical Demonstration: Debugging and fixing Angular Reactive Forms cross-field and conditional validation issues.">
+  <meta name="keywords" content="Angular Bug Fixing, Angular Reactive Forms, Angular Debugging, TypeScript Problem Solving, Cross-Field Validation">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              dark: '#070a12',
+              card: '#0f1423',
+              cardHover: '#161c30',
+              border: '#1f293d',
+              accent: '#10b981',
+              cyan: '#06b6d4',
+              amber: '#f59e0b',
+              red: '#ef4444'
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#070a12] text-slate-300 font-sans antialiased selection:bg-emerald-500/30 selection:text-emerald-300 min-h-screen">
+
+  <header class="sticky top-0 z-40 bg-[#070a12]/90 backdrop-blur-md border-b border-[#1f293d]">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="../index.html#angular-bug-fixing" class="inline-flex items-center gap-2 text-xs font-mono text-emerald-400 hover:text-emerald-300 transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+        <span>Back to Angular Bug Fixing</span>
+      </a>
+      <div class="flex items-center space-x-3 text-xs font-mono">
+        <a href="reactive-forms-validation.md" class="text-cyan-400 hover:text-cyan-300 border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-1 rounded">
+          View Raw .md
+        </a>
+        <span class="hidden sm:inline text-slate-400">Author:</span>
+        <span class="hidden sm:inline text-white font-bold">Kanan Gandhi</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-8">
+
+    <div>
+      <div class="flex flex-wrap items-center gap-2.5 mb-4">
+        <span class="px-2.5 py-1 rounded text-xs font-mono font-bold border text-cyan-400 border-cyan-500/30 bg-cyan-500/10">
+          Independent Technical Demonstration
+        </span>
+        <span class="px-2.5 py-1 rounded text-xs font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+          Angular / Reactive Forms / TypeScript
+        </span>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight mb-4">
+        Debugging and Fixing Angular Reactive Forms Validation Issues
+      </h1>
+
+      <div class="p-3 bg-[#0f1423] rounded-xl border border-[#1f293d] font-mono text-xs text-slate-400 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="text-emerald-400 font-semibold">Focus:</span>
+          <span class="text-slate-200 ml-1.5">Cross-Field Validators, Dynamic Validators, Submit Error Visibility</span>
+        </div>
+        <span class="text-slate-500">Demo Case Study 02</span>
+      </div>
+    </div>
+
+    <section class="p-6 rounded-2xl bg-[#0f1423] border border-[#1f293d] space-y-3">
+      <h2 class="text-lg font-bold text-white">1. Problem Description</h2>
+      <ul class="space-y-2 text-sm text-slate-300 list-disc pl-5">
+        <li>Submitting a form without touching fields fails to reveal validation errors in the UI.</li>
+        <li>Updating <code class="text-cyan-400 font-mono">password</code> does not re-evaluate the <code class="text-cyan-400 font-mono">confirmPassword</code> mismatch state.</li>
+        <li>Toggling conditional fields (such as requiring <code class="text-cyan-400 font-mono">taxId</code> for business accounts) leaves <code class="text-cyan-400 font-mono">FormGroup</code> validity out of sync.</li>
+      </ul>
+    </section>
+
+    <section class="p-6 rounded-2xl bg-[#0f1423] border border-[#1f293d] space-y-3">
+      <h2 class="text-lg font-bold text-white">2. Root Cause</h2>
+      <ul class="space-y-2 text-sm text-slate-300 list-disc pl-5">
+        <li><strong>Missing <code class="text-cyan-400 font-mono">markAllAsTouched()</code>:</strong> Unvisited controls remain <code class="font-mono">untouched</code> on submit, hiding template error messages.</li>
+        <li><strong>Control-Level Validator Scope:</strong> A validator on <code class="text-cyan-400 font-mono">confirmPassword</code> alone does not re-run when <code class="text-cyan-400 font-mono">password</code> changes.</li>
+        <li><strong>Stale Validity After Dynamic Changes:</strong> Calling <code class="text-cyan-400 font-mono">setValidators()</code> or <code class="text-cyan-400 font-mono">clearValidators()</code> requires <code class="text-cyan-400 font-mono">updateValueAndValidity()</code> to recalculate status.</li>
+      </ul>
+    </section>
+
+    <section class="p-6 rounded-2xl bg-[#0f1423] border border-[#1f293d] space-y-3">
+      <h2 class="text-lg font-bold text-white">3. Technical Explanation &amp; Proposed Solution</h2>
+      <p class="text-sm text-slate-300 leading-relaxed">
+        Attach <code class="text-cyan-400 font-mono">passwordsMatchValidator</code> at the <code class="text-cyan-400 font-mono">FormGroup</code> level so changes to either password field re-evaluate the match condition. Subscribe to <code class="text-cyan-400 font-mono">accountType.valueChanges</code> with <code class="text-cyan-400 font-mono">takeUntilDestroyed()</code> to update <code class="text-cyan-400 font-mono">taxId</code> validators and immediately call <code class="text-cyan-400 font-mono">updateValueAndValidity()</code>. On submit, call <code class="text-cyan-400 font-mono">this.form.markAllAsTouched()</code> when invalid.
+      </p>
+    </section>
+
+    <section class="p-6 rounded-2xl bg-[#0f1423] border border-[#1f293d] space-y-4">
+      <h2 class="text-lg font-bold text-white">4. Code Example</h2>
+      <div>
+        <p class="text-xs font-mono text-emerald-400 mb-2">Cross-Field Validator &amp; Dynamic Validator Sync</p>
+        <pre class="p-4 rounded-xl bg-[#070a12] border border-[#1f293d] text-xs font-mono text-slate-200 overflow-x-auto leading-relaxed"><code>export const passwordsMatchValidator: ValidatorFn = (
+  group: AbstractControl
+): ValidationErrors | null =&gt; {
+  const password = group.get('password')?.value;
+  const confirmPassword = group.get('confirmPassword')?.value;
+  if (!password || !confirmPassword) return null;
+  return password === confirmPassword ? null : { passwordMismatch: true };
+};
+
+// Inside ngOnInit:
+this.form.controls.accountType.valueChanges
+  .pipe(takeUntilDestroyed(this.destroyRef))
+  .subscribe((type) =&gt; {
+    const taxIdControl = this.form.controls.taxId;
+    if (type === 'business') {
+      taxIdControl.setValidators([Validators.required]);
+    } else {
+      taxIdControl.clearValidators();
+      taxIdControl.setValue('', { emitEvent: false });
+    }
+    taxIdControl.updateValueAndValidity();
+  });</code></pre>
+      </div>
+      <p class="text-xs text-slate-400">
+        Full component code and Jasmine / <code class="text-cyan-400 font-mono">TestBed</code> unit test specification are available in <a href="reactive-forms-validation.md" class="text-cyan-400 hover:underline">angular/reactive-forms-validation.md</a>.
+      </p>
+    </section>
+
+    <section class="p-6 rounded-2xl bg-emerald-950/20 border border-emerald-900/40 space-y-2">
+      <h2 class="text-lg font-bold text-emerald-300">5. Expected Result</h2>
+      <ul class="space-y-1.5 text-sm text-emerald-200/90 list-disc pl-5">
+        <li>Submitting an invalid form immediately marks all controls as touched and reveals errors.</li>
+        <li>Cross-field password mismatch errors stay synchronized regardless of which field is edited.</li>
+        <li>Conditional <code class="font-mono">taxId</code> validation updates form validity immediately on account type change.</li>
+      </ul>
+    </section>
+
+  </main>
+
+</body>
+</html>

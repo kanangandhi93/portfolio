@@ -1,0 +1,145 @@
+---
+layout: null
+---
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RxJS Race Condition Prevention | Angular Bug Fixing Case Study - Kanan Gandhi</title>
+  <meta name="description" content="Independent Technical Demonstration: Preventing outdated API responses from overwriting newer search results in an Angular application using RxJS switchMap.">
+  <meta name="keywords" content="Angular Bug Fixing, RxJS Debugging, switchMap, Race Condition, Angular Developer, TypeScript Problem Solving">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              dark: '#070a12',
+              card: '#0f1423',
+              cardHover: '#161c30',
+              border: '#1f293d',
+              accent: '#10b981',
+              cyan: '#06b6d4',
+              amber: '#f59e0b',
+              red: '#ef4444'
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#070a12] text-slate-300 font-sans antialiased selection:bg-emerald-500/30 selection:text-emerald-300 min-h-screen">
+
+  <header class="sticky top-0 z-40 bg-[#070a12]/90 backdrop-blur-md border-b border-[#1f293d]">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="../index.html#angular-bug-fixing" class="inline-flex items-center gap-2 text-xs font-mono text-emerald-400 hover:text-emerald-300 transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+        <span>Back to Angular Bug Fixing</span>
+      </a>
+      <div class="flex items-center space-x-3 text-xs font-mono">
+        <a href="rxjs-race-condition.md" class="text-cyan-400 hover:text-cyan-300 border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-1 rounded">
+          View Raw .md
+        </a>
+        <span class="hidden sm:inline text-slate-400">Author:</span>
+        <span class="hidden sm:inline text-white font-bold">Kanan Gandhi</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-8">
+
+    <div>
+      <div class="flex flex-wrap items-center gap-2.5 mb-4">
+        <span class="px-2.5 py-1 rounded text-xs font-mono font-bold border text-cyan-400 border-cyan-500/30 bg-cyan-500/10">
+          Independent Technical Demonstration
+        </span>
+        <span class="px-2.5 py-1 rounded text-xs font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+          Angular / RxJS / HTTP
+        </span>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight mb-4">
+        Preventing Outdated API Responses from Overwriting Newer Search Results in Angular
+      </h1>
+
+      <div class="p-3 bg-[#0f1423] rounded-xl border border-[#1f293d] font-mono text-xs text-slate-400 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="text-emerald-400 font-semibold">Focus:</span>
+          <span class="text-slate-200 ml-1.5">RxJS switchMap, HttpClient Cancellation, Debounced Typeahead</span>
+        </div>
+        <span class="text-slate-500">Demo Case Study 01</span>
+      </div>
+    </div>
+
+    <section class="p-6 rounded-2xl bg-[#0f1423] border border-[#1f293d] space-y-3">
+      <h2 class="text-lg font-bold text-white">1. Problem Description</h2>
+      <p class="text-sm text-slate-300 leading-relaxed">
+        In an Angular search or typeahead component, users frequently type multiple characters in quick succession. When each input change triggers an HTTP <code class="text-cyan-400 font-mono">GET</code> request via <code class="text-cyan-400 font-mono">HttpClient</code> and subscribes directly to the response, slower responses from earlier queries can arrive <strong>after</strong> faster responses from later queries. As a result, the UI displays stale search results that do not match the current query in the input box.
+      </p>
+    </section>
+
+    <section class="p-6 rounded-2xl bg-[#0f1423] border border-[#1f293d] space-y-3">
+      <h2 class="text-lg font-bold text-white">2. Root Cause</h2>
+      <ul class="space-y-2 text-sm text-slate-300 list-disc pl-5">
+        <li><strong>Uncontrolled Concurrent Subscriptions:</strong> Calling <code class="text-cyan-400 font-mono">this.http.get(...)</code> inside an input handler and subscribing directly creates independent, concurrent HTTP requests.</li>
+        <li><strong>Non-Deterministic Network Latency:</strong> Network responses do not guarantee FIFO delivery. An earlier request for <code class="font-mono text-amber-300">"ang"</code> may take 800 ms while a later request for <code class="font-mono text-emerald-300">"angular"</code> takes 150 ms.</li>
+        <li><strong>Missing Cancellation Operator:</strong> Without <code class="text-cyan-400 font-mono">switchMap</code>, every in-flight request resolves and mutates component state in arrival order rather than emission order.</li>
+      </ul>
+    </section>
+
+    <section class="p-6 rounded-2xl bg-[#0f1423] border border-[#1f293d] space-y-3">
+      <h2 class="text-lg font-bold text-white">3. Technical Explanation &amp; Proposed Solution</h2>
+      <p class="text-sm text-slate-300 leading-relaxed">
+        Piping the <code class="text-cyan-400 font-mono">FormControl.valueChanges</code> stream through <code class="text-cyan-400 font-mono">debounceTime(300)</code>, <code class="text-cyan-400 font-mono">distinctUntilChanged()</code>, and <code class="text-cyan-400 font-mono">switchMap(...)</code> ensures that whenever a new query is emitted, RxJS unsubscribes from any previous in-flight <code class="text-cyan-400 font-mono">HttpClient</code> observable—automatically aborting the underlying HTTP request. Placing <code class="text-cyan-400 font-mono">catchError</code> on the inner observable keeps the outer input stream alive if an individual request fails.
+      </p>
+    </section>
+
+    <section class="p-6 rounded-2xl bg-[#0f1423] border border-[#1f293d] space-y-4">
+      <h2 class="text-lg font-bold text-white">4. Code Example</h2>
+      <div>
+        <p class="text-xs font-mono text-emerald-400 mb-2">Fixed Implementation (switchMap + catchError + async pipe)</p>
+        <pre class="p-4 rounded-xl bg-[#070a12] border border-[#1f293d] text-xs font-mono text-slate-200 overflow-x-auto leading-relaxed"><code>readonly results$: Observable&lt;SearchItem[]&gt; = this.searchControl.valueChanges.pipe(
+  startWith(this.searchControl.value),
+  debounceTime(300),
+  distinctUntilChanged(),
+  switchMap((term) =&gt; {
+    const trimmed = term.trim();
+    if (!trimmed) {
+      return of([]);
+    }
+    return this.http
+      .get&lt;SearchItem[]&gt;('/api/items', { params: { q: trimmed } })
+      .pipe(catchError(() =&gt; of([])));
+  })
+);</code></pre>
+      </div>
+      <p class="text-xs text-slate-400">
+        Full component code and <code class="text-cyan-400 font-mono">HttpTestingController</code> / <code class="text-cyan-400 font-mono">fakeAsync</code> unit test specification are available in <a href="rxjs-race-condition.md" class="text-cyan-400 hover:underline">angular/rxjs-race-condition.md</a>.
+      </p>
+    </section>
+
+    <section class="p-6 rounded-2xl bg-emerald-950/20 border border-emerald-900/40 space-y-2">
+      <h2 class="text-lg font-bold text-emerald-300">5. Expected Result</h2>
+      <ul class="space-y-1.5 text-sm text-emerald-200/90 list-disc pl-5">
+        <li>Previous in-flight HTTP requests are aborted when a newer search term is entered.</li>
+        <li>Stale API responses cannot overwrite newer search results in the UI.</li>
+        <li>Inner <code class="font-mono">catchError</code> prevents a single failed request from terminating the search stream.</li>
+        <li>The <code class="font-mono">async</code> pipe manages subscription cleanup on component destruction.</li>
+      </ul>
+    </section>
+
+  </main>
+
+</body>
+</html>
