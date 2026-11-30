@@ -6,16 +6,15 @@ layout: null
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kanan Gandhi | Web Application Security & QA Consultant</title>
-  <meta name="description" content="Portfolio of Kanan Gandhi - Web Application Security & QA Consultant specializing in offensive testing, API security, OWASP Top 10, and high-impact vulnerability research.">
-  <meta name="keywords" content="Security Consultant, Penetration Tester, QA Consultant, Burp Suite, API Security, OWASP, Bug Bounty, Kanan Gandhi, Angular Bug Fixing, Angular Developer, Angular Debugging, TypeScript Problem Solving, RxJS Debugging, Angular API Integration, Angular Reactive Forms">
-  
-  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <title>Kanan Gandhi | Application Security, QA Automation &amp; Angular Bug Fixing</title>
+  <meta name="description" content="Portfolio of Kanan Gandhi — Web Application Security &amp; VAPT, QA Automation with Playwright &amp; TypeScript, and Angular Bug Fixing &amp; Problem Solving.">
+  <meta name="keywords" content="Kanan Gandhi, Web Application Security, VAPT, Penetration Tester, QA Automation, Playwright, TypeScript, Angular Bug Fixing, RxJS Debugging, API Security, OWASP">
+  <link rel="canonical" href="https://kanangandhi93.github.io/portfolio/">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  
-  <!-- Tailwind CSS CDN -->
+
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -28,2417 +27,422 @@ layout: null
           },
           colors: {
             brand: {
-              dark: '#070a12',
-              card: '#0f1423',
-              cardHover: '#161c30',
-              border: '#1f293d',
-              borderHover: '#334155',
-              accent: '#10b981', // Emerald security green
-              accentGlow: 'rgba(16, 185, 129, 0.15)',
-              cyan: '#06b6d4',
-              crimson: '#ef4444',
-              amber: '#f59e0b'
+              bg: '#0B1120',
+              card: '#111C30',
+              surface: '#17243A',
+              blue: '#3B82F6',
+              text: '#F8FAFC',
+              muted: '#94A3B8',
+              success: '#22C55E',
+              border: '#26364D',
             }
-          },
-          boxShadow: {
-            'glow-emerald': '0 0 25px -5px rgba(16, 185, 129, 0.25)',
-            'glow-cyan': '0 0 25px -5px rgba(6, 182, 212, 0.25)',
           }
         }
       }
     }
   </script>
-
-  <style>
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar {
-      width: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #070a12;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #1f293d;
-      border-radius: 4px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #334155;
-    }
-
-    /* Subtle grid background */
-    .bg-grid-pattern {
-      background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-      background-size: 32px 32px;
-    }
-
-    .modal-backdrop-blur {
-      backdrop-filter: blur(8px);
-    }
-  </style>
+  <link rel="stylesheet" href="assets/css/theme.css">
 </head>
-<body class="bg-brand-dark text-slate-300 font-sans antialiased selection:bg-emerald-500/30 selection:text-emerald-300 relative min-h-screen">
+<body class="bg-brand-bg text-brand-text font-sans antialiased selection:bg-brand-blue/30 selection:text-white min-h-screen flex flex-col">
 
-  <!-- Background Ambience Glows -->
-  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
-    <div class="absolute -top-40 -left-40 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl"></div>
-    <div class="absolute top-1/3 -right-40 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl"></div>
-    <div class="absolute -bottom-40 left-1/3 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl"></div>
-    <div class="absolute inset-0 bg-grid-pattern opacity-40"></div>
-  </div>
+  <!-- Background Grid -->
+  <div class="fixed inset-0 pointer-events-none z-0 bg-grid-pattern opacity-40"></div>
 
   <div class="relative z-10 flex flex-col min-h-screen">
 
-    <!-- Header / Navbar -->
-    <header class="sticky top-0 z-40 bg-brand-dark/85 backdrop-blur-md border-b border-brand-border/70 transition-all duration-200">
+    <!-- Global Header / Navigation -->
+    <header class="sticky top-0 z-40 bg-brand-bg/90 backdrop-blur-md border-b border-brand-border">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-        
-        <!-- Logo / Name -->
-        <a href="#" class="flex items-center space-x-3 group">
-          <div class="w-9 h-9 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 group-hover:border-emerald-400 transition-colors">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-            </svg>
+        <a href="index.html" class="flex items-center gap-3 group">
+          <div class="w-9 h-9 rounded-lg bg-brand-card border border-brand-border flex items-center justify-center text-brand-blue group-hover:border-brand-blue transition-colors font-mono font-bold text-sm">
+            KG
           </div>
           <div>
-            <span class="font-bold text-white text-base tracking-tight group-hover:text-emerald-400 transition-colors">Kanan Gandhi</span>
-            <span class="block text-[11px] font-mono text-slate-400">Security & QA Consultant</span>
+            <span class="font-bold text-brand-text text-base tracking-tight group-hover:text-brand-blue transition-colors block leading-tight">Kanan Gandhi</span>
+            <span class="block text-[11px] font-mono text-brand-muted">Security • QA • Angular</span>
           </div>
         </a>
 
-        <!-- Desktop Navigation -->
-        <nav class="hidden lg:flex items-center space-x-5 xl:space-x-6 text-sm font-medium">
-          <a href="#projects" class="text-slate-300 hover:text-emerald-400 transition-colors flex items-center gap-1">
-            <span>🚀</span> Projects
-          </a>
-          <a href="#dashboard" class="text-slate-300 hover:text-emerald-400 transition-colors flex items-center gap-1">
-            <span>📊</span> Dashboard
-          </a>
-          <a href="#categories" class="text-slate-300 hover:text-emerald-400 transition-colors flex items-center gap-1">
-            <span>🧬</span> Categories
-          </a>
-          <a href="#cases" class="text-slate-300 hover:text-emerald-400 transition-colors flex items-center gap-1">
-            <span>🧪</span> Findings
-          </a>
-          <a href="#skills" class="text-slate-300 hover:text-emerald-400 transition-colors">Skills</a>
-          <a href="#angular-bug-fixing" class="text-slate-300 hover:text-cyan-400 transition-colors whitespace-nowrap">Angular Bug Fixing</a>
-          <a href="#about" class="text-slate-300 hover:text-emerald-400 transition-colors">About</a>
-          <a href="#contact" class="text-slate-300 hover:text-emerald-400 transition-colors">Contact</a>
+        <!-- Desktop Nav -->
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium" aria-label="Main Navigation">
+          <a href="index.html" class="text-brand-blue font-semibold">Home</a>
+
+          <!-- Services Dropdown -->
+          <div class="relative">
+            <button id="services-dropdown-btn" type="button" aria-expanded="false" aria-haspopup="true" class="inline-flex items-center gap-1 text-brand-muted hover:text-brand-text transition-colors py-1">
+              <span>Services</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div id="services-dropdown-menu" class="hidden absolute left-0 mt-2 w-60 rounded-xl bg-brand-card border border-brand-border shadow-xl py-2 z-50">
+              <a href="security/" class="block px-4 py-2.5 text-sm text-brand-text hover:bg-brand-surface transition-colors">
+                <span class="font-semibold block">Security &amp; VAPT</span>
+                <span class="text-xs text-brand-muted font-mono">Audit dashboard &amp; 10 findings</span>
+              </a>
+              <a href="qa/" class="block px-4 py-2.5 text-sm text-brand-text hover:bg-brand-surface transition-colors">
+                <span class="font-semibold block">QA Automation</span>
+                <span class="text-xs text-brand-muted font-mono">Playwright, TypeScript &amp; API QA</span>
+              </a>
+              <a href="angular/" class="block px-4 py-2.5 text-sm text-brand-text hover:bg-brand-surface transition-colors">
+                <span class="font-semibold block">Angular Bug Fixing</span>
+                <span class="text-xs text-brand-muted font-mono">RxJS, NgRx &amp; Reactive Forms</span>
+              </a>
+            </div>
+          </div>
+
+          <a href="projects/" class="text-brand-muted hover:text-brand-text transition-colors">Projects</a>
+          <a href="about/" class="text-brand-muted hover:text-brand-text transition-colors">About</a>
+          <a href="contact/" class="text-brand-muted hover:text-brand-text transition-colors">Contact</a>
         </nav>
 
-        <!-- Right Action Buttons -->
-        <div class="hidden sm:flex items-center space-x-2.5 flex-shrink-0">
-          <a href="Kanan_Gandhi_Security_Assessment_Report_2026.pdf" download="Kanan_Gandhi_Security_Assessment_Report_2026.pdf" class="hidden xl:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-bold bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 hover:bg-cyan-500/20 transition-all whitespace-nowrap">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-            <span>Report PDF</span>
+        <div class="hidden md:flex items-center gap-3">
+          <a href="Kanan_Gandhi_Security_Assessment_Report_2026.pdf" download="Kanan_Gandhi_Security_Assessment_Report_2026.pdf" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-brand-card border border-brand-border text-brand-muted hover:text-brand-text hover:border-brand-blue transition-colors">
+            Report PDF
           </a>
-          <a href="#contact" class="px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-emerald-500 hover:bg-emerald-400 text-brand-dark transition-colors duration-150 shadow-glow-emerald whitespace-nowrap">
+          <a href="contact/" class="px-4 py-2 rounded-lg text-xs font-semibold bg-brand-blue hover:bg-blue-500 text-white transition-colors">
             Get in Touch
           </a>
         </div>
 
-        <!-- Mobile / Tablet Menu Toggle Button -->
-        <button id="mobile-menu-btn" aria-label="Toggle menu" class="lg:hidden p-2 text-slate-400 hover:text-white focus:outline-none">
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle menu" aria-expanded="false" class="md:hidden p-2 text-brand-muted hover:text-brand-text">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
           </svg>
         </button>
       </div>
 
-      <div id="mobile-menu" class="hidden lg:hidden border-b border-brand-border bg-brand-dark/95 px-4 pt-2 pb-4 space-y-2">
-        <a href="#projects" class="block px-3 py-2 rounded-md text-base font-medium text-emerald-400 hover:bg-brand-card">🚀 Featured Projects</a>
-        <a href="#dashboard" class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:bg-brand-card hover:text-emerald-400">📊 Dashboard</a>
-        <a href="#categories" class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:bg-brand-card hover:text-emerald-400">🧬 Categories</a>
-        <a href="#cases" class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:bg-brand-card hover:text-emerald-400">🧪 Security Findings</a>
-        <a href="Kanan_Gandhi_Security_Assessment_Report_2026.pdf" download="Kanan_Gandhi_Security_Assessment_Report_2026.pdf" class="block px-3 py-2 rounded-md text-base font-medium text-cyan-400 hover:bg-brand-card">📄 Download Audit Report (PDF)</a>
-        <a href="#skills" class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:bg-brand-card hover:text-emerald-400">🛠 Skills & Stack</a>
-        <a href="#angular-bug-fixing" class="block px-3 py-2 rounded-md text-base font-medium text-cyan-400 hover:bg-brand-card">⚡ Angular Bug Fixing</a>
-        <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:bg-brand-card hover:text-emerald-400">👨‍💻 About</a>
-        <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:bg-brand-card hover:text-emerald-400">📬 Contact</a>
-        <div class="pt-2">
-          <a href="#contact" class="w-full block text-center py-2 text-sm font-semibold rounded-lg bg-emerald-500 text-brand-dark font-bold">
-            Get in Touch
-          </a>
-        </div>
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="hidden md:hidden border-t border-brand-border bg-brand-card px-4 py-3 space-y-1">
+        <a href="index.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-brand-blue bg-brand-surface">Home</a>
+        <div class="px-3 pt-2 pb-1 text-[11px] font-mono uppercase tracking-wider text-brand-muted">Services</div>
+        <a href="security/" class="block px-3 py-2 rounded-lg text-sm text-brand-text hover:bg-brand-surface">Security &amp; VAPT</a>
+        <a href="qa/" class="block px-3 py-2 rounded-lg text-sm text-brand-text hover:bg-brand-surface">QA Automation</a>
+        <a href="angular/" class="block px-3 py-2 rounded-lg text-sm text-brand-text hover:bg-brand-surface">Angular Bug Fixing</a>
+        <a href="projects/" class="block px-3 py-2 rounded-lg text-sm text-brand-text hover:bg-brand-surface">Projects</a>
+        <a href="about/" class="block px-3 py-2 rounded-lg text-sm text-brand-text hover:bg-brand-surface">About</a>
+        <a href="contact/" class="block px-3 py-2 rounded-lg text-sm text-brand-text hover:bg-brand-surface">Contact</a>
       </div>
     </header>
 
-    <!-- Main Content -->
     <main class="flex-grow">
-      
+
       <!-- HERO SECTION -->
-      <section id="hero" class="relative pt-16 pb-12 md:pt-24 md:pb-16 overflow-hidden">
+      <section class="py-16 md:py-24 border-b border-brand-border">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="max-w-3xl">
-            
-            <!-- Terminal-style pill -->
-            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-mono bg-brand-card border border-brand-border text-slate-300 mb-6">
-              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-              <span class="text-emerald-400 font-semibold">ROLE:</span>
-              <span>Web Application Security & QA Consultant</span>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono bg-brand-card border border-brand-border text-brand-muted mb-6">
+              <span class="w-2 h-2 rounded-full bg-brand-success"></span>
+              <span class="text-brand-text font-semibold">Kanan Gandhi</span>
+              <span>• Application Security, QA &amp; Angular</span>
             </div>
 
-            <!-- Main Heading -->
-            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.15] mb-6">
-              Securing complex web systems <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">before adversaries</span> exploit them.
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-brand-text tracking-tight leading-[1.12] mb-6">
+              Building, Testing &amp; Securing Web Applications.
             </h1>
 
-            <!-- Subtitle -->
-            <p class="text-lg sm:text-xl text-slate-300 font-light leading-relaxed mb-8">
-              Combining offensive penetration testing and systematic Quality Assurance to eliminate business logic flaws, broken access controls, and authentication vulnerabilities across modern web APIs.
+            <p class="text-lg sm:text-xl text-brand-muted leading-relaxed mb-8">
+              I help teams solve software problems through application security, QA automation and Angular development.
             </p>
 
-            <!-- CTA Buttons -->
-            <div class="flex flex-wrap items-center gap-4 mb-8">
-              <a href="Kanan_Gandhi_Security_Assessment_Report_2026.pdf" download="Kanan_Gandhi_Security_Assessment_Report_2026.pdf" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-brand-dark font-extrabold text-sm transition-all duration-200 shadow-glow-emerald group">
-                <svg class="w-4 h-4 transform group-hover:-translate-y-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                </svg>
-                <span>Download Client Report (PDF)</span>
+            <div class="flex flex-wrap items-center gap-4">
+              <a href="#services" class="px-6 py-3.5 rounded-xl bg-brand-blue hover:bg-blue-500 text-white font-semibold text-sm transition-colors">
+                Explore Services
               </a>
-
-              <a href="#projects" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-brand-card hover:bg-brand-cardHover border border-emerald-500/40 hover:border-emerald-400 text-emerald-300 hover:text-emerald-200 font-semibold text-sm transition-all duration-200">
-                <span>🚀</span>
-                <span>View Flagship Project</span>
+              <a href="projects/" class="px-6 py-3.5 rounded-xl bg-brand-card hover:bg-brand-surface border border-brand-border text-brand-text font-semibold text-sm transition-colors">
+                View Projects
               </a>
-
-              <a href="#contact" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-brand-card hover:bg-brand-cardHover border border-brand-border hover:border-slate-500 text-white font-semibold text-sm transition-all duration-200">
-                <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                </svg>
-                Contact / Hire Me
-              </a>
-
-              <a href="https://www.linkedin.com/in/kanan-gandhi-159449a2/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-brand-card hover:bg-brand-cardHover border border-brand-border hover:border-slate-500 text-white font-medium text-sm transition-all duration-200">
-                <svg class="w-4 h-4 text-sky-400" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-                </svg>
-                LinkedIn
-              </a>
-
-              <a href="https://github.com/kanangandhi93" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-3.5 rounded-xl bg-brand-card hover:bg-brand-cardHover border border-brand-border hover:border-slate-500 text-slate-300 font-mono text-sm transition-all duration-200">
-                <svg class="w-4 h-4 text-slate-300" fill="currentColor" viewBox="0 0 24 24">
-                  <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
-                </svg>
-                GitHub
+              <a href="security/#dashboard" class="px-5 py-3.5 rounded-xl bg-brand-card hover:bg-brand-surface border border-brand-border text-brand-muted hover:text-brand-text font-mono text-xs transition-colors">
+                Security Audit Dashboard →
               </a>
             </div>
-
           </div>
         </div>
       </section>
 
-      <!-- ============================================== -->
-      <!-- 📊 INTERACTIVE DASHBOARD SECTION (CLICKABLE) -->
-      <!-- ============================================== -->
-      <section id="dashboard" class="py-8 border-y border-brand-border/60 bg-brand-card/30">
+      <!-- A. THREE SERVICE CARDS -->
+      <section id="services" class="py-16 md:py-20 border-b border-brand-border bg-brand-card/30">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          
-          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-4 gap-2">
-            <div class="flex items-center gap-2">
-              <span class="text-xl">📊</span>
-              <h2 class="text-base font-bold text-white uppercase tracking-wider font-mono">
-                Audit Dashboard
-              </h2>
-              <span class="text-xs font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
-                Interactive Metrics
-              </span>
-            </div>
-            <p class="text-xs font-mono text-slate-400">
-              💡 <span class="text-slate-300">Click any metric below</span> to jump & filter reports
+          <div class="max-w-2xl mb-10">
+            <span class="text-xs font-mono uppercase tracking-wider text-brand-blue">01 // Services</span>
+            <h2 class="text-3xl font-bold text-brand-text mt-2">Three Focused Engineering Services</h2>
+            <p class="text-sm text-brand-muted mt-2">
+              Dedicated service pages with real evidence, technical case studies, and direct inquiry paths.
             </p>
           </div>
 
-          <!-- Clickable Dashboard Metric Cards -->
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            
-            <!-- Metric 1: Total Findings -->
-            <button onclick="applyFilter('all', true)" class="group p-4 bg-brand-card hover:bg-brand-cardHover rounded-xl border border-brand-border hover:border-emerald-500/60 transition-all text-left shadow-sm focus:outline-none focus:ring-1 focus:ring-emerald-400">
-              <div class="flex items-center justify-between">
-                <span class="text-xs text-slate-400 font-medium">Total Findings</span>
-                <span class="text-[10px] font-mono text-emerald-400 opacity-0 group-hover:opacity-100 transition-opacity">View All (10) →</span>
-              </div>
-              <span class="block text-3xl font-extrabold font-mono text-emerald-400 mt-1">10+</span>
-              <span class="text-[11px] font-mono text-slate-400 flex items-center gap-1 mt-1">
-                <span>Verified Exploits</span>
-              </span>
-            </button>
-
-            <!-- Metric 2: Critical Severity -->
-            <button onclick="applyFilter('severity-critical', true)" class="group p-4 bg-brand-card hover:bg-brand-cardHover rounded-xl border border-brand-border hover:border-red-500/60 transition-all text-left shadow-sm focus:outline-none focus:ring-1 focus:ring-red-400">
-              <div class="flex items-center justify-between">
-                <span class="text-xs text-slate-400 font-medium">Critical Severity</span>
-                <span class="text-[10px] font-mono text-red-400 opacity-0 group-hover:opacity-100 transition-opacity">Filter (2) →</span>
-              </div>
-              <span class="block text-3xl font-extrabold font-mono text-red-400 mt-1">2</span>
-              <span class="text-[11px] font-mono text-slate-400 flex items-center gap-1 mt-1">
-                <span>CVSS 9.3 & 9.1</span>
-              </span>
-            </button>
-
-            <!-- Metric 3: High Severity -->
-            <button onclick="applyFilter('severity-high', true)" class="group p-4 bg-brand-card hover:bg-brand-cardHover rounded-xl border border-brand-border hover:border-amber-500/60 transition-all text-left shadow-sm focus:outline-none focus:ring-1 focus:ring-amber-400">
-              <div class="flex items-center justify-between">
-                <span class="text-xs text-slate-400 font-medium">High Severity</span>
-                <span class="text-[10px] font-mono text-amber-400 opacity-0 group-hover:opacity-100 transition-opacity">Filter (5) →</span>
-              </div>
-              <span class="block text-3xl font-extrabold font-mono text-amber-400 mt-1">5</span>
-              <span class="text-[11px] font-mono text-slate-400 flex items-center gap-1 mt-1">
-                <span>BOLA, WAF Bypass, OAuth, GraphQL, Session</span>
-              </span>
-            </button>
-
-            <!-- Metric 4: Categories -->
-            <button onclick="scrollToElement('categories')" class="group p-4 bg-brand-card hover:bg-brand-cardHover rounded-xl border border-brand-border hover:border-cyan-500/60 transition-all text-left shadow-sm focus:outline-none focus:ring-1 focus:ring-cyan-400">
-              <div class="flex items-center justify-between">
-                <span class="text-xs text-slate-400 font-medium">Core Disciplines</span>
-                <span class="text-[10px] font-mono text-cyan-400 opacity-0 group-hover:opacity-100 transition-opacity">Browse (5) →</span>
-              </div>
-              <span class="block text-3xl font-extrabold font-mono text-cyan-400 mt-1">5</span>
-              <span class="text-[11px] font-mono text-slate-400 flex items-center gap-1 mt-1">
-                <span>API, Cloud, PKI, Auth, Logic</span>
-              </span>
-            </button>
-
-          </div>
-        </div>
-      </section>
-
-      <!-- ============================================== -->
-      <!-- 🧬 CATEGORIES SECTION (FULLY CLICKABLE)       -->
-      <!-- ============================================== -->
-      <section id="categories" class="py-16 md:py-20 border-b border-brand-border/50 bg-brand-dark/60">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          
-          <div class="flex flex-col md:flex-row md:items-end justify-between mb-10">
-            <div>
-              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md text-xs font-mono bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 mb-3">
-                <span>// CATEGORIES BROWSER</span>
-              </div>
-              <h2 class="text-3xl font-extrabold text-white tracking-tight flex items-center gap-2">
-                <span>🧬</span> Security & QA Categories
-              </h2>
-              <p class="text-slate-400 mt-2 max-w-xl text-sm">
-                Explore real findings organized by security disciplines. All target organizations and live tokens are completely anonymized & redacted.
-              </p>
-            </div>
-            
-            <div class="mt-4 md:mt-0">
-              <button onclick="applyFilter('all', true)" class="px-3.5 py-1.5 rounded-lg text-xs font-mono bg-brand-card border border-brand-border hover:border-emerald-400 text-slate-300 hover:text-white transition-all">
-                Reset to All Findings (10)
-              </button>
-            </div>
-          </div>
-
-          <!-- 5 Category Cards Grid -->
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-
-            <!-- Category 1: API Security -->
-            <div class="bg-brand-card rounded-2xl border border-brand-border hover:border-cyan-500/50 p-6 transition-all flex flex-col justify-between group">
-              <div>
-                <div class="flex items-center justify-between mb-3">
-                  <div class="flex items-center space-x-2">
-                    <span class="text-xl">🔗</span>
-                    <h3 class="text-lg font-bold text-white group-hover:text-cyan-400 transition-colors">API & Authorization</h3>
-                  </div>
-                  <span class="px-2.5 py-0.5 rounded text-xs font-mono bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
-                    2 Reports
-                  </span>
-                </div>
-                <p class="text-xs text-slate-400 mb-4 leading-relaxed">
-                  Broken Object Level Authorization (BOLA), client-controlled headers, and unrestricted GraphQL mutations in production backends.
-                </p>
-
-                <!-- Case inside this category -->
-                <div class="bg-brand-dark/80 rounded-xl p-3.5 border border-brand-border/60 mb-2 space-y-1.5">
-                  <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold text-slate-200">🔐 Supplier Insights BAC</span>
-                    <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/20 text-amber-400 font-bold">HIGH 8.5</span>
-                  </div>
-                  <p class="text-[11px] text-slate-400 font-mono">Target: Enterprise E-Commerce Platform</p>
-                  <div class="flex items-center gap-3 pt-1 text-xs font-mono">
-                    <button onclick="openCaseModal('case_ecommerce_bac')" class="text-emerald-400 hover:text-emerald-300">👉 Advisory</button>
-                    <a href="cases/broken-access-control.html" target="_blank" class="text-cyan-400 hover:text-cyan-300">📄 Markdown</a>
-                  </div>
-                </div>
-
-                <div class="bg-brand-dark/80 rounded-xl p-3.5 border border-brand-border/60 mb-4 space-y-1.5">
-                  <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold text-slate-200">⚡ Open GraphQL Registration</span>
-                    <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/20 text-amber-400 font-bold">HIGH 7.5</span>
-                  </div>
-                  <p class="text-[11px] text-slate-400 font-mono">Target: Pan-African Mobile Banking Platform</p>
-                  <div class="flex items-center gap-3 pt-1 text-xs font-mono">
-                    <button onclick="openCaseModal('case_fintech_graphql')" class="text-emerald-400 hover:text-emerald-300">👉 Advisory</button>
-                    <a href="cases/graphql-open-registration.html" target="_blank" class="text-cyan-400 hover:text-cyan-300">📄 Markdown</a>
-                  </div>
-                </div>
-              </div>
-
-              <button onclick="applyFilter('category-api', true)" class="w-full mt-2 py-2 px-3 rounded-lg text-xs font-mono bg-brand-dark hover:bg-cyan-950/40 text-cyan-400 border border-brand-border group-hover:border-cyan-500/40 transition-all flex items-center justify-center gap-1">
-                <span>Filter API Findings</span>
-                <span>→</span>
-              </button>
-            </div>
-
-            <!-- Category 2: Cloud & Infrastructure Security -->
-            <div class="bg-brand-card rounded-2xl border border-brand-border hover:border-red-500/50 p-6 transition-all flex flex-col justify-between group">
-              <div>
-                <div class="flex items-center justify-between mb-3">
-                  <div class="flex items-center space-x-2">
-                    <span class="text-xl">☁️</span>
-                    <h3 class="text-lg font-bold text-white group-hover:text-red-400 transition-colors">Cloud & Infrastructure</h3>
-                  </div>
-                  <span class="px-2.5 py-0.5 rounded text-xs font-mono bg-amber-500/10 text-amber-400 border border-amber-500/20">
-                    3 Reports
-                  </span>
-                </div>
-                <p class="text-xs text-slate-400 mb-4 leading-relaxed">
-                  Perimeter firewalls, WAF bypass, unmaintained EOL frameworks, S3/CORS exfiltration, and origin IP disclosures.
-                </p>
-
-                <!-- Cases inside this category -->
-                <div class="bg-brand-dark/80 rounded-xl p-3.5 border border-brand-border/60 mb-2 space-y-1.5">
-                  <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold text-slate-200">🛡️ Direct Origin WAF Bypass</span>
-                    <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/20 text-amber-400 font-bold">HIGH 7.5</span>
-                  </div>
-                  <p class="text-[11px] text-slate-400 font-mono">Target: Global Connected Vehicle & EV Enterprise</p>
-                  <div class="flex items-center gap-3 pt-1 text-xs font-mono">
-                    <button onclick="openCaseModal('case_automotive_waf')" class="text-emerald-400 hover:text-emerald-300">👉 Advisory</button>
-                    <a href="cases/waf-bypass-origin-disclosure.html" target="_blank" class="text-cyan-400 hover:text-cyan-300">📄 Page</a>
-                  </div>
-                </div>
-
-                <div class="bg-brand-dark/80 rounded-xl p-3.5 border border-brand-border/60 mb-2 space-y-1.5">
-                  <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold text-slate-200">📦 EOL Framework & Known CVEs</span>
-                    <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-500/20 text-sky-400 font-bold">P5 / CVSS 5.3</span>
-                  </div>
-                  <p class="text-[11px] text-slate-400 font-mono">Target: Major National Telecommunications Provider</p>
-                  <div class="flex items-center gap-3 pt-1 text-xs font-mono">
-                    <button onclick="openCaseModal('case_telecom_cocoon')" class="text-emerald-400 hover:text-emerald-300">👉 Advisory</button>
-                    <a href="cases/outdated-framework-known-cves.html" target="_blank" class="text-cyan-400 hover:text-cyan-300">📄 Page</a>
-                  </div>
-                </div>
-
-                <div class="bg-brand-dark/80 rounded-xl p-3.5 border border-brand-border/60 mb-4 space-y-1.5">
-                  <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold text-slate-200">🔐 File Storage Data Exposure</span>
-                    <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-red-500/20 text-red-400 font-bold">CRITICAL 9.1</span>
-                  </div>
-                  <p class="text-[11px] text-slate-400 font-mono">Target: International Ride-Hailing Platform</p>
-                  
-                  <div class="flex items-center gap-3 pt-2 border-t border-brand-border/40 text-xs font-mono">
-                    <button onclick="openCaseModal('case_ridehailing_storage')" class="text-emerald-400 hover:text-emerald-300">👉 Advisory</button>
-                    <a href="cases/cloud-storage-exfiltration.html" target="_blank" class="text-cyan-400 hover:text-cyan-300">📄 Markdown</a>
-                  </div>
-                </div>
-              </div>
-
-              <button onclick="applyFilter('category-cloud', true)" class="w-full mt-2 py-2 px-3 rounded-lg text-xs font-mono bg-brand-dark hover:bg-red-950/40 text-red-400 border border-brand-border group-hover:border-red-500/40 transition-all flex items-center justify-center gap-1">
-                <span>Filter Cloud & Infra Findings</span>
-                <span>→</span>
-              </button>
-            </div>
-
-            <!-- Category 3: PKI & Cryptography -->
-            <div class="bg-brand-card rounded-2xl border border-brand-border hover:border-red-500/50 p-6 transition-all flex flex-col justify-between group">
-              <div>
-                <div class="flex items-center justify-between mb-3">
-                  <div class="flex items-center space-x-2">
-                    <span class="text-xl">🛡️</span>
-                    <h3 class="text-lg font-bold text-white group-hover:text-red-400 transition-colors">PKI & Cryptography</h3>
-                  </div>
-                  <span class="px-2.5 py-0.5 rounded text-xs font-mono bg-red-500/10 text-red-400 border border-red-500/20">
-                    1 Report (Critical)
-                  </span>
-                </div>
-                <p class="text-xs text-slate-400 mb-4 leading-relaxed">
-                  Cryptographic trust architectures, X.509 certificate leaks in JWKS, Certificate Revocation Lists, and OCSP responders.
-                </p>
-
-                <!-- Case inside this category -->
-                <div class="bg-brand-dark/80 rounded-xl p-3.5 border border-brand-border/60 mb-4 space-y-1.5">
-                  <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold text-slate-200">🔐 Internal PKI Trust Exposure</span>
-                    <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-red-500/20 text-red-400 font-bold">CRITICAL 9.3</span>
-                  </div>
-                  <p class="text-[11px] text-slate-400 font-mono">Target: Multinational Retail Conglomerate</p>
-                  <p class="text-[11px] text-slate-400 font-mono">Vulnerability: JWKS x5c CA Chain Leak</p>
-                  
-                  <div class="flex items-center gap-3 pt-2 border-t border-brand-border/40 text-xs font-mono">
-                    <button onclick="openCaseModal('case_retail_pki')" class="text-emerald-400 hover:text-emerald-300">👉 Advisory</button>
-                    <a href="cases/pki-infrastructure-exposure.html" target="_blank" class="text-cyan-400 hover:text-cyan-300">📄 Markdown</a>
-                  </div>
-                </div>
-              </div>
-
-              <button onclick="applyFilter('category-pki', true)" class="w-full mt-2 py-2 px-3 rounded-lg text-xs font-mono bg-brand-dark hover:bg-red-950/40 text-red-400 border border-brand-border group-hover:border-red-500/40 transition-all flex items-center justify-center gap-1">
-                <span>Filter PKI Findings</span>
-                <span>→</span>
-              </button>
-            </div>
-
-            <!-- Category 4: Authentication & Secrets -->
-            <div class="bg-brand-card rounded-2xl border border-brand-border hover:border-purple-500/50 p-6 transition-all flex flex-col justify-between group">
-              <div>
-                <div class="flex items-center justify-between mb-3">
-                  <div class="flex items-center space-x-2">
-                    <span class="text-xl">🔑</span>
-                    <h3 class="text-lg font-bold text-white group-hover:text-purple-400 transition-colors">Authentication & Secrets</h3>
-                  </div>
-                  <span class="px-2.5 py-0.5 rounded text-xs font-mono bg-purple-500/10 text-purple-400 border border-purple-500/20">
-                    2 Reports
-                  </span>
-                </div>
-                <p class="text-xs text-slate-400 mb-4 leading-relaxed">
-                  OAuth 2.0 secrets in SPA bundles, cleartext HTTP credential transmission, SiteMinder SSO architecture, and transport security.
-                </p>
-
-                <!-- Case 1 inside this category -->
-                <div class="bg-brand-dark/80 rounded-xl p-3.5 border border-brand-border/60 mb-2 space-y-1.5">
-                  <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold text-slate-200">🔐 Hardcoded OAuth2 Credentials</span>
-                    <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/20 text-amber-400 font-bold">HIGH 8.2</span>
-                  </div>
-                  <p class="text-[11px] text-slate-400 font-mono">Target: Global Hospitality Management System</p>
-                  
-                  <div class="flex items-center gap-3 pt-1 text-xs font-mono">
-                    <button onclick="openCaseModal('case_hospitality_oauth')" class="text-emerald-400 hover:text-emerald-300">👉 Advisory</button>
-                    <a href="cases/oauth-secrets.html" target="_blank" class="text-cyan-400 hover:text-cyan-300">📄 Markdown</a>
-                  </div>
-                </div>
-
-                <!-- Case 2 inside this category -->
-                <div class="bg-brand-dark/80 rounded-xl p-3.5 border border-brand-border/60 mb-4 space-y-1.5">
-                  <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold text-slate-200">🔓 Cleartext HTTP Login Action</span>
-                    <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-yellow-500/20 text-yellow-400 font-bold">P4 / CVSS 6.5</span>
-                  </div>
-                  <p class="text-[11px] text-slate-400 font-mono">Target: National Mobile & Telecom Carrier</p>
-                  
-                  <div class="flex items-center gap-3 pt-1 text-xs font-mono">
-                    <button onclick="openCaseModal('case_telecom_http_login')" class="text-emerald-400 hover:text-emerald-300">👉 Advisory</button>
-                    <a href="cases/plaintext-login-siteminder-exposure.html" target="_blank" class="text-cyan-400 hover:text-cyan-300">📄 Page</a>
-                  </div>
-                </div>
-              </div>
-
-              <button onclick="applyFilter('category-auth', true)" class="w-full mt-2 py-2 px-3 rounded-lg text-xs font-mono bg-brand-dark hover:bg-purple-950/40 text-purple-400 border border-brand-border group-hover:border-purple-500/40 transition-all flex items-center justify-center gap-1">
-                <span>Filter Auth Findings</span>
-                <span>→</span>
-              </button>
-            </div>
-
-            <!-- Category 5: Session & Business Logic -->
-            <div class="bg-brand-card rounded-2xl border border-brand-border hover:border-emerald-500/50 p-6 transition-all flex flex-col justify-between group">
-              <div>
-                <div class="flex items-center justify-between mb-3">
-                  <div class="flex items-center space-x-2">
-                    <span class="text-xl">⏱️</span>
-                    <h3 class="text-lg font-bold text-white group-hover:text-emerald-400 transition-colors">Session & Integrity QA</h3>
-                  </div>
-                  <span class="px-2.5 py-0.5 rounded text-xs font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                    2 Reports
-                  </span>
-                </div>
-                <p class="text-xs text-slate-400 mb-4 leading-relaxed">
-                  Session replay, dynamic account switching via session overwrite, context binding failures, and token lifecycle integrity.
-                </p>
-
-                <!-- Cases inside this category -->
-                <div class="bg-brand-dark/80 rounded-xl p-3.5 border border-brand-border/60 mb-2 space-y-1.5">
-                  <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold text-slate-200">⚖️ Terms Acceptance Bypass</span>
-                    <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-500/20 text-sky-400 font-bold">LOW / COMPLIANCE</span>
-                  </div>
-                  <p class="text-[11px] text-slate-400 font-mono">Target: EdTech & Online Learning Platform</p>
-                  <p class="text-[11px] text-slate-400 font-mono">Scope: POST /api/users/register/</p>
-                  <div class="flex items-center gap-3 pt-1 text-xs font-mono">
-                    <button onclick="openCaseModal('case_edtech_terms')" class="text-emerald-400 hover:text-emerald-300">👉 Advisory</button>
-                    <a href="cases/terms-acceptance-validation.html" target="_blank" class="text-cyan-400 hover:text-cyan-300">📄 Markdown</a>
-                  </div>
-                </div>
-
-                <div class="bg-brand-dark/80 rounded-xl p-3.5 border border-brand-border/60 mb-4 space-y-1.5">
-                  <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold text-slate-200">🔐 Session Replay & Overwrite</span>
-                    <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/20 text-amber-400 font-bold">HIGH 8.0</span>
-                  </div>
-                  <p class="text-[11px] text-slate-400 font-mono">Target: Healthcare & Genetics Platform</p>
-                  <p class="text-[11px] text-slate-400 font-mono">Scope: Session Cookie Integrity & Binding</p>
-                  
-                  <div class="flex items-center gap-3 pt-2 border-t border-brand-border/40 text-xs font-mono">
-                    <button onclick="openCaseModal('case_healthcare_session')" class="text-emerald-400 hover:text-emerald-300">👉 Advisory</button>
-                    <a href="cases/session-integrity.html" target="_blank" class="text-cyan-400 hover:text-cyan-300">📄 Markdown</a>
-                  </div>
-                </div>
-              </div>
-
-              <button onclick="applyFilter('category-logic', true)" class="w-full mt-2 py-2 px-3 rounded-lg text-xs font-mono bg-brand-dark hover:bg-emerald-950/40 text-emerald-400 border border-brand-border group-hover:border-emerald-500/40 transition-all flex items-center justify-center gap-1">
-                <span>Filter Session Findings</span>
-                <span>→</span>
-              </button>
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-      <!-- ============================================== -->
-      <!-- 🧪 SECURITY CASE STUDIES SECTION (CLICKABLE)   -->
-      <!-- ============================================== -->
-      <section id="cases" class="py-16 md:py-24 border-b border-brand-border/50">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          
-          <div class="flex flex-col md:flex-row md:items-end justify-between mb-8">
-            <div>
-              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md text-xs font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 mb-3">
-                <span>// 02. EVIDENCE & AUDITS</span>
-              </div>
-              <h2 class="text-3xl font-extrabold text-white tracking-tight flex items-center gap-2">
-                <span>🧪</span> Security Case Studies & Findings
-              </h2>
-              <p class="text-slate-400 mt-2 max-w-xl text-sm">
-                Real-world high-impact discoveries. All sensitive client names, production URLs, and credentials have been strictly sanitized and redacted.
-              </p>
-            </div>
-            
-            <div id="findings-count" class="mt-4 md:mt-0 font-mono text-xs text-slate-400">
-              Showing <span id="visible-count" class="text-emerald-400 font-bold">10</span> of 10 Findings
-            </div>
-          </div>
-
-          <!-- Interactive Filters & Search Toolbar -->
-          <div class="bg-brand-card/90 border border-brand-border rounded-2xl p-4 mb-8 space-y-4">
-            
-            <!-- Category Filter Tabs -->
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="text-xs font-mono text-slate-400 mr-2 flex items-center gap-1">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/>
-                </svg>
-                Filter:
-              </span>
-
-              <button onclick="applyFilter('all')" data-filter="all" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-all bg-emerald-500 text-brand-dark font-bold shadow-sm">
-                All (10)
-              </button>
-
-              <button onclick="applyFilter('category-api')" data-filter="category-api" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-all bg-brand-dark hover:bg-slate-800 text-slate-300 border border-brand-border">
-                🔗 API & GraphQL
-              </button>
-
-              <button onclick="applyFilter('category-cloud')" data-filter="category-cloud" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-all bg-brand-dark hover:bg-slate-800 text-slate-300 border border-brand-border">
-                ☁️ Cloud & Storage
-              </button>
-
-              <button onclick="applyFilter('category-pki')" data-filter="category-pki" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-all bg-brand-dark hover:bg-slate-800 text-slate-300 border border-brand-border">
-                🛡️ PKI & Crypto
-              </button>
-
-              <button onclick="applyFilter('category-auth')" data-filter="category-auth" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-all bg-brand-dark hover:bg-slate-800 text-slate-300 border border-brand-border">
-                🔑 OAuth & Secrets
-              </button>
-
-              <button onclick="applyFilter('category-logic')" data-filter="category-logic" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-all bg-brand-dark hover:bg-slate-800 text-slate-300 border border-brand-border">
-                ⏱️ Session & Integrity
-              </button>
-
-              <button onclick="applyFilter('severity-critical')" data-filter="severity-critical" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-all bg-brand-dark hover:bg-slate-800 text-red-400 border border-brand-border">
-                🔴 Critical (2)
-              </button>
-
-              <button onclick="applyFilter('severity-low')" data-filter="severity-low" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-all bg-brand-dark hover:bg-slate-800 text-sky-400 border border-brand-border">
-                🔵 Low / P5 (2)
-              </button>
-
-              <button onclick="applyFilter('severity-medium')" data-filter="severity-medium" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-all bg-brand-dark hover:bg-slate-800 text-yellow-400 border border-brand-border">
-                🟡 Medium / P4 (1)
-              </button>
-              <button onclick="applyFilter('severity-high')" data-filter="severity-high" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-all bg-brand-dark hover:bg-slate-800 text-amber-400 border border-brand-border">
-                🟠 High (5)
-              </button>
-            </div>
-
-            <!-- Live Keyword Search Bar -->
-            <div class="relative">
-              <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-                </svg>
-              </div>
-              <input 
-                type="text" 
-                id="search-input" 
-                oninput="searchCases(this.value)"
-                placeholder="Search findings by keyword, tool or attack vector (e.g. BOLA, OAuth, S3, PKI, GraphQL, Session)..." 
-                class="w-full bg-brand-dark text-slate-200 pl-10 pr-4 py-2 rounded-xl border border-brand-border focus:border-emerald-400 focus:outline-none text-xs font-mono placeholder-slate-500"
-              />
-            </div>
-
-          </div>
-
-          <!-- Real Findings Grid -->
-          <div id="cases-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-
-            <!-- Finding 1: Enterprise E-Commerce Platform -->
-            <div 
-              data-category="category-api" 
-              data-severity="severity-high"
-              data-tags="bola idor api security supplier header access control burp postman"
-              class="case-card bg-brand-card rounded-2xl border border-brand-border p-6 hover:border-emerald-500/60 hover:bg-brand-cardHover transition-all duration-200 flex flex-col justify-between group cursor-pointer relative"
-              onclick="handleCardClick(event, 'case_ecommerce_bac')"
-            >
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Service 1: Security & VAPT -->
+            <div class="p-6 rounded-2xl bg-brand-card border border-brand-border hover:border-brand-blue transition-colors flex flex-col justify-between">
               <div>
                 <div class="flex items-center justify-between mb-4">
-                  <button onclick="event.stopPropagation(); applyFilter('severity-high', true);" class="px-2.5 py-1 rounded-md text-xs font-mono font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30 hover:bg-amber-500/25 transition-colors">
-                    HIGH (CVSS 8.5)
-                  </button>
-                  <button onclick="event.stopPropagation(); applyFilter('category-api', true);" class="text-xs font-mono text-cyan-400 hover:underline">
-                    API Security / BOLA
-                  </button>
-                </div>
-                
-                <h3 class="text-lg font-bold text-white group-hover:text-emerald-400 transition-colors mb-2">
-                  Broken Access Control in Supplier Insights API
-                </h3>
-
-                <p class="text-xs text-slate-400 font-mono mb-2">
-                  Target: <span class="text-slate-200">Enterprise E-Commerce Platform</span>
-                </p>
-
-                <p class="text-sm text-slate-300 leading-relaxed mb-4">
-                  Authorization relied entirely on client-controlled HTTP header (<code class="text-emerald-300 font-mono">Supplier-Id</code>). Modifying this header allowed authenticated users to access confidential sales metrics and insights of arbitrary suppliers.
-                </p>
-
-                <div class="space-y-1.5 mb-4 bg-brand-dark/70 rounded-xl p-3 border border-brand-border/60 font-mono text-xs">
-                  <div class="flex items-center text-slate-400">
-                    <span class="text-red-400 mr-2 font-semibold">Flaw:</span>
-                    <span class="text-slate-200">Header-Based BOLA / IDOR</span>
-                  </div>
-                  <div class="flex items-center text-slate-400">
-                    <span class="text-cyan-400 mr-2 font-semibold">Scope:</span>
-                    <span class="text-slate-300">POST /api/insights/dashboard</span>
-                  </div>
-                  <div class="flex items-center text-slate-400">
-                    <span class="text-emerald-400 mr-2 font-semibold">Fix:</span>
-                    <span class="text-slate-300">Server-Side Session Binding</span>
-                  </div>
-                </div>
-
-                <div class="flex flex-wrap gap-1.5 mb-6">
-                  <button onclick="event.stopPropagation(); searchCases('BOLA')" class="px-2 py-0.5 rounded text-[11px] font-mono bg-brand-border/40 hover:bg-emerald-500/20 text-slate-300 hover:text-emerald-300">#BOLA</button>
-                  <button onclick="event.stopPropagation(); searchCases('API Security')" class="px-2 py-0.5 rounded text-[11px] font-mono bg-brand-border/40 hover:bg-emerald-500/20 text-slate-300 hover:text-emerald-300">#API</button>
-                  <button onclick="event.stopPropagation(); searchCases('Burp Suite')" class="px-2 py-0.5 rounded text-[11px] font-mono bg-brand-border/40 hover:bg-emerald-500/20 text-slate-300 hover:text-emerald-300">#Burp Suite</button>
-                </div>
-              </div>
-
-              <div class="pt-3 border-t border-brand-border flex items-center justify-between text-xs font-mono">
-                <button onclick="event.stopPropagation(); openCaseModal('case_ecommerce_bac')" class="text-emerald-400 hover:text-emerald-300 font-semibold flex items-center gap-1">
-                  <span>👉 Open Advisory</span>
-                  <svg class="w-4 h-4 ml-0.5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-                </button>
-                <a href="cases/broken-access-control.html" target="_blank" onclick="event.stopPropagation()" class="text-slate-400 hover:text-cyan-400 flex items-center gap-1">
-                  <span>📄 Markdown</span>
-                </a>
-              </div>
-            </div>
-
-            <!-- Finding 2: International Ride-Hailing Platform -->
-            <div 
-              data-category="category-cloud" 
-              data-severity="severity-critical"
-              data-tags="cloud storage s3 cors idor pii data exfiltration uuidv7 ride-hailing"
-              class="case-card bg-brand-card rounded-2xl border border-brand-border p-6 hover:border-emerald-500/60 hover:bg-brand-cardHover transition-all duration-200 flex flex-col justify-between group cursor-pointer relative"
-              onclick="handleCardClick(event, 'case_ridehailing_storage')"
-            >
-              <div>
-                <div class="flex items-center justify-between mb-4">
-                  <button onclick="event.stopPropagation(); applyFilter('severity-critical', true);" class="px-2.5 py-1 rounded-md text-xs font-mono font-bold bg-red-500/15 text-red-400 border border-red-500/30 hover:bg-red-500/25 transition-colors">
-                    CRITICAL (CVSS 9.1)
-                  </button>
-                  <button onclick="event.stopPropagation(); applyFilter('category-cloud', true);" class="text-xs font-mono text-cyan-400 hover:underline">
-                    Cloud & Storage Security
-                  </button>
-                </div>
-                
-                <h3 class="text-lg font-bold text-white group-hover:text-emerald-400 transition-colors mb-2">
-                  File Storage API Complete Data Exposure
-                </h3>
-
-                <p class="text-xs text-slate-400 font-mono mb-2">
-                  Target: <span class="text-slate-200">International Ride-Hailing Platform</span>
-                </p>
-
-                <p class="text-sm text-slate-300 leading-relaxed mb-4">
-                  Combined missing authentication on file read operations with a CORS wildcard (<code class="text-emerald-300 font-mono">*</code>), enabling zero-interaction cross-origin exfiltration of KYC identity documents and driver licenses.
-                </p>
-
-                <div class="space-y-1.5 mb-4 bg-brand-dark/70 rounded-xl p-3 border border-brand-border/60 font-mono text-xs">
-                  <div class="flex items-center text-slate-400">
-                    <span class="text-red-400 mr-2 font-semibold">Flaw:</span>
-                    <span class="text-slate-200">Unauthenticated IDOR + CORS Wildcard</span>
-                  </div>
-                  <div class="flex items-center text-slate-400">
-                    <span class="text-cyan-400 mr-2 font-semibold">Scope:</span>
-                    <span class="text-slate-300">GET /api/v1/files/{uuid}</span>
-                  </div>
-                  <div class="flex items-center text-slate-400">
-                    <span class="text-emerald-400 mr-2 font-semibold">Fix:</span>
-                    <span class="text-slate-300">Strict Auth + Pre-Signed URLs</span>
-                  </div>
-                </div>
-
-                <div class="flex flex-wrap gap-1.5 mb-6">
-                  <button onclick="event.stopPropagation(); searchCases('Cloud')" class="px-2 py-0.5 rounded text-[11px] font-mono bg-brand-border/40 hover:bg-emerald-500/20 text-slate-300 hover:text-emerald-300">#Cloud</button>
-                  <button onclick="event.stopPropagation(); searchCases('CORS')" class="px-2 py-0.5 rounded text-[11px] font-mono bg-brand-border/40 hover:bg-emerald-500/20 text-slate-300 hover:text-emerald-300">#CORS</button>
-                  <button onclick="event.stopPropagation(); searchCases('IDOR')" class="px-2 py-0.5 rounded text-[11px] font-mono bg-brand-border/40 hover:bg-emerald-500/20 text-slate-300 hover:text-emerald-300">#IDOR</button>
-                </div>
-              </div>
-
-              <div class="pt-3 border-t border-brand-border flex items-center justify-between text-xs font-mono">
-                <button onclick="event.stopPropagation(); openCaseModal('case_ridehailing_storage')" class="text-emerald-400 hover:text-emerald-300 font-semibold flex items-center gap-1">
-                  <span>👉 Open Advisory</span>
-                  <svg class="w-4 h-4 ml-0.5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-                </button>
-                <a href="cases/cloud-storage-exfiltration.html" target="_blank" onclick="event.stopPropagation()" class="text-slate-400 hover:text-cyan-400 flex items-center gap-1">
-                  <span>📄 Markdown</span>
-                </a>
-              </div>
-            </div>
-
-            <!-- Finding 3: Multinational Retail Conglomerate -->
-            <div 
-              data-category="category-pki" 
-              data-severity="severity-critical"
-              data-tags="pki crypto jwks x509 crl ocsp certificates retail retail reconnaissance"
-              class="case-card bg-brand-card rounded-2xl border border-brand-border p-6 hover:border-emerald-500/60 hover:bg-brand-cardHover transition-all duration-200 flex flex-col justify-between group cursor-pointer relative"
-              onclick="handleCardClick(event, 'case_retail_pki')"
-            >
-              <div>
-                <div class="flex items-center justify-between mb-4">
-                  <button onclick="event.stopPropagation(); applyFilter('severity-critical', true);" class="px-2.5 py-1 rounded-md text-xs font-mono font-bold bg-red-500/15 text-red-400 border border-red-500/30 hover:bg-red-500/25 transition-colors">
-                    CRITICAL (CVSS 9.3)
-                  </button>
-                  <button onclick="event.stopPropagation(); applyFilter('category-pki', true);" class="text-xs font-mono text-cyan-400 hover:underline">
-                    PKI & Cryptography
-                  </button>
-                </div>
-                
-                <h3 class="text-lg font-bold text-white group-hover:text-emerald-400 transition-colors mb-2">
-                  Public Exposure of Internal PKI Trust Chain
-                </h3>
-
-                <p class="text-xs text-slate-400 font-mono mb-2">
-                  Target: <span class="text-slate-200">Multinational Retail Conglomerate</span>
-                </p>
-
-                <p class="text-sm text-slate-300 leading-relaxed mb-4">
-                  JWKS <code class="text-emerald-300 font-mono">x5c</code> parameter exposed internal Certificate Authority URLs. Root CA, Sub CA, 15KB CRL, and active OCSP responders were publicly accessible, revealing internal hostnames and JWT keys.
-                </p>
-
-                <div class="space-y-1.5 mb-4 bg-brand-dark/70 rounded-xl p-3 border border-brand-border/60 font-mono text-xs">
-                  <div class="flex items-center text-slate-400">
-                    <span class="text-red-400 mr-2 font-semibold">Flaw:</span>
-                    <span class="text-slate-200">Public Internal PKI Trust Chain</span>
-                  </div>
-                  <div class="flex items-center text-slate-400">
-                    <span class="text-cyan-400 mr-2 font-semibold">Scope:</span>
-                    <span class="text-slate-300">JWKS URI + Public PKI Endpoints</span>
-                  </div>
-                  <div class="flex items-center text-slate-400">
-                    <span class="text-emerald-400 mr-2 font-semibold">Fix:</span>
-                    <span class="text-slate-300">Remove x5c + Firewall PKI Server</span>
-                  </div>
-                </div>
-
-                <div class="flex flex-wrap gap-1.5 mb-6">
-                  <button onclick="event.stopPropagation(); searchCases('PKI')" class="px-2 py-0.5 rounded text-[11px] font-mono bg-brand-border/40 hover:bg-emerald-500/20 text-slate-300 hover:text-emerald-300">#PKI</button>
-                  <button onclick="event.stopPropagation(); searchCases('JWKS')" class="px-2 py-0.5 rounded text-[11px] font-mono bg-brand-border/40 hover:bg-emerald-500/20 text-slate-300 hover:text-emerald-300">#JWKS</button>
-                  <button onclick="event.stopPropagation(); searchCases('Crypto')" class="px-2 py-0.5 rounded text-[11px] font-mono bg-brand-border/40 hover:bg-emerald-500/20 text-slate-300 hover:text-emerald-300">#Crypto</button>
-                </div>
-              </div>
-
-              <div class="pt-3 border-t border-brand-border flex items-center justify-between text-xs font-mono">
-                <button onclick="event.stopPropagation(); openCaseModal('case_retail_pki')" class="text-emerald-400 hover:text-emerald-300 font-semibold flex items-center gap-1">
-                  <span>👉 Open Advisory</span>
-                  <svg class="w-4 h-4 ml-0.5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-                </button>
-                <a href="cases/pki-infrastructure-exposure.html" target="_blank" onclick="event.stopPropagation()" class="text-slate-400 hover:text-cyan-400 flex items-center gap-1">
-                  <span>📄 Markdown</span>
-                </a>
-              </div>
-            </div>
-
-            <!-- Finding 4: Global Hospitality System -->
-            <div 
-              data-category="category-auth" 
-              data-severity="severity-high"
-              data-tags="oauth secrets leak javascript bundle pkce hospitality credentials token"
-              class="case-card bg-brand-card rounded-2xl border border-brand-border p-6 hover:border-emerald-500/60 hover:bg-brand-cardHover transition-all duration-200 flex flex-col justify-between group cursor-pointer relative"
-              onclick="handleCardClick(event, 'case_hospitality_oauth')"
-            >
-              <div>
-                <div class="flex items-center justify-between mb-4">
-                  <button onclick="event.stopPropagation(); applyFilter('severity-high', true);" class="px-2.5 py-1 rounded-md text-xs font-mono font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30 hover:bg-amber-500/25 transition-colors">
-                    HIGH (CVSS 8.2)
-                  </button>
-                  <button onclick="event.stopPropagation(); applyFilter('category-auth', true);" class="text-xs font-mono text-cyan-400 hover:underline">
-                    Authentication & Secrets
-                  </button>
-                </div>
-                
-                <h3 class="text-lg font-bold text-white group-hover:text-emerald-400 transition-colors mb-2">
-                  Hardcoded OAuth2 Client Credentials in SPA
-                </h3>
-
-                <p class="text-xs text-slate-400 font-mono mb-2">
-                  Target: <span class="text-slate-200">Global Hospitality System</span>
-                </p>
-
-                <p class="text-sm text-slate-300 leading-relaxed mb-4">
-                  Production/UAT React single-page app bundle exposed confidential OAuth2 <code class="text-emerald-300 font-mono">client_secret</code> and gateway endpoints, enabling unauthorized token exchange and internal API access.
-                </p>
-
-                <div class="space-y-1.5 mb-4 bg-brand-dark/70 rounded-xl p-3 border border-brand-border/60 font-mono text-xs">
-                  <div class="flex items-center text-slate-400">
-                    <span class="text-red-400 mr-2 font-semibold">Flaw:</span>
-                    <span class="text-slate-200">Exposed OAuth2 Client Secret</span>
-                  </div>
-                  <div class="flex items-center text-slate-400">
-                    <span class="text-cyan-400 mr-2 font-semibold">Scope:</span>
-                    <span class="text-slate-300">Public main.[hash].js Bundle</span>
-                  </div>
-                  <div class="flex items-center text-slate-400">
-                    <span class="text-emerald-400 mr-2 font-semibold">Fix:</span>
-                    <span class="text-slate-300">Migrate to OAuth 2.0 PKCE Flow</span>
-                  </div>
-                </div>
-
-                <div class="flex flex-wrap gap-1.5 mb-6">
-                  <button onclick="event.stopPropagation(); searchCases('OAuth 2.0')" class="px-2 py-0.5 rounded text-[11px] font-mono bg-brand-border/40 hover:bg-emerald-500/20 text-slate-300 hover:text-emerald-300">#OAuth 2.0</button>
-                  <button onclick="event.stopPropagation(); searchCases('PKCE')" class="px-2 py-0.5 rounded text-[11px] font-mono bg-brand-border/40 hover:bg-emerald-500/20 text-slate-300 hover:text-emerald-300">#PKCE</button>
-                  <button onclick="event.stopPropagation(); searchCases('JavaScript')" class="px-2 py-0.5 rounded text-[11px] font-mono bg-brand-border/40 hover:bg-emerald-500/20 text-slate-300 hover:text-emerald-300">#JavaScript</button>
-                </div>
-              </div>
-
-              <div class="pt-3 border-t border-brand-border flex items-center justify-between text-xs font-mono">
-                <button onclick="event.stopPropagation(); openCaseModal('case_hospitality_oauth')" class="text-emerald-400 hover:text-emerald-300 font-semibold flex items-center gap-1">
-                  <span>👉 Open Advisory</span>
-                  <svg class="w-4 h-4 ml-0.5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-                </button>
-                <a href="cases/oauth-secrets.html" target="_blank" onclick="event.stopPropagation()" class="text-slate-400 hover:text-cyan-400 flex items-center gap-1">
-                  <span>📄 Markdown</span>
-                </a>
-              </div>
-            </div>
-
-            <!-- Finding 5: Healthcare Analytics Platform -->
-            <div 
-              data-category="category-logic" 
-              data-severity="severity-high"
-              data-tags="session replay overwrite cookie account switching genomics health"
-              class="case-card bg-brand-card rounded-2xl border border-brand-border p-6 hover:border-emerald-500/60 hover:bg-brand-cardHover transition-all duration-200 flex flex-col justify-between group cursor-pointer relative"
-              onclick="handleCardClick(event, 'case_healthcare_session')"
-            >
-              <div>
-                <div class="flex items-center justify-between mb-4">
-                  <button onclick="event.stopPropagation(); applyFilter('severity-high', true);" class="px-2.5 py-1 rounded-md text-xs font-mono font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30 hover:bg-amber-500/25 transition-colors">
-                    HIGH (CVSS 8.0)
-                  </button>
-                  <button onclick="event.stopPropagation(); applyFilter('category-logic', true);" class="text-xs font-mono text-cyan-400 hover:underline">
-                    Session & Integrity QA
-                  </button>
-                </div>
-                
-                <h3 class="text-lg font-bold text-white group-hover:text-emerald-400 transition-colors mb-2">
-                  Session Replay & Dynamic Account Switching
-                </h3>
-
-                <p class="text-xs text-slate-400 font-mono mb-2">
-                  Target: <span class="text-slate-200">Healthcare & Genetics Platform</span>
-                </p>
-
-                <p class="text-sm text-slate-300 leading-relaxed mb-4">
-                  Session identifiers lacked environment binding. Modifying the cookie caused the server to overwrite the active session cookie in the browser, triggering seamless unauthorized account switching.
-                </p>
-
-                <div class="space-y-1.5 mb-4 bg-brand-dark/70 rounded-xl p-3 border border-brand-border/60 font-mono text-xs">
-                  <div class="flex items-center text-slate-400">
-                    <span class="text-red-400 mr-2 font-semibold">Flaw:</span>
-                    <span class="text-slate-200">Session Overwrite & Lack of Binding</span>
-                  </div>
-                  <div class="flex items-center text-slate-400">
-                    <span class="text-cyan-400 mr-2 font-semibold">Scope:</span>
-                    <span class="text-slate-300">Cookie: sessionid=[REDACTED]</span>
-                  </div>
-                  <div class="flex items-center text-slate-400">
-                    <span class="text-emerald-400 mr-2 font-semibold">Fix:</span>
-                    <span class="text-slate-300">Device/IP Binding + Regeneration</span>
-                  </div>
-                </div>
-
-                <div class="flex flex-wrap gap-1.5 mb-6">
-                  <button onclick="event.stopPropagation(); searchCases('Session')" class="px-2 py-0.5 rounded text-[11px] font-mono bg-brand-border/40 hover:bg-emerald-500/20 text-slate-300 hover:text-emerald-300">#Session</button>
-                  <button onclick="event.stopPropagation(); searchCases('Replay')" class="px-2 py-0.5 rounded text-[11px] font-mono bg-brand-border/40 hover:bg-emerald-500/20 text-slate-300 hover:text-emerald-300">#Replay</button>
-                  <button onclick="event.stopPropagation(); searchCases('QA')" class="px-2 py-0.5 rounded text-[11px] font-mono bg-brand-border/40 hover:bg-emerald-500/20 text-slate-300 hover:text-emerald-300">#Manual QA</button>
-                </div>
-              </div>
-
-              <div class="pt-3 border-t border-brand-border flex items-center justify-between text-xs font-mono">
-                <button onclick="event.stopPropagation(); openCaseModal('case_healthcare_session')" class="text-emerald-400 hover:text-emerald-300 font-semibold flex items-center gap-1">
-                  <span>👉 Open Advisory</span>
-                  <svg class="w-4 h-4 ml-0.5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-                </button>
-                <a href="cases/session-integrity.html" target="_blank" onclick="event.stopPropagation()" class="text-slate-400 hover:text-cyan-400 flex items-center gap-1">
-                  <span>📄 Markdown</span>
-                </a>
-              </div>
-            </div>
-
-            <!-- Finding 6: Pan-African Mobile Banking Platform -->
-            <div 
-              data-category="category-api" 
-              data-severity="severity-high"
-              data-tags="graphql open registration jwt strapi fintech mobile banking apollo"
-              class="case-card bg-brand-card rounded-2xl border border-brand-border p-6 hover:border-emerald-500/60 hover:bg-brand-cardHover transition-all duration-200 flex flex-col justify-between group cursor-pointer relative"
-              onclick="handleCardClick(event, 'case_fintech_graphql')"
-            >
-              <div>
-                <div class="flex items-center justify-between mb-4">
-                  <button onclick="event.stopPropagation(); applyFilter('severity-high', true);" class="px-2.5 py-1 rounded-md text-xs font-mono font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30 hover:bg-amber-500/25 transition-colors">
-                    HIGH (CVSS 7.5)
-                  </button>
-                  <button onclick="event.stopPropagation(); applyFilter('category-api', true);" class="text-xs font-mono text-cyan-400 hover:underline">
-                    API & GraphQL Security
-                  </button>
-                </div>
-                
-                <h3 class="text-lg font-bold text-white group-hover:text-emerald-400 transition-colors mb-2">
-                  Open GraphQL User Registration & JWT Minting
-                </h3>
-
-                <p class="text-xs text-slate-400 font-mono mb-2">
-                  Target: <span class="text-slate-200">Pan-African Mobile Banking Platform</span>
-                </p>
-
-                <p class="text-sm text-slate-300 leading-relaxed mb-4">
-                  Production CMS backend exposed an unrestricted GraphQL mutation that created auto-confirmed user accounts, minting valid production JWT tokens across 1,350+ live accounts.
-                </p>
-
-                <div class="space-y-1.5 mb-4 bg-brand-dark/70 rounded-xl p-3 border border-brand-border/60 font-mono text-xs">
-                  <div class="flex items-center text-slate-400">
-                    <span class="text-red-400 mr-2 font-semibold">Flaw:</span>
-                    <span class="text-slate-200">Open Registration on Production CMS</span>
-                  </div>
-                  <div class="flex items-center text-slate-400">
-                    <span class="text-cyan-400 mr-2 font-semibold">Scope:</span>
-                    <span class="text-slate-300">POST /graphql (register mutation)</span>
-                  </div>
-                  <div class="flex items-center text-slate-400">
-                    <span class="text-emerald-400 mr-2 font-semibold">Fix:</span>
-                    <span class="text-slate-300">Disable Public Mutations + Verify</span>
-                  </div>
-                </div>
-
-                <div class="flex flex-wrap gap-1.5 mb-6">
-                  <button onclick="event.stopPropagation(); searchCases('GraphQL')" class="px-2 py-0.5 rounded text-[11px] font-mono bg-brand-border/40 hover:bg-emerald-500/20 text-slate-300 hover:text-emerald-300">#GraphQL</button>
-                  <button onclick="event.stopPropagation(); searchCases('JWT')" class="px-2 py-0.5 rounded text-[11px] font-mono bg-brand-border/40 hover:bg-emerald-500/20 text-slate-300 hover:text-emerald-300">#JWT</button>
-                  <button onclick="event.stopPropagation(); searchCases('API')" class="px-2 py-0.5 rounded text-[11px] font-mono bg-brand-border/40 hover:bg-emerald-500/20 text-slate-300 hover:text-emerald-300">#API</button>
-                </div>
-              </div>
-
-              <div class="pt-3 border-t border-brand-border flex items-center justify-between text-xs font-mono">
-                <button onclick="event.stopPropagation(); openCaseModal('case_fintech_graphql')" class="text-emerald-400 hover:text-emerald-300 font-semibold flex items-center gap-1">
-                  <span>👉 Open Advisory</span>
-                  <svg class="w-4 h-4 ml-0.5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-                </button>
-                <a href="cases/graphql-open-registration.html" target="_blank" onclick="event.stopPropagation()" class="text-slate-400 hover:text-cyan-400 flex items-center gap-1">
-                  <span>📄 Markdown</span>
-                </a>
-              </div>
-            </div>
-
-          </div>
-
-          
-            <!-- Finding 7: EdTech & Online Learning Platform -->
-            <div 
-              data-category="category-logic" 
-              data-severity="severity-low"
-              data-tags="business logic input validation compliance terms acceptance gdpr manual qa edtech consent"
-              class="case-card bg-brand-card rounded-2xl border border-brand-border p-6 hover:border-emerald-500/60 hover:bg-brand-cardHover transition-all duration-200 flex flex-col justify-between group cursor-pointer relative"
-              onclick="handleCardClick(event, 'case_edtech_terms')"
-            >
-              <div>
-                <div class="flex items-center justify-between mb-4">
-                  <button onclick="event.stopPropagation(); applyFilter('severity-low', true);" class="px-2.5 py-1 rounded-md text-xs font-mono font-bold bg-sky-500/15 text-sky-400 border border-sky-500/30 hover:bg-sky-500/25 transition-colors">
-                    LOW / COMPLIANCE
-                  </button>
-                  <button onclick="event.stopPropagation(); applyFilter('category-logic', true);" class="text-xs font-mono text-cyan-400 hover:underline">
-                    Business Logic & Compliance
-                  </button>
-                </div>
-                
-                <h3 class="text-lg font-bold text-white group-hover:text-emerald-400 transition-colors mb-2">
-                  Missing Server-Side Enforcement of Terms Acceptance
-                </h3>
-
-                <p class="text-xs text-slate-400 font-mono mb-2">
-                  Target: <span class="text-slate-200">EdTech & Online Learning Platform</span>
-                </p>
-
-                <p class="text-sm text-slate-300 leading-relaxed mb-4">
-                  Registration endpoint relied on client-side controls for consent. Submitting <code class="text-emerald-300 font-mono">has_accepted_terms_and_condition: false</code> still registered the user and issued valid JWT credentials.
-                </p>
-
-                <div class="space-y-1.5 mb-4 bg-brand-dark/70 rounded-xl p-3 border border-brand-border/60 font-mono text-xs">
-                  <div class="flex items-center text-slate-400">
-                    <span class="text-sky-400 mr-2 font-semibold">Flaw:</span>
-                    <span class="text-slate-200">Client-Side Only Consent Validation</span>
-                  </div>
-                  <div class="flex items-center text-slate-400">
-                    <span class="text-cyan-400 mr-2 font-semibold">Scope:</span>
-                    <span class="text-slate-300">POST /api/users/register/</span>
-                  </div>
-                  <div class="flex items-center text-slate-400">
-                    <span class="text-emerald-400 mr-2 font-semibold">Fix:</span>
-                    <span class="text-slate-300">Server-Side Schema Boolean Assertion</span>
-                  </div>
-                </div>
-
-                <div class="flex flex-wrap gap-1.5 mb-6">
-                  <button onclick="event.stopPropagation(); searchCases('Business Logic')" class="px-2 py-0.5 rounded text-[11px] font-mono bg-brand-border/40 hover:bg-emerald-500/20 text-slate-300 hover:text-emerald-300">#Business Logic</button>
-                  <button onclick="event.stopPropagation(); searchCases('Compliance')" class="px-2 py-0.5 rounded text-[11px] font-mono bg-brand-border/40 hover:bg-emerald-500/20 text-slate-300 hover:text-emerald-300">#Compliance</button>
-                  <button onclick="event.stopPropagation(); searchCases('QA')" class="px-2 py-0.5 rounded text-[11px] font-mono bg-brand-border/40 hover:bg-emerald-500/20 text-slate-300 hover:text-emerald-300">#QA Audit</button>
-                </div>
-              </div>
-
-              <div class="pt-3 border-t border-brand-border flex items-center justify-between text-xs font-mono">
-                <button onclick="event.stopPropagation(); openCaseModal('case_edtech_terms')" class="text-emerald-400 hover:text-emerald-300 font-semibold flex items-center gap-1">
-                  <span>👉 Open Advisory</span>
-                  <svg class="w-4 h-4 ml-0.5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-                </button>
-                <a href="cases/terms-acceptance-validation.html" target="_blank" onclick="event.stopPropagation()" class="text-slate-400 hover:text-cyan-400 flex items-center gap-1">
-                  <span>📄 Markdown</span>
-                </a>
-              </div>
-            </div>
-
-          
-            <!-- Finding 8: Global Connected Vehicle & EV Enterprise -->
-            <div 
-              data-category="category-cloud" 
-              data-severity="severity-high"
-              data-tags="waf bypass origin ip disclosure cdn akamai infrastructure denial of service dos automotive"
-              class="case-card bg-brand-card rounded-2xl border border-brand-border p-6 hover:border-emerald-500/60 hover:bg-brand-cardHover transition-all duration-200 flex flex-col justify-between group cursor-pointer relative"
-              onclick="handleCardClick(event, 'case_automotive_waf')"
-            >
-              <div>
-                <div class="flex items-center justify-between mb-4">
-                  <button onclick="event.stopPropagation(); applyFilter('severity-high', true);" class="px-2.5 py-1 rounded-md text-xs font-mono font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30 hover:bg-amber-500/25 transition-colors">
-                    HIGH (CVSS 7.5)
-                  </button>
-                  <button onclick="event.stopPropagation(); applyFilter('category-cloud', true);" class="text-xs font-mono text-cyan-400 hover:underline">
-                    Infrastructure & WAF Bypass
-                  </button>
-                </div>
-                
-                <h3 class="text-lg font-bold text-white group-hover:text-emerald-400 transition-colors mb-2">
-                  Direct Origin Access & WAF Bypass via Header IP Disclosure
-                </h3>
-
-                <p class="text-xs text-slate-400 font-mono mb-2">
-                  Target: <span class="text-slate-200">Global Connected Vehicle & EV Enterprise</span>
-                </p>
-
-                <p class="text-sm text-slate-300 leading-relaxed mb-4">
-                  CDN latency profiling headers leaked backend origin IPs. Direct connections completely bypassed the Akamai WAF perimeter, enabling unthrottled token attacks and a DoS crash via client proxy headers.
-                </p>
-
-                <div class="space-y-1.5 mb-4 bg-brand-dark/70 rounded-xl p-3 border border-brand-border/60 font-mono text-xs">
-                  <div class="flex items-center text-slate-400">
-                    <span class="text-red-400 mr-2 font-semibold">Flaw:</span>
-                    <span class="text-slate-200">Origin IP Leak + Direct Ingress Access</span>
-                  </div>
-                  <div class="flex items-center text-slate-400">
-                    <span class="text-cyan-400 mr-2 font-semibold">Scope:</span>
-                    <span class="text-slate-300">auth.[redacted].com & owner-api.[redacted].com</span>
-                  </div>
-                  <div class="flex items-center text-slate-400">
-                    <span class="text-emerald-400 mr-2 font-semibold">Fix:</span>
-                    <span class="text-slate-300">Origin Shielding Firewall + Header Stripping</span>
-                  </div>
-                </div>
-
-                <div class="flex flex-wrap gap-1.5 mb-6">
-                  <button onclick="event.stopPropagation(); searchCases('WAF')" class="px-2 py-0.5 rounded text-[11px] font-mono bg-brand-border/40 hover:bg-emerald-500/20 text-slate-300 hover:text-emerald-300">#WAF Bypass</button>
-                  <button onclick="event.stopPropagation(); searchCases('Origin')" class="px-2 py-0.5 rounded text-[11px] font-mono bg-brand-border/40 hover:bg-emerald-500/20 text-slate-300 hover:text-emerald-300">#Origin IP</button>
-                  <button onclick="event.stopPropagation(); searchCases('Infrastructure')" class="px-2 py-0.5 rounded text-[11px] font-mono bg-brand-border/40 hover:bg-emerald-500/20 text-slate-300 hover:text-emerald-300">#Infrastructure</button>
-                </div>
-              </div>
-
-              <div class="pt-3 border-t border-brand-border flex items-center justify-between text-xs font-mono">
-                <button onclick="event.stopPropagation(); openCaseModal('case_automotive_waf')" class="text-emerald-400 hover:text-emerald-300 font-semibold flex items-center gap-1">
-                  <span>👉 Open Advisory</span>
-                  <svg class="w-4 h-4 ml-0.5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-                </button>
-                <a href="cases/waf-bypass-origin-disclosure.html" target="_blank" onclick="event.stopPropagation()" class="text-slate-400 hover:text-cyan-400 flex items-center gap-1">
-                  <span>📄 Page</span>
-                </a>
-              </div>
-            </div>
-
-            <!-- Finding 9: Major National Telecommunications Provider -->
-            <div 
-              data-category="category-cloud" 
-              data-severity="severity-low"
-              data-tags="outdated components eol framework apache cocoon known cves xxe sqli recon waf telecom perimeter p5"
-              class="case-card bg-brand-card rounded-2xl border border-brand-border p-6 hover:border-emerald-500/60 hover:bg-brand-cardHover transition-all duration-200 flex flex-col justify-between group cursor-pointer relative"
-              onclick="handleCardClick(event, 'case_telecom_cocoon')"
-            >
-              <div>
-                <div class="flex items-center justify-between mb-4">
-                  <button onclick="event.stopPropagation(); applyFilter('severity-low', true);" class="px-2.5 py-1 rounded-md text-xs font-mono font-bold bg-sky-500/15 text-sky-400 border border-sky-500/30 hover:bg-sky-500/25 transition-colors">
-                    P5 / INFORMATIONAL (CVSS 5.3)
-                  </button>
-                  <button onclick="event.stopPropagation(); applyFilter('category-cloud', true);" class="text-xs font-mono text-cyan-400 hover:underline">
-                    Perimeter & Component Security
-                  </button>
-                </div>
-                
-                <h3 class="text-lg font-bold text-white group-hover:text-emerald-400 transition-colors mb-2">
-                  Exposure of EOL Apache Cocoon Framework & Unpatched CVEs
-                </h3>
-
-                <p class="text-xs text-slate-400 font-mono mb-2">
-                  Target: <span class="text-slate-200">Major National Telecommunications Provider</span>
-                </p>
-
-                <p class="text-sm text-slate-300 leading-relaxed mb-4">
-                  Enterprise facility management portals exposed retired Apache Cocoon 2.0.4 via HTTP response headers. The unmaintained framework is vulnerable to unpatched Critical XXE and High SQLi CVEs, coupled with inconsistent edge WAF enforcement.
-                </p>
-
-                <div class="space-y-1.5 mb-4 bg-brand-dark/70 rounded-xl p-3 border border-brand-border/60 font-mono text-xs">
-                  <div class="flex items-center text-slate-400">
-                    <span class="text-amber-400 mr-2 font-semibold">Flaw:</span>
-                    <span class="text-slate-200">EOL Framework Exposure + Known CVEs</span>
-                  </div>
-                  <div class="flex items-center text-slate-400">
-                    <span class="text-cyan-400 mr-2 font-semibold">Scope:</span>
-                    <span class="text-slate-300">portal-fm1.[redacted] & portal-fm2.[redacted]</span>
-                  </div>
-                  <div class="flex items-center text-slate-400">
-                    <span class="text-emerald-400 mr-2 font-semibold">Fix:</span>
-                    <span class="text-slate-300">Retire Cocoon + Unify Edge WAF Rules</span>
-                  </div>
-                </div>
-
-                <div class="flex flex-wrap gap-1.5 mb-6">
-                  <button onclick="event.stopPropagation(); searchCases('Cocoon')" class="px-2 py-0.5 rounded text-[11px] font-mono bg-brand-border/40 hover:bg-emerald-500/20 text-slate-300 hover:text-emerald-300">#Apache Cocoon</button>
-                  <button onclick="event.stopPropagation(); searchCases('CVE')" class="px-2 py-0.5 rounded text-[11px] font-mono bg-brand-border/40 hover:bg-emerald-500/20 text-slate-300 hover:text-emerald-300">#Known CVEs</button>
-                  <button onclick="event.stopPropagation(); searchCases('WAF')" class="px-2 py-0.5 rounded text-[11px] font-mono bg-brand-border/40 hover:bg-emerald-500/20 text-slate-300 hover:text-emerald-300">#WAF Analysis</button>
-                </div>
-              </div>
-
-              <div class="pt-3 border-t border-brand-border flex items-center justify-between text-xs font-mono">
-                <button onclick="event.stopPropagation(); openCaseModal('case_telecom_cocoon')" class="text-emerald-400 hover:text-emerald-300 font-semibold flex items-center gap-1">
-                  <span>👉 Open Advisory</span>
-                  <svg class="w-4 h-4 ml-0.5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-                </button>
-                <a href="cases/outdated-framework-known-cves.html" target="_blank" onclick="event.stopPropagation()" class="text-slate-400 hover:text-cyan-400 flex items-center gap-1">
-                  <span>📄 Page</span>
-                </a>
-              </div>
-            </div>
-
-            <!-- Finding 10: National Telecommunications & Mobile Carrier -->
-            <div 
-              data-category="category-auth" 
-              data-severity="severity-medium"
-              data-tags="authentication cleartext http mitm siteminder sso transport rate limiting csrf telecom p4"
-              class="case-card bg-brand-card rounded-2xl border border-brand-border p-6 hover:border-emerald-500/60 hover:bg-brand-cardHover transition-all duration-200 flex flex-col justify-between group cursor-pointer relative"
-              onclick="handleCardClick(event, 'case_telecom_http_login')"
-            >
-              <div>
-                <div class="flex items-center justify-between mb-4">
-                  <button onclick="event.stopPropagation(); applyFilter('severity-medium', true);" class="px-2.5 py-1 rounded-md text-xs font-mono font-bold bg-yellow-500/15 text-yellow-400 border border-yellow-500/30 hover:bg-yellow-500/25 transition-colors">
-                    P4 / MEDIUM (CVSS 6.5)
-                  </button>
-                  <button onclick="event.stopPropagation(); applyFilter('category-auth', true);" class="text-xs font-mono text-purple-400 hover:underline">
-                    Authentication & Transport Security
-                  </button>
-                </div>
-                
-                <h3 class="text-lg font-bold text-white group-hover:text-emerald-400 transition-colors mb-2">
-                  Cleartext Credential Transmission via Hardcoded HTTP Form Action
-                </h3>
-
-                <p class="text-xs text-slate-400 font-mono mb-2">
-                  Target: <span class="text-slate-200">National Telecommunications & Mobile Carrier</span>
-                </p>
-
-                <p class="text-sm text-slate-300 leading-relaxed mb-4">
-                  Customer SSO login form hardcoded an unencrypted HTTP form action. Submitting credentials transmitted passwords in cleartext over port 80 to edge proxies before 302 redirects, exposing users to passive MITM interception.
-                </p>
-
-                <div class="space-y-1.5 mb-4 bg-brand-dark/70 rounded-xl p-3 border border-brand-border/60 font-mono text-xs">
-                  <div class="flex items-center text-slate-400">
-                    <span class="text-amber-400 mr-2 font-semibold">Flaw:</span>
-                    <span class="text-slate-200">Plaintext HTTP Form Action + SSO Identifier Leak</span>
-                  </div>
-                  <div class="flex items-center text-slate-400">
-                    <span class="text-cyan-400 mr-2 font-semibold">Scope:</span>
-                    <span class="text-slate-300">www.[redacted-telecom].com.au/signon/portal/</span>
-                  </div>
-                  <div class="flex items-center text-slate-400">
-                    <span class="text-emerald-400 mr-2 font-semibold">Fix:</span>
-                    <span class="text-slate-300">Enforce HTTPS Action + HSTS Preload + CSRF Token</span>
-                  </div>
-                </div>
-
-                <div class="flex flex-wrap gap-1.5 mb-6">
-                  <button onclick="event.stopPropagation(); searchCases('Cleartext')" class="px-2 py-0.5 rounded text-[11px] font-mono bg-brand-border/40 hover:bg-emerald-500/20 text-slate-300 hover:text-emerald-300">#Cleartext HTTP</button>
-                  <button onclick="event.stopPropagation(); searchCases('SiteMinder')" class="px-2 py-0.5 rounded text-[11px] font-mono bg-brand-border/40 hover:bg-emerald-500/20 text-slate-300 hover:text-emerald-300">#SiteMinder SSO</button>
-                  <button onclick="event.stopPropagation(); searchCases('MITM')" class="px-2 py-0.5 rounded text-[11px] font-mono bg-brand-border/40 hover:bg-emerald-500/20 text-slate-300 hover:text-emerald-300">#MITM Risk</button>
-                </div>
-              </div>
-
-              <div class="pt-3 border-t border-brand-border flex items-center justify-between text-xs font-mono">
-                <button onclick="event.stopPropagation(); openCaseModal('case_telecom_http_login')" class="text-emerald-400 hover:text-emerald-300 font-semibold flex items-center gap-1">
-                  <span>👉 Open Advisory</span>
-                  <svg class="w-4 h-4 ml-0.5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-                </button>
-                <a href="cases/plaintext-login-siteminder-exposure.html" target="_blank" onclick="event.stopPropagation()" class="text-slate-400 hover:text-cyan-400 flex items-center gap-1">
-                  <span>📄 Page</span>
-                </a>
-              </div>
-            </div>
-
-          <!-- Empty search result state -->
-          <div id="no-results" class="hidden text-center py-12 bg-brand-card/40 rounded-2xl border border-brand-border">
-            <span class="text-3xl mb-2 block">🔍</span>
-            <p class="text-white font-medium text-base mb-1">No matching security findings found</p>
-            <p class="text-slate-400 text-xs mb-4">Try clearing your search query or selecting "All" from the filters.</p>
-            <button onclick="applyFilter('all'); document.getElementById('search-input').value='';" class="px-4 py-2 rounded-lg bg-emerald-500 text-brand-dark text-xs font-bold font-mono">
-              Reset Filters
-            </button>
-          </div>
-
-        </div>
-      </section>
-
-      <!-- ============================================== -->
-      <!-- 🚀 FEATURED WORK / FLAGSHIP SECURITY PROJECTS  -->
-      <!-- ============================================== -->
-      <section id="projects" class="py-16 md:py-24 border-b border-brand-border/60 bg-brand-dark/40 relative overflow-hidden">
-        
-        <!-- Subtle Glow Effects -->
-        <div class="absolute top-1/2 -left-32 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute bottom-0 right-0 w-80 h-80 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
-
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          
-          <!-- Section Heading -->
-          <div class="flex flex-col md:flex-row md:items-end justify-between mb-10">
-            <div>
-              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md text-xs font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 mb-3">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span>// 02. FEATURED ENGINEERING & DEFENSE TOOLS</span>
-              </div>
-              <h2 class="text-3xl font-extrabold text-white tracking-tight flex items-center gap-2.5">
-                <span>🚀</span> Flagship Cybersecurity Projects
-              </h2>
-              <p class="text-slate-400 mt-2 max-w-2xl text-sm leading-relaxed">
-                Production-grade defensive frameworks, security firewalls, and AI agent hardening tools engineered to safeguard autonomous systems and modern FinTech APIs.
-              </p>
-            </div>
-            
-            <div class="mt-4 md:mt-0 font-mono text-xs text-slate-400">
-              <span class="text-emerald-400 font-bold">1</span> Flagship Hackathon System
-            </div>
-          </div>
-
-          <!-- Featured Projects Grid -->
-          <div class="grid grid-cols-1 gap-8">
-
-            <!-- Card: PromptPay Guard -->
-            <div class="group relative rounded-2xl border border-brand-border bg-brand-card/90 p-6 sm:p-8 backdrop-blur-md transition-all duration-300 hover:border-emerald-500/60 hover:bg-brand-cardHover hover:shadow-[0_0_35px_rgba(16,185,129,0.12)] flex flex-col justify-between">
-              
-              <!-- Subtle Header Ambient Glow -->
-              <div class="pointer-events-none absolute -top-12 -right-12 h-40 w-40 rounded-full bg-emerald-500/10 blur-3xl transition-opacity group-hover:opacity-100 opacity-60"></div>
-
-              <div>
-                <!-- Top Meta Row: Badge & Category -->
-                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-                  <div class="flex items-center gap-2">
-                    <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1 text-xs font-mono font-bold text-emerald-400 shadow-sm">
-                      <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                      PayPal AI Agent Hackathon 2026
-                    </span>
-                    <span class="hidden sm:inline-flex items-center rounded-md border border-brand-border/80 bg-brand-dark/70 px-2.5 py-0.5 text-[11px] font-mono text-amber-400 font-semibold">
-                      Flagship Build
-                    </span>
-                  </div>
-                  <span class="text-xs font-mono text-cyan-400/90 tracking-wide">
-                    // Zero-Trust AppSec &amp; Autonomous AI
-                  </span>
-                </div>
-
-                <!-- Title & Subtitle -->
-                <div class="mb-4">
-                  <h3 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight group-hover:text-emerald-300 transition-colors">
-                    PromptPay Guard
-                  </h3>
-                  <p class="mt-1.5 text-sm sm:text-base font-medium text-slate-300 leading-relaxed">
-                    Two-Tier Zero-Trust Security Firewall for Autonomous AI Payments
-                  </p>
-                </div>
-
-                <!-- Tech Stack Chips -->
-                <div class="flex flex-wrap gap-1.5 mb-6">
-                  <span class="rounded-md border border-brand-border/80 bg-brand-dark px-2.5 py-1 text-xs font-mono text-slate-300 font-medium">AppSec</span>
-                  <span class="rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-xs font-mono text-emerald-300 font-semibold">Zero-Trust</span>
-                  <span class="rounded-md border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-1 text-xs font-mono text-cyan-300 font-semibold">Google Gemini 1.5</span>
-                  <span class="rounded-md border border-sky-500/30 bg-sky-500/10 px-2.5 py-1 text-xs font-mono text-sky-300 font-semibold">PayPal API</span>
-                  <span class="rounded-md border border-brand-border/80 bg-brand-dark px-2.5 py-1 text-xs font-mono text-slate-300 font-medium">Node.js</span>
-                  <span class="rounded-md border border-brand-border/80 bg-brand-dark px-2.5 py-1 text-xs font-mono text-slate-300 font-medium">FinTech</span>
-                  <span class="rounded-md border border-brand-border/80 bg-brand-dark px-2.5 py-1 text-xs font-mono text-purple-300 font-medium">Server-Sent Events (SSE)</span>
-                </div>
-
-                <!-- 3-Point Architectural Breakdown -->
-                <div class="space-y-3 rounded-xl border border-brand-border/70 bg-brand-dark/75 p-4 sm:p-5 font-sans text-xs sm:text-sm">
-                  
-                  <!-- Point 1 -->
-                  <div class="flex items-start gap-3">
-                    <span class="mt-0.5 font-mono font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20 text-xs">01</span>
-                    <div class="flex-1">
-                      <strong class="text-slate-200 font-semibold">Two-Tier Defensive Architecture:</strong>
-                      <p class="text-slate-400 mt-1 leading-relaxed text-xs">
-                        Drops ~38% of malicious payloads via &lt;0.5ms in-memory heuristics at $0.00 compute cost, backed by Google Gemini 1.5 semantic intent reconciliation (cutting OpEx by 98.8%).
-                      </p>
-                    </div>
-                  </div>
-
-                  <!-- Point 2 -->
-                  <div class="flex items-start gap-3 border-t border-brand-border/60 pt-3">
-                    <span class="mt-0.5 font-mono font-bold text-cyan-400 bg-cyan-500/10 px-2 py-0.5 rounded border border-cyan-500/20 text-xs">02</span>
-                    <div class="flex-1">
-                      <strong class="text-slate-200 font-semibold">3-Zone Operational Triaging:</strong>
-                      <p class="text-slate-400 mt-1 leading-relaxed text-xs">
-                        Enables automated settlements (Zone 1), real-time Human-in-the-Loop (HITL) operator holds via Server-Sent Events (Zone 2), and instant HTTP 403 blocks for prompt injections (Zone 3).
-                      </p>
-                    </div>
-                  </div>
-
-                  <!-- Point 3 -->
-                  <div class="flex items-start gap-3 border-t border-brand-border/60 pt-3">
-                    <span class="mt-0.5 font-mono font-bold text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20 text-xs">03</span>
-                    <div class="flex-1">
-                      <strong class="text-slate-200 font-semibold">Enterprise Hardening:</strong>
-                      <p class="text-slate-400 mt-1 leading-relaxed text-xs">
-                        In-memory idempotency caching (<code class="text-slate-300 font-mono text-[11px] bg-brand-card px-1 py-0.5 rounded border border-brand-border">x-idempotency-key</code>), cryptographic webhook verification (<code class="text-slate-300 font-mono text-[11px] bg-brand-card px-1 py-0.5 rounded border border-brand-border">PAYPAL-TRANSMISSION-SIG</code>), and 100% green integrity across 60 automated test suites.
-                      </p>
-                    </div>
-                  </div>
-
-                </div>
-              </div>
-
-              <!-- Action CTA Buttons -->
-              <div class="mt-6 pt-5 border-t border-brand-border flex flex-wrap items-center justify-between gap-4">
-                
-                <!-- Primary Video Demo Link -->
-                <a 
-                  href="https://youtu.be/2_1kc6dqQbE" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 px-4 sm:px-5 py-2.5 text-xs font-bold text-white shadow-lg shadow-red-600/20 hover:shadow-red-600/30 transition-all duration-200"
-                >
-                  <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24">
-                    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-                  </svg>
-                  <span>Watch Video Demo</span>
-                </a>
-
-                <!-- Devpost & GitHub Buttons -->
-                <div class="flex items-center gap-2.5">
-                  <a 
-                    href="https://devpost.com/software/promptpay-guard" 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    class="inline-flex items-center gap-2 rounded-xl border border-brand-border bg-brand-dark hover:bg-slate-800/80 px-3.5 py-2 text-xs font-mono font-medium text-slate-200 hover:border-cyan-500 hover:text-cyan-300 transition-all"
-                  >
-                    <svg class="h-4 w-4 text-cyan-400" viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M6.002 1.61L0 12.014 6.002 22.39h11.996L24 12.014 17.998 1.61H6.002zm1.593 4.084h3.947c2.977 0 5.394 2.417 5.394 5.394s-2.417 5.394-5.394 5.394H7.595V5.694zm3.037 2.417v5.954h.91c1.644 0 2.977-1.333 2.977-2.977s-1.333-2.977-2.977-2.977h-.91z"/>
+                  <div class="w-10 h-10 rounded-xl bg-brand-surface border border-brand-border flex items-center justify-center text-brand-blue">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                     </svg>
-                    <span>Devpost Submission</span>
-                  </a>
+                  </div>
+                  <span class="text-xs font-mono text-brand-success">10+ Verified Findings</span>
+                </div>
+                <h3 class="text-xl font-bold text-brand-text mb-2">Security &amp; VAPT</h3>
+                <p class="text-sm text-brand-muted leading-relaxed mb-5">
+                  Web application security assessments, vulnerability research and security testing.
+                </p>
+              </div>
+              <a href="security/" class="inline-flex items-center justify-between px-4 py-2.5 rounded-xl bg-brand-surface hover:bg-brand-blue text-brand-text text-xs font-mono font-semibold border border-brand-border transition-colors">
+                <span>Explore Security Services</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
 
-                  <a 
-                    href="https://github.com/kanangandhi93/promptpay-guard" 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    class="inline-flex items-center gap-2 rounded-xl border border-brand-border bg-brand-dark hover:bg-slate-800/80 px-3.5 py-2 text-xs font-mono font-medium text-slate-200 hover:border-emerald-500 hover:text-emerald-300 transition-all"
-                  >
-                    <svg class="h-4 w-4 text-slate-300" fill="currentColor" viewBox="0 0 24 24">
-                      <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+            <!-- Service 2: QA Automation -->
+            <div class="p-6 rounded-2xl bg-brand-card border border-brand-border hover:border-brand-blue transition-colors flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <div class="w-10 h-10 rounded-xl bg-brand-surface border border-brand-border flex items-center justify-center text-brand-blue">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
                     </svg>
-                    <span>GitHub</span>
-                  </a>
+                  </div>
+                  <span class="text-xs font-mono text-brand-muted">Playwright &amp; TypeScript</span>
                 </div>
-
-              </div>
-
-            </div>
-
-          </div>
-
-        </div>
-      </section>
-
-      <!-- SKILLS GRID SECTION -->
-      <section id="skills" class="py-16 md:py-24 border-b border-brand-border/50 bg-brand-dark/50">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          
-          <div class="max-w-2xl mb-12">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md text-xs font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 mb-3">
-              <span>// 03. TOOLKIT & EXPERTISE</span>
-            </div>
-            <h2 class="text-3xl font-extrabold text-white tracking-tight">Core Competencies & Skills</h2>
-            <p class="text-slate-400 mt-2 text-sm">
-              Click on any skill to automatically filter matching case studies where that methodology was applied.
-            </p>
-          </div>
-
-          <!-- Skills Grid: 5 Core Focus Areas + Recon -->
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-
-            <!-- 1. Burp Suite -->
-            <div onclick="searchCases('Burp Suite', true)" class="p-6 rounded-2xl bg-brand-card border border-brand-border hover:border-orange-500/50 hover:bg-brand-cardHover transition-all duration-200 cursor-pointer group">
-              <div class="flex items-center justify-between mb-4">
-                <div class="w-11 h-11 rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center text-orange-400">
-                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
-                  </svg>
-                </div>
-                <span class="text-[11px] font-mono text-orange-400 group-hover:underline">Filter cases →</span>
-              </div>
-              <h3 class="text-lg font-bold text-white mb-2 group-hover:text-orange-400 transition-colors">Burp Suite Professional</h3>
-              <p class="text-sm text-slate-400 mb-4 leading-relaxed">
-                Expert deep-traffic interception, custom HTTP request manipulation, Repeater workflows, Turbo Intruder concurrency fuzzing, and Autorize for automated BAC checks.
-              </p>
-              <div class="flex flex-wrap gap-1.5 text-xs font-mono">
-                <span class="px-2 py-0.5 rounded bg-brand-dark text-slate-300 border border-brand-border/60">Interception</span>
-                <span class="px-2 py-0.5 rounded bg-brand-dark text-slate-300 border border-brand-border/60">Turbo Intruder</span>
-                <span class="px-2 py-0.5 rounded bg-brand-dark text-slate-300 border border-brand-border/60">Autorize</span>
-                <span class="px-2 py-0.5 rounded bg-brand-dark text-slate-300 border border-brand-border/60">Collaborator</span>
-              </div>
-            </div>
-
-            <!-- 2. API Testing -->
-            <div onclick="applyFilter('category-api', true)" class="p-6 rounded-2xl bg-brand-card border border-brand-border hover:border-cyan-500/50 hover:bg-brand-cardHover transition-all duration-200 cursor-pointer group">
-              <div class="flex items-center justify-between mb-4">
-                <div class="w-11 h-11 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400">
-                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                  </svg>
-                </div>
-                <span class="text-[11px] font-mono text-cyan-400 group-hover:underline">Filter cases →</span>
-              </div>
-              <h3 class="text-lg font-bold text-white mb-2 group-hover:text-cyan-400 transition-colors">API Security & Testing</h3>
-              <p class="text-sm text-slate-400 mb-4 leading-relaxed">
-                Thorough audit of REST, GraphQL, and microservice architectures. Inspecting JWT claims, parameter pollution, object-level authorizations, and rate limiting controls.
-              </p>
-              <div class="flex flex-wrap gap-1.5 text-xs font-mono">
-                <span class="px-2 py-0.5 rounded bg-brand-dark text-slate-300 border border-brand-border/60">REST & GraphQL</span>
-                <span class="px-2 py-0.5 rounded bg-brand-dark text-slate-300 border border-brand-border/60">Postman / Newman</span>
-                <span class="px-2 py-0.5 rounded bg-brand-dark text-slate-300 border border-brand-border/60">JWT Security</span>
-                <span class="px-2 py-0.5 rounded bg-brand-dark text-slate-300 border border-brand-border/60">Swagger/OpenAPI</span>
-              </div>
-            </div>
-
-            <!-- 3. OWASP Top 10 -->
-            <div onclick="searchCases('OWASP', true)" class="p-6 rounded-2xl bg-brand-card border border-brand-border hover:border-emerald-500/50 hover:bg-brand-cardHover transition-all duration-200 cursor-pointer group">
-              <div class="flex items-center justify-between mb-4">
-                <div class="w-11 h-11 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
-                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                  </svg>
-                </div>
-                <span class="text-[11px] font-mono text-emerald-400 group-hover:underline">Filter cases →</span>
-              </div>
-              <h3 class="text-lg font-bold text-white mb-2 group-hover:text-emerald-400 transition-colors">OWASP Top 10 (Web & API)</h3>
-              <p class="text-sm text-slate-400 mb-4 leading-relaxed">
-                Systematic auditing for Broken Access Control, Injection (SQLi, NoSQL, Command), SSRF, Cryptographic Failures, Security Misconfigurations, and Insecure Design.
-              </p>
-              <div class="flex flex-wrap gap-1.5 text-xs font-mono">
-                <span class="px-2 py-0.5 rounded bg-brand-dark text-slate-300 border border-brand-border/60">BOLA / BFLA</span>
-                <span class="px-2 py-0.5 rounded bg-brand-dark text-slate-300 border border-brand-border/60">SSRF</span>
-                <span class="px-2 py-0.5 rounded bg-brand-dark text-slate-300 border border-brand-border/60">XSS / Injection</span>
-                <span class="px-2 py-0.5 rounded bg-brand-dark text-slate-300 border border-brand-border/60">CORS / CSP</span>
-              </div>
-            </div>
-
-            <!-- 4. Manual QA -->
-            <div onclick="applyFilter('category-logic', true)" class="p-6 rounded-2xl bg-brand-card border border-brand-border hover:border-purple-500/50 hover:bg-brand-cardHover transition-all duration-200 cursor-pointer group">
-              <div class="flex items-center justify-between mb-4">
-                <div class="w-11 h-11 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400">
-                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
-                  </svg>
-                </div>
-                <span class="text-[11px] font-mono text-purple-400 group-hover:underline">Filter cases →</span>
-              </div>
-              <h3 class="text-lg font-bold text-white mb-2 group-hover:text-purple-400 transition-colors">Manual QA & Exploratory Testing</h3>
-              <p class="text-sm text-slate-400 mb-4 leading-relaxed">
-                Meticulous edge-case hunting, state manipulation, regression test suites, boundary analysis, and ensuring that user flows survive unexpected or malicious payloads.
-              </p>
-              <div class="flex flex-wrap gap-1.5 text-xs font-mono">
-                <span class="px-2 py-0.5 rounded bg-brand-dark text-slate-300 border border-brand-border/60">Boundary Value</span>
-                <span class="px-2 py-0.5 rounded bg-brand-dark text-slate-300 border border-brand-border/60">Negative Testing</span>
-                <span class="px-2 py-0.5 rounded bg-brand-dark text-slate-300 border border-brand-border/60">Regression Suites</span>
-                <span class="px-2 py-0.5 rounded bg-brand-dark text-slate-300 border border-brand-border/60">Bug Triage</span>
-              </div>
-            </div>
-
-            <!-- 5. JavaScript / Python -->
-            <div onclick="searchCases('JavaScript', true)" class="p-6 rounded-2xl bg-brand-card border border-brand-border hover:border-yellow-500/50 hover:bg-brand-cardHover transition-all duration-200 cursor-pointer group">
-              <div class="flex items-center justify-between mb-4">
-                <div class="w-11 h-11 rounded-xl bg-yellow-500/10 border border-yellow-500/20 flex items-center justify-center text-yellow-400">
-                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
-                  </svg>
-                </div>
-                <span class="text-[11px] font-mono text-yellow-400 group-hover:underline">Filter cases →</span>
-              </div>
-              <h3 class="text-lg font-bold text-white mb-2 group-hover:text-yellow-400 transition-colors">JavaScript / Python</h3>
-              <p class="text-sm text-slate-400 mb-4 leading-relaxed">
-                Writing custom exploit scripts, automated API fuzzers in Python (`requests`, `asyncio`), client-side source de-obfuscation in JavaScript, and CI/CD security assertions.
-              </p>
-              <div class="flex flex-wrap gap-1.5 text-xs font-mono">
-                <span class="px-2 py-0.5 rounded bg-brand-dark text-slate-300 border border-brand-border/60">Python Requests</span>
-                <span class="px-2 py-0.5 rounded bg-brand-dark text-slate-300 border border-brand-border/60">Async Fuzzing</span>
-                <span class="px-2 py-0.5 rounded bg-brand-dark text-slate-300 border border-brand-border/60">JS Source Review</span>
-                <span class="px-2 py-0.5 rounded bg-brand-dark text-slate-300 border border-brand-border/60">Custom PoCs</span>
-              </div>
-            </div>
-
-            <!-- 6. Additional Security & Recon Tools -->
-            <div onclick="searchCases('PKI', true)" class="p-6 rounded-2xl bg-brand-card border border-brand-border hover:border-indigo-500/50 hover:bg-brand-cardHover transition-all duration-200 cursor-pointer group">
-              <div class="flex items-center justify-between mb-4">
-                <div class="w-11 h-11 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400">
-                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
-                  </svg>
-                </div>
-                <span class="text-[11px] font-mono text-indigo-400 group-hover:underline">Filter cases →</span>
-              </div>
-              <h3 class="text-lg font-bold text-white mb-2 group-hover:text-indigo-400 transition-colors">Recon & Security Tooling</h3>
-              <p class="text-sm text-slate-400 mb-4 leading-relaxed">
-                Proficient with reconnaissance, network scanning, endpoint discovery, and secret scanning across source repos and build environments.
-              </p>
-              <div class="flex flex-wrap gap-1.5 text-xs font-mono">
-                <span class="px-2 py-0.5 rounded bg-brand-dark text-slate-300 border border-brand-border/60">Nmap</span>
-                <span class="px-2 py-0.5 rounded bg-brand-dark text-slate-300 border border-brand-border/60">GitGuardian / TruffleHog</span>
-                <span class="px-2 py-0.5 rounded bg-brand-dark text-slate-300 border border-brand-border/60">ffuf / Katana</span>
-                <span class="px-2 py-0.5 rounded bg-brand-dark text-slate-300 border border-brand-border/60">Linux / Bash</span>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-      <!-- ANGULAR BUG FIXING & PROBLEM SOLVING SECTION -->
-      <section id="angular-bug-fixing" class="py-16 md:py-24 border-b border-brand-border/50 bg-brand-dark/40">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-
-          <!-- Section Header -->
-          <div class="max-w-3xl mb-12">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md text-xs font-mono bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 mb-3">
-              <span>// DEDICATED SERVICE • ANGULAR</span>
-            </div>
-            <h2 class="text-3xl font-extrabold text-white tracking-tight">Angular Bug Fixing &amp; Problem Solving</h2>
-            <p class="text-slate-300 mt-3 text-base leading-relaxed">
-              I help developers, startups and software teams identify, debug and resolve Angular application issues through focused problem-solving and reliable implementation.
-            </p>
-          </div>
-
-          <!-- Services & Technical Expertise Grid -->
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12">
-
-            <!-- 10 Services List -->
-            <div class="lg:col-span-8 p-6 sm:p-8 rounded-2xl bg-brand-card border border-brand-border">
-              <h3 class="text-lg font-bold text-white mb-5 flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
-                <span>Issues &amp; Services Covered</span>
-              </h3>
-              <ol class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm text-slate-300">
-                <li class="flex items-start gap-2.5 p-3 rounded-xl bg-brand-dark/70 border border-brand-border/60">
-                  <span class="font-mono text-xs text-cyan-400 font-bold mt-0.5">01</span>
-                  <span>Angular application debugging.</span>
-                </li>
-                <li class="flex items-start gap-2.5 p-3 rounded-xl bg-brand-dark/70 border border-brand-border/60">
-                  <span class="font-mono text-xs text-cyan-400 font-bold mt-0.5">02</span>
-                  <span>TypeScript errors and runtime issues.</span>
-                </li>
-                <li class="flex items-start gap-2.5 p-3 rounded-xl bg-brand-dark/70 border border-brand-border/60">
-                  <span class="font-mono text-xs text-cyan-400 font-bold mt-0.5">03</span>
-                  <span>RxJS observable and subscription problems.</span>
-                </li>
-                <li class="flex items-start gap-2.5 p-3 rounded-xl bg-brand-dark/70 border border-brand-border/60">
-                  <span class="font-mono text-xs text-cyan-400 font-bold mt-0.5">04</span>
-                  <span>NgRx state management issues.</span>
-                </li>
-                <li class="flex items-start gap-2.5 p-3 rounded-xl bg-brand-dark/70 border border-brand-border/60">
-                  <span class="font-mono text-xs text-cyan-400 font-bold mt-0.5">05</span>
-                  <span>REST API integration and debugging.</span>
-                </li>
-                <li class="flex items-start gap-2.5 p-3 rounded-xl bg-brand-dark/70 border border-brand-border/60">
-                  <span class="font-mono text-xs text-cyan-400 font-bold mt-0.5">06</span>
-                  <span>Angular Reactive Forms validation.</span>
-                </li>
-                <li class="flex items-start gap-2.5 p-3 rounded-xl bg-brand-dark/70 border border-brand-border/60">
-                  <span class="font-mono text-xs text-cyan-400 font-bold mt-0.5">07</span>
-                  <span>Component and UI functionality issues.</span>
-                </li>
-                <li class="flex items-start gap-2.5 p-3 rounded-xl bg-brand-dark/70 border border-brand-border/60">
-                  <span class="font-mono text-xs text-cyan-400 font-bold mt-0.5">08</span>
-                  <span>Performance and unnecessary re-rendering issues.</span>
-                </li>
-                <li class="flex items-start gap-2.5 p-3 rounded-xl bg-brand-dark/70 border border-brand-border/60">
-                  <span class="font-mono text-xs text-cyan-400 font-bold mt-0.5">09</span>
-                  <span>HTTP request handling and race conditions.</span>
-                </li>
-                <li class="flex items-start gap-2.5 p-3 rounded-xl bg-brand-dark/70 border border-brand-border/60">
-                  <span class="font-mono text-xs text-cyan-400 font-bold mt-0.5">10</span>
-                  <span>Unit testing and Playwright automation support.</span>
-                </li>
-              </ol>
-            </div>
-
-            <!-- Technical Expertise -->
-            <div class="lg:col-span-4 p-6 sm:p-8 rounded-2xl bg-brand-card border border-brand-border flex flex-col justify-between">
-              <div>
-                <h3 class="text-lg font-bold text-white mb-3">Technical Expertise</h3>
-                <p class="text-xs text-slate-400 mb-5 leading-relaxed">
-                  Core frontend, state management, and testing stack used to diagnose and resolve Angular defects.
-                </p>
-                <div class="flex flex-wrap gap-2 text-xs font-mono">
-                  <span class="px-3 py-1.5 rounded-lg bg-brand-dark text-cyan-300 border border-cyan-500/30">Angular</span>
-                  <span class="px-3 py-1.5 rounded-lg bg-brand-dark text-slate-200 border border-brand-border">TypeScript</span>
-                  <span class="px-3 py-1.5 rounded-lg bg-brand-dark text-slate-200 border border-brand-border">JavaScript ES6+</span>
-                  <span class="px-3 py-1.5 rounded-lg bg-brand-dark text-slate-200 border border-brand-border">RxJS</span>
-                  <span class="px-3 py-1.5 rounded-lg bg-brand-dark text-slate-200 border border-brand-border">NgRx</span>
-                  <span class="px-3 py-1.5 rounded-lg bg-brand-dark text-slate-200 border border-brand-border">HTML5 / CSS3</span>
-                  <span class="px-3 py-1.5 rounded-lg bg-brand-dark text-slate-200 border border-brand-border">REST APIs</span>
-                  <span class="px-3 py-1.5 rounded-lg bg-brand-dark text-slate-200 border border-brand-border">Git</span>
-                  <span class="px-3 py-1.5 rounded-lg bg-brand-dark text-emerald-300 border border-emerald-500/30">Playwright</span>
-                </div>
-              </div>
-              <div class="mt-6 pt-5 border-t border-brand-border/70 text-xs font-mono text-slate-400">
-                Focused on root-cause fixes, clean TypeScript types, and regression-safe tests.
-              </div>
-            </div>
-
-          </div>
-
-          <!-- Angular Case Studies -->
-          <div class="mb-12">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
-              <div>
-                <h3 class="text-xl font-bold text-white">Angular Technical Demonstrations</h3>
-                <p class="text-xs text-slate-400 mt-1">
-                  Independent technical demonstrations documenting common Angular debugging patterns and fixes.
+                <h3 class="text-xl font-bold text-brand-text mb-2">QA Automation</h3>
+                <p class="text-sm text-brand-muted leading-relaxed mb-5">
+                  Test automation, functional testing, regression testing and Playwright-based solutions.
                 </p>
               </div>
-              <span class="inline-flex items-center self-start sm:self-auto px-2.5 py-1 rounded text-[11px] font-mono bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
-                Independent Technical Demonstration
-              </span>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-
-              <!-- Case Study 1: RxJS Race Condition -->
-              <article class="p-6 rounded-2xl bg-brand-card border border-brand-border hover:border-cyan-500/50 hover:bg-brand-cardHover transition-all duration-200 flex flex-col justify-between">
-                <div>
-                  <div class="flex items-center justify-between gap-2 mb-3">
-                    <span class="px-2.5 py-0.5 rounded text-[11px] font-mono bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
-                      Independent Technical Demonstration
-                    </span>
-                    <span class="text-xs font-mono text-slate-500">RxJS / HTTP</span>
-                  </div>
-                  <h4 class="text-lg font-bold text-white mb-2">
-                    Preventing Outdated API Responses from Overwriting Newer Search Results
-                  </h4>
-                  <p class="text-sm text-slate-400 leading-relaxed mb-4">
-                    Diagnosing out-of-order HTTP responses in search inputs and cancelling stale in-flight requests using <code class="text-cyan-400 font-mono text-xs">debounceTime</code>, <code class="text-cyan-400 font-mono text-xs">distinctUntilChanged</code>, and <code class="text-cyan-400 font-mono text-xs">switchMap</code>.
-                  </p>
-                </div>
-                <div class="pt-4 border-t border-brand-border/60 flex items-center justify-between text-xs font-mono">
-                  <a href="angular/rxjs-race-condition.html" class="text-cyan-400 hover:text-cyan-300 font-semibold inline-flex items-center gap-1">
-                    <span>Read Case Study</span>
-                    <span aria-hidden="true">→</span>
-                  </a>
-                  <a href="angular/rxjs-race-condition.md" class="text-slate-400 hover:text-white">
-                    View Markdown (.md)
-                  </a>
-                </div>
-              </article>
-
-              <!-- Case Study 2: Reactive Forms Validation -->
-              <article class="p-6 rounded-2xl bg-brand-card border border-brand-border hover:border-cyan-500/50 hover:bg-brand-cardHover transition-all duration-200 flex flex-col justify-between">
-                <div>
-                  <div class="flex items-center justify-between gap-2 mb-3">
-                    <span class="px-2.5 py-0.5 rounded text-[11px] font-mono bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
-                      Independent Technical Demonstration
-                    </span>
-                    <span class="text-xs font-mono text-slate-500">Reactive Forms</span>
-                  </div>
-                  <h4 class="text-lg font-bold text-white mb-2">
-                    Debugging and Fixing Angular Reactive Forms Validation Issues
-                  </h4>
-                  <p class="text-sm text-slate-400 leading-relaxed mb-4">
-                    Resolving hidden submit errors, out-of-sync cross-field password matching, and conditional validators using <code class="text-cyan-400 font-mono text-xs">FormGroup</code> validators, <code class="text-cyan-400 font-mono text-xs">updateValueAndValidity()</code>, and <code class="text-cyan-400 font-mono text-xs">markAllAsTouched()</code>.
-                  </p>
-                </div>
-                <div class="pt-4 border-t border-brand-border/60 flex items-center justify-between text-xs font-mono">
-                  <a href="angular/reactive-forms-validation.html" class="text-cyan-400 hover:text-cyan-300 font-semibold inline-flex items-center gap-1">
-                    <span>Read Case Study</span>
-                    <span aria-hidden="true">→</span>
-                  </a>
-                  <a href="angular/reactive-forms-validation.md" class="text-slate-400 hover:text-white">
-                    View Markdown (.md)
-                  </a>
-                </div>
-              </article>
-
-            </div>
-          </div>
-
-          <!-- Angular-Specific CTA -->
-          <div class="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-brand-card via-brand-card to-cyan-950/20 border border-cyan-500/30 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-            <div class="max-w-2xl">
-              <h3 class="text-2xl font-bold text-white mb-2">Need Help Fixing an Angular Issue?</h3>
-              <p class="text-sm text-slate-300 leading-relaxed">
-                Have an Angular bug, API integration issue or RxJS problem? Share the issue details and let's discuss a practical solution.
-              </p>
-            </div>
-            <div class="flex flex-wrap items-center gap-3 flex-shrink-0">
-              <a href="mailto:kanangandhi62@gmail.com?subject=Angular%20Bug%20Fixing%20Inquiry" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-brand-dark font-bold text-sm transition-all duration-200 shadow-glow-cyan whitespace-nowrap">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                </svg>
-                <span>Discuss an Angular Issue</span>
+              <a href="qa/" class="inline-flex items-center justify-between px-4 py-2.5 rounded-xl bg-brand-surface hover:bg-brand-blue text-brand-text text-xs font-mono font-semibold border border-brand-border transition-colors">
+                <span>Explore QA Services</span>
+                <span aria-hidden="true">→</span>
               </a>
-              <a href="#contact" class="px-4 py-3.5 rounded-xl bg-brand-dark hover:bg-brand-cardHover border border-brand-border text-xs font-mono text-slate-300 hover:text-white transition-colors whitespace-nowrap">
-                All Contact Options
+            </div>
+
+            <!-- Service 3: Angular Bug Fixing -->
+            <div class="p-6 rounded-2xl bg-brand-card border border-brand-border hover:border-brand-blue transition-colors flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <div class="w-10 h-10 rounded-xl bg-brand-surface border border-brand-border flex items-center justify-center text-brand-blue">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                    </svg>
+                  </div>
+                  <span class="text-xs font-mono text-brand-muted">RxJS, NgRx &amp; Forms</span>
+                </div>
+                <h3 class="text-xl font-bold text-brand-text mb-2">Angular Bug Fixing</h3>
+                <p class="text-sm text-brand-muted leading-relaxed mb-5">
+                  Angular debugging, TypeScript, RxJS, NgRx, API integration and Reactive Forms problem solving.
+                </p>
+              </div>
+              <a href="angular/" class="inline-flex items-center justify-between px-4 py-2.5 rounded-xl bg-brand-surface hover:bg-brand-blue text-brand-text text-xs font-mono font-semibold border border-brand-border transition-colors">
+                <span>Explore Angular Services</span>
+                <span aria-hidden="true">→</span>
               </a>
             </div>
           </div>
-
         </div>
       </section>
 
-      <!-- ABOUT SECTION -->
-      <section id="about" class="py-16 md:py-24 border-b border-brand-border/50 bg-brand-dark/60">
+      <!-- B. FEATURED PROJECTS -->
+      <section id="projects" class="py-16 md:py-20 border-b border-brand-border">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div>
+              <span class="text-xs font-mono uppercase tracking-wider text-brand-blue">02 // Featured Work</span>
+              <h2 class="text-3xl font-bold text-brand-text mt-2">Featured Projects &amp; Demonstrations</h2>
+              <p class="text-sm text-brand-muted mt-2">
+                Flagship security engineering and independent technical demonstrations.
+              </p>
+            </div>
+            <a href="projects/" class="text-xs font-mono text-brand-blue hover:underline">
+              View Unified Project Index →
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- PromptPay Guard -->
+            <div class="lg:col-span-2 p-6 sm:p-8 rounded-2xl bg-brand-card border border-brand-border flex flex-col justify-between">
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                  <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-brand-surface text-brand-success border border-brand-border">
+                    PayPal AI Agent Hackathon 2026
+                  </span>
+                  <span class="text-xs font-mono text-brand-muted">Flagship Security Project</span>
+                </div>
+                <h3 class="text-2xl font-bold text-brand-text mb-2">PromptPay Guard</h3>
+                <p class="text-sm text-brand-muted leading-relaxed mb-4">
+                  Two-Tier Zero-Trust Security Firewall for Autonomous AI Payments. Drops ~38% of malicious payloads via &lt;0.5ms in-memory heuristics, backed by Google Gemini 1.5 semantic intent reconciliation, 3-zone operational triaging via Server-Sent Events, idempotency caching, and 60 automated test suites.
+                </p>
+                <div class="flex flex-wrap gap-2 mb-6 text-xs font-mono">
+                  <span class="px-2.5 py-1 rounded bg-brand-surface border border-brand-border text-brand-text">Zero-Trust</span>
+                  <span class="px-2.5 py-1 rounded bg-brand-surface border border-brand-border text-brand-text">Node.js</span>
+                  <span class="px-2.5 py-1 rounded bg-brand-surface border border-brand-border text-brand-text">PayPal API</span>
+                  <span class="px-2.5 py-1 rounded bg-brand-surface border border-brand-border text-brand-text">Google Gemini 1.5</span>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-brand-border text-xs font-mono">
+                <a href="https://youtu.be/2_1kc6dqQbE" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg bg-brand-blue text-white font-semibold hover:bg-blue-500 transition-colors">Video Demo</a>
+                <a href="https://devpost.com/software/promptpay-guard" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg bg-brand-surface border border-brand-border text-brand-text hover:border-brand-blue transition-colors">Devpost</a>
+                <a href="https://github.com/kanangandhi93/promptpay-guard" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg bg-brand-surface border border-brand-border text-brand-text hover:border-brand-blue transition-colors">GitHub</a>
+              </div>
+            </div>
+
+            <!-- Technical Demonstrations & Security Report -->
+            <div class="p-6 rounded-2xl bg-brand-card border border-brand-border flex flex-col justify-between space-y-5">
+              <div>
+                <span class="text-[11px] font-mono text-brand-blue uppercase tracking-wider">Technical Demonstrations</span>
+                <h3 class="text-lg font-bold text-brand-text mt-1 mb-3">Angular &amp; Security Artifacts</h3>
+                <ul class="space-y-3 text-sm">
+                  <li class="p-3 rounded-xl bg-brand-surface border border-brand-border">
+                    <span class="text-[10px] font-mono text-brand-muted block mb-1">Independent Technical Demonstration</span>
+                    <a href="angular/rxjs-race-condition.html" class="font-semibold text-brand-text hover:text-brand-blue block">RxJS Request Race Condition Fix →</a>
+                  </li>
+                  <li class="p-3 rounded-xl bg-brand-surface border border-brand-border">
+                    <span class="text-[10px] font-mono text-brand-muted block mb-1">Independent Technical Demonstration</span>
+                    <a href="angular/reactive-forms-validation.html" class="font-semibold text-brand-text hover:text-brand-blue block">Angular Reactive Forms Validation →</a>
+                  </li>
+                  <li class="p-3 rounded-xl bg-brand-surface border border-brand-border">
+                    <span class="text-[10px] font-mono text-brand-success block mb-1">Sanitized Audit Report (PDF)</span>
+                    <a href="Kanan_Gandhi_Security_Assessment_Report_2026.pdf" download="Kanan_Gandhi_Security_Assessment_Report_2026.pdf" class="font-semibold text-brand-text hover:text-brand-blue block">Security Assessment Report 2026 →</a>
+                  </li>
+                </ul>
+              </div>
+              <a href="security/#cases" class="text-xs font-mono text-brand-blue hover:underline">
+                Browse all 10 Security Case Studies →
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- C. TECHNICAL EXPERTISE BY DOMAIN -->
+      <section id="skills" class="py-16 md:py-20 border-b border-brand-border bg-brand-card/30">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="max-w-2xl mb-10">
+            <span class="text-xs font-mono uppercase tracking-wider text-brand-blue">03 // Technical Expertise</span>
+            <h2 class="text-3xl font-bold text-brand-text mt-2">Skills Organized by Domain</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="p-6 rounded-2xl bg-brand-card border border-brand-border">
+              <h3 class="text-base font-bold text-brand-text mb-3">Application Security</h3>
+              <div class="flex flex-wrap gap-2 text-xs font-mono">
+                <span class="px-2.5 py-1 rounded bg-brand-surface border border-brand-border text-brand-text">Web Application Security</span>
+                <span class="px-2.5 py-1 rounded bg-brand-surface border border-brand-border text-brand-text">OWASP</span>
+                <span class="px-2.5 py-1 rounded bg-brand-surface border border-brand-border text-brand-text">Burp Suite</span>
+                <span class="px-2.5 py-1 rounded bg-brand-surface border border-brand-border text-brand-text">API Security</span>
+                <span class="px-2.5 py-1 rounded bg-brand-surface border border-brand-border text-brand-text">Vulnerability Research</span>
+              </div>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-brand-card border border-brand-border">
+              <h3 class="text-base font-bold text-brand-text mb-3">QA Automation</h3>
+              <div class="flex flex-wrap gap-2 text-xs font-mono">
+                <span class="px-2.5 py-1 rounded bg-brand-surface border border-brand-border text-brand-text">Playwright</span>
+                <span class="px-2.5 py-1 rounded bg-brand-surface border border-brand-border text-brand-text">TypeScript</span>
+                <span class="px-2.5 py-1 rounded bg-brand-surface border border-brand-border text-brand-text">Functional Testing</span>
+                <span class="px-2.5 py-1 rounded bg-brand-surface border border-brand-border text-brand-text">Regression Testing</span>
+                <span class="px-2.5 py-1 rounded bg-brand-surface border border-brand-border text-brand-text">Test Automation</span>
+              </div>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-brand-card border border-brand-border">
+              <h3 class="text-base font-bold text-brand-text mb-3">Angular Development</h3>
+              <div class="flex flex-wrap gap-2 text-xs font-mono">
+                <span class="px-2.5 py-1 rounded bg-brand-surface border border-brand-border text-brand-text">Angular</span>
+                <span class="px-2.5 py-1 rounded bg-brand-surface border border-brand-border text-brand-text">TypeScript</span>
+                <span class="px-2.5 py-1 rounded bg-brand-surface border border-brand-border text-brand-text">RxJS</span>
+                <span class="px-2.5 py-1 rounded bg-brand-surface border border-brand-border text-brand-text">NgRx</span>
+                <span class="px-2.5 py-1 rounded bg-brand-surface border border-brand-border text-brand-text">REST API Integration</span>
+                <span class="px-2.5 py-1 rounded bg-brand-surface border border-brand-border text-brand-text">Reactive Forms</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- D. ABOUT SUMMARY -->
+      <section id="about" class="py-16 md:py-20 border-b border-brand-border">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="grid md:grid-cols-12 gap-8 items-center">
-            
             <div class="md:col-span-7">
-              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md text-xs font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 mb-4">
-                <span>// 04. PROFILE</span>
-              </div>
-              <h2 class="text-2xl sm:text-3xl font-bold text-white mb-4">
-                Bridging Developer Velocity & Adversary Mindset
+              <span class="text-xs font-mono uppercase tracking-wider text-brand-blue">04 // About</span>
+              <h2 class="text-3xl font-bold text-brand-text mt-2 mb-4">
+                Practical Engineering Across Security, QA &amp; Angular
               </h2>
-              <p class="text-slate-300 leading-relaxed mb-4">
-                As a specialized <strong>Web Application Security & QA Consultant</strong>, my mission is simple: find vulnerabilities before attackers do. Traditional automated scanners miss intricate business logic flaws, nuanced authorization oversights, and race conditions.
+              <p class="text-brand-muted leading-relaxed mb-4">
+                I work across <strong class="text-brand-text">Web Application Security &amp; VAPT</strong>, <strong class="text-brand-text">QA Automation</strong>, and <strong class="text-brand-text">Angular Bug Fixing</strong>—helping teams uncover business logic and authorization vulnerabilities, build reliable automated test suites, and resolve complex frontend defects.
               </p>
-              <p class="text-slate-400 leading-relaxed mb-6">
-                I combine thorough exploratory QA methodologies with hands-on penetration testing techniques (Burp Suite, API fuzzing, scriptable tooling in Python/JS). I don’t just deliver a PDF of vulnerabilities — I provide engineering-ready reproduction steps, impact models, and concrete architectural remediations.
+              <p class="text-brand-muted leading-relaxed mb-6">
+                Rather than delivering surface-level reports, I focus on reproducible root-cause analysis, concrete code-level fixes, and maintainable verification.
               </p>
-              <div class="flex flex-wrap gap-2 text-xs font-mono">
-                <span class="px-3 py-1 rounded bg-brand-card border border-brand-border text-slate-300">✓ Threat Modeling</span>
-                <span class="px-3 py-1 rounded bg-brand-card border border-brand-border text-slate-300">✓ BOLA / IDOR Verification</span>
-                <span class="px-3 py-1 rounded bg-brand-card border border-brand-border text-slate-300">✓ Multi-Tenant Isolation</span>
-                <span class="px-3 py-1 rounded bg-brand-card border border-brand-border text-slate-300">✓ Concurrency & Race Audits</span>
-              </div>
+              <a href="about/" class="inline-flex items-center gap-2 text-sm font-mono text-brand-blue hover:underline">
+                <span>Read Full Profile</span>
+                <span aria-hidden="true">→</span>
+              </a>
             </div>
-
-            <div class="md:col-span-5">
-              <!-- Code card display -->
-              <div class="bg-brand-card rounded-2xl border border-brand-border overflow-hidden shadow-xl font-mono text-xs">
-                <div class="bg-brand-cardHover px-4 py-2.5 border-b border-brand-border flex items-center justify-between">
-                  <div class="flex items-center space-x-2">
-                    <div class="w-3 h-3 rounded-full bg-red-500/80"></div>
-                    <div class="w-3 h-3 rounded-full bg-yellow-500/80"></div>
-                    <div class="w-3 h-3 rounded-full bg-green-500/80"></div>
-                  </div>
-                  <span class="text-slate-400 text-[11px]">auditor@sec-terminal:~</span>
-                </div>
-                <div class="p-5 text-slate-300 space-y-3 leading-relaxed">
-                  <p><span class="text-emerald-400">$</span> whoami</p>
-                  <p class="text-slate-400 pl-3">"Kanan Gandhi - Web Security & QA Consultant"</p>
-                  <p><span class="text-emerald-400">$</span> cat core_focus.json</p>
-                  <pre class="text-emerald-300/90 pl-3 overflow-x-auto">{
-  "specialties": [
-    "Multi-Tenant API Authorization",
-    "Cloud Asset Exposure Audits",
-    "OAuth 2.0 / Session Hardening",
-    "Continuous QA Pentesting"
-  ],
-  "mindset": "Offensive Rigor + QA Precision"
+            <div class="md:col-span-5 p-6 rounded-2xl bg-brand-card border border-brand-border font-mono text-xs space-y-2.5">
+              <div class="text-brand-muted">// core_services.json</div>
+              <pre class="text-brand-text overflow-x-auto leading-relaxed">{
+  "security": "Web &amp; API VAPT, OWASP Top 10",
+  "qa": "Playwright, TypeScript, Regression",
+  "angular": "RxJS, NgRx, Reactive Forms",
+  "focus": "Root-cause fixes &amp; verification"
 }</pre>
-                  <p><span class="text-emerald-400">$</span> status --active</p>
-                  <p class="text-cyan-400 pl-3">"Open for vulnerability assessments & QA audits"</p>
-                </div>
-              </div>
             </div>
-
           </div>
         </div>
       </section>
 
-      <!-- CONTACT SECTION -->
-      <section id="contact" class="py-16 md:py-24 bg-brand-dark/80">
+      <!-- E. CONTACT SUMMARY -->
+      <section id="contact" class="py-16 md:py-20 bg-brand-card/30">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md text-xs font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 mb-4">
-            <span>// 05. COLLABORATION</span>
-          </div>
-
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-4">
-            Need an Audit or Pentest for Your Application?
-          </h2>
-
-          <p class="text-slate-300 text-base max-w-xl mx-auto mb-8 leading-relaxed">
-            Whether you need a dedicated Web Application Security assessment, pre-release QA verification, or an audit of your API endpoints, let's talk.
+          <span class="text-xs font-mono uppercase tracking-wider text-brand-blue">05 // Contact</span>
+          <h2 class="text-3xl font-bold text-brand-text mt-2 mb-4">Start a Technical Conversation</h2>
+          <p class="text-brand-muted text-base max-w-xl mx-auto mb-8">
+            Reach out for Web Application Security assessments, QA Automation with Playwright, or Angular Bug Fixing.
           </p>
 
-          <!-- Contact Cards Grid -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-lg mx-auto mb-8">
-            
-            <!-- Email Box -->
-            <div class="p-5 rounded-2xl bg-brand-card border border-brand-border hover:border-emerald-500/40 text-left transition-all">
-              <div class="flex items-center justify-between mb-2">
-                <span class="text-xs font-mono text-slate-400">Direct Email</span>
-                <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                </svg>
-              </div>
-              <a href="mailto:kanangandhi62@gmail.com" class="text-sm font-semibold text-white hover:text-emerald-400 block truncate">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-lg mx-auto mb-8 text-left">
+            <div class="p-5 rounded-2xl bg-brand-card border border-brand-border">
+              <span class="text-xs font-mono text-brand-muted block mb-1">Direct Email</span>
+              <a href="mailto:kanangandhi62@gmail.com" class="text-sm font-semibold text-brand-text hover:text-brand-blue block truncate">
                 kanangandhi62@gmail.com
               </a>
-              <button onclick="copyEmail()" id="copy-email-btn" class="mt-2 text-xs font-mono text-emerald-400 hover:text-emerald-300 flex items-center gap-1">
-                <span>Copy address</span>
+              <button onclick="copyEmail()" id="copy-email-btn" class="mt-2 text-xs font-mono text-brand-blue hover:underline">
+                Copy address
               </button>
             </div>
-
-            <!-- LinkedIn Box -->
-            <div class="p-5 rounded-2xl bg-brand-card border border-brand-border hover:border-sky-500/40 text-left transition-all">
-              <div class="flex items-center justify-between mb-2">
-                <span class="text-xs font-mono text-slate-400">Professional Network</span>
-                <svg class="w-4 h-4 text-sky-400" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-                </svg>
+            <div class="p-5 rounded-2xl bg-brand-card border border-brand-border">
+              <span class="text-xs font-mono text-brand-muted block mb-1">Professional Network</span>
+              <span class="text-sm font-semibold text-brand-text block">LinkedIn &amp; GitHub</span>
+              <div class="mt-2 flex items-center gap-4 text-xs font-mono">
+                <a href="https://www.linkedin.com/in/kanan-gandhi-159449a2/" target="_blank" rel="noopener noreferrer" class="text-brand-blue hover:underline">LinkedIn →</a>
+                <a href="https://github.com/kanangandhi93" target="_blank" rel="noopener noreferrer" class="text-brand-blue hover:underline">GitHub →</a>
               </div>
-              <span class="text-sm font-semibold text-white block">LinkedIn Profile</span>
-              <a href="https://www.linkedin.com/in/kanan-gandhi-159449a2/" target="_blank" rel="noopener noreferrer" class="mt-2 text-xs font-mono text-sky-400 hover:text-sky-300 flex items-center gap-1">
-                <span>Connect on LinkedIn →</span>
-              </a>
             </div>
-
           </div>
 
-          <!-- Direct CTA mailto button -->
-          <a href="mailto:kanangandhi62@gmail.com?subject=Security%20%2F%20QA%20Consulting%20Inquiry" class="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-brand-dark font-bold text-sm transition-all duration-200 shadow-glow-emerald">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
-            </svg>
-            Send Inquiry via Email
+          <a href="contact/" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-brand-blue hover:bg-blue-500 text-white font-semibold text-sm transition-colors">
+            <span>Choose Inquiry Category</span>
+            <span aria-hidden="true">→</span>
           </a>
-
         </div>
       </section>
 
     </main>
 
-    <!-- FOOTER -->
-    <footer class="border-t border-brand-border py-8 bg-brand-dark text-xs text-slate-500 font-mono">
+    <!-- Global Footer -->
+    <footer class="border-t border-brand-border py-8 bg-brand-bg text-xs text-brand-muted font-mono">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div>
-          © 2026 Kanan Gandhi. Minimalist Web App Security & QA Consulting.
-        </div>
+        <div>© 2026 Kanan Gandhi. Security, QA Automation &amp; Angular Development.</div>
         <div class="flex items-center space-x-6">
-          <a href="https://github.com/kanangandhi93" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition-colors">GitHub</a>
-          <a href="https://www.linkedin.com/in/kanan-gandhi-159449a2/" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition-colors">LinkedIn</a>
-          <a href="mailto:kanangandhi62@gmail.com" class="hover:text-emerald-400 transition-colors">Email</a>
+          <a href="https://github.com/kanangandhi93" target="_blank" rel="noopener noreferrer" class="hover:text-brand-text transition-colors">GitHub</a>
+          <a href="https://www.linkedin.com/in/kanan-gandhi-159449a2/" target="_blank" rel="noopener noreferrer" class="hover:text-brand-text transition-colors">LinkedIn</a>
+          <a href="mailto:kanangandhi62@gmail.com" class="hover:text-brand-text transition-colors">Email</a>
         </div>
       </div>
     </footer>
 
   </div>
 
-  <!-- MODAL FOR DETAILED CASE STUDIES -->
-  <div id="case-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/80 modal-backdrop-blur">
-    <div class="relative bg-brand-card w-full max-w-2xl rounded-2xl border border-brand-border p-6 sm:p-8 max-h-[90vh] overflow-y-auto shadow-2xl">
-      
-      <!-- Close button -->
-      <button onclick="closeCaseModal()" class="absolute top-5 right-5 text-slate-400 hover:text-white p-2">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-        </svg>
-      </button>
-
-      <div id="modal-content">
-        <!-- Injected via JavaScript -->
-      </div>
-    </div>
-  </div>
-
-  <!-- Interactive Scripts -->
-  <script>
-    // Sanitized Case Study Data (Strictly Anonymized & Redacted)
-    const caseStudies = {
-      case_telecom_http_login: {
-        title: "Cleartext Credential Transmission via Hardcoded HTTP Form Action",
-        target: "National Telecommunications & Mobile Carrier",
-        severity: "P4 / MEDIUM (CVSS 6.5 - Bugcrowd Verified)",
-        severityColor: "text-yellow-400 border-yellow-500/30 bg-yellow-500/10",
-        category: "Authentication & Transport Security",
-        filePath: "cases/plaintext-login-siteminder-exposure.html",
-        overview: "During an external authentication flow audit of enterprise customer SSO gateways, a transport security flaw was discovered on the CA SiteMinder login portal. While the page was rendered over HTTPS, the login form submission target was hardcoded to unencrypted HTTP. Submitting credentials causes the browser to send passwords in plaintext over port 80 across the network to the edge reverse proxy before any redirect to HTTPS occurs, exposing users to passive MITM eavesdropping. In addition, internal SSO architecture parameters (REALMOID, SMAGENTNAME) were disclosed, and the form lacked anti-CSRF protection and server-side rate limiting.",
-        exploitation: [
-          "Inspected DOM of /signon/portal/login.fcc and identified form ACTION='http://www.[redacted].com.au/siteminderagent/portal/login.fcc'.",
-          "Submitted sample credentials via HTTP POST over port 80; verified that credentials are transmitted across the wire in cleartext prior to the edge returning an HTTP 302 redirect.",
-          "Identified exposed internal CA SiteMinder identifiers: REALMOID (06-dd57b946-...) and SMAGENTNAME.",
-          "Demonstrated absence of anti-CSRF tokens and verified that brute-force rate limiting relies solely on client-side SMTRYNO cookie."
-        ],
-        impact: "Plaintext credential interception by network eavesdroppers on untrusted networks (Wi-Fi, ISP, compromised routers), unauthorized SSO access, and unthrottled credential stuffing.",
-        remediation: [
-          "Update the login form ACTION attribute to strictly enforce HTTPS (https://...).",
-          "Deploy Strict-Transport-Security (HSTS) with includeSubDomains and preload.",
-          "Enforce Content Security Policy (CSP) form-action directive to block HTTP form destinations.",
-          "Implement server-side rate limiting and embed per-session anti-CSRF tokens in the login form."
-        ]
-      },
-
-
-      case_telecom_cocoon: {
-        title: "Exposure of EOL Apache Cocoon Framework & Unpatched CVEs",
-        target: "Major National Telecommunications Provider",
-        severity: "P5 / INFORMATIONAL (CVSS 5.3 - Bugcrowd Verified)",
-        severityColor: "text-sky-400 border-sky-500/30 bg-sky-500/10",
-        category: "Component Vulnerabilities & Perimeter Hardening",
-        filePath: "cases/outdated-framework-known-cves.html",
-        overview: "External perimeter auditing identified enterprise facility portals running retired Apache Cocoon 2.0.4 on Apache Tomcat. The unmaintained framework contains multiple unpatched CVEs including Critical XXE (CVE-2023-49733, CVSS 9.8) and SQL Injection (CVE-2022-45135, CVSS 8.8). Comparative edge testing revealed inconsistent Akamai WAF rules between cluster nodes, leaving the primary portal accessible without challenge and leaking internal build and XML namespace metadata.",
-        exploitation: [
-          "Observed X-Cocoon-Version: 2.0.4 and Server: Apache-Coyote/1.1 response headers on public GET requests.",
-          "Unauthenticated access to FM1 login interface exposed build version 3.7.6.0, XML SQL transformer namespaces, and XSLT Java language bindings.",
-          "Identified multiple unpatched public CVEs in Cocoon 2.0.4: CVE-2023-49733 (XXE 9.8), CVE-2022-45135 (SQLi 8.8), and CVE-2025-24783 (predictable PRNG session IDs).",
-          "Conducted comparative edge testing: FM2 strictly enforced WAF rule #18 on all GET paths, while FM1 permitted unauthenticated reconnaissance directly through to the Tomcat servlet."
-        ],
-        impact: "Exposes enterprise infrastructure to high-severity unpatched CVE exploits (XXE arbitrary file read, database SQL injection, and session hijacking) should perimeter filters fail.",
-        remediation: [
-          "Decommission and migrate away from retired Apache Cocoon to a supported enterprise framework.",
-          "Apply FM2's strict Akamai WAF Rule #18 uniformly across all portal cluster nodes.",
-          "Strip X-Cocoon-Version and Server response headers at the edge reverse proxy layer.",
-          "Disable external XML entity resolution (disallow-doctype-decl) across all XML processing pipelines."
-        ]
-      },
-
-
-      case_automotive_waf: {
-        title: "Direct Origin Access & WAF Bypass via Header IP Disclosure",
-        target: "Global Connected Vehicle & EV Enterprise",
-        severity: "HIGH (CVSS 7.5 - Bugcrowd Verified)",
-        severityColor: "text-amber-400 border-amber-500/30 bg-amber-500/10",
-        category: "Infrastructure Security & WAF Bypass",
-        filePath: "cases/waf-bypass-origin-disclosure.html",
-        overview: "External edge auditing uncovered that CDN latency profiling headers leaked backend origin IP addresses. Using DNS resolution overrides (--resolve), direct origin connectivity was established, completely bypassing the Akamai WAF perimeter on the core authentication gateway. Furthermore, internal subnet spoofing via the Client-IP header triggered unhandled exceptions and persistent HTTP 500 Denial of Service conditions on the vehicle API.",
-        exploitation: [
-          "Discovered origin IP addresses leaked through OriginIP and latency profiling headers.",
-          "Forced DNS resolution directly to origin IPs using curl --resolve while preserving SNI: observed HTTP 200 OK directly from backend, completely bypassing Akamai WAF rules.",
-          "Tested internal subnet spoofing (192.168.90.0/24); observed differential backend cluster routing.",
-          "Sent Client-IP: 192.168.90.100 to vehicle API; observed persistent HTTP 500 unhandled backend crashes (DoS vector)."
-        ],
-        impact: "Complete circumvention of enterprise WAF protections (unrestricted credential stuffing & OAuth fuzzing), service disruption via Client-IP crash, and internal datacenter architecture leakage.",
-        remediation: [
-          "Configure origin firewalls (Security Groups) to drop all inbound traffic not originating from verified Akamai IP CIDR blocks (Origin Shielding).",
-          "Strip custom OriginIP and latency profiling headers before returning responses to clients.",
-          "Sanitize client-supplied proxy headers (Client-IP, X-Forwarded-For) at the edge reverse proxy layer."
-        ]
-      },
-
-      case_edtech_terms: {
-        title: "Missing Server-Side Enforcement of Terms Acceptance",
-        target: "EdTech & Online Learning Platform",
-        severity: "LOW / COMPLIANCE (CWE-20 / CWE-840)",
-        severityColor: "text-sky-400 border-sky-500/30 bg-sky-500/10",
-        category: "Business Logic Flaw & Compliance QA",
-        filePath: "cases/terms-acceptance-validation.html",
-        overview: "During security and QA auditing of the user onboarding service, a business logic validation flaw was identified on the registration endpoint. The application relies primarily on front-end controls to enforce user consent. By intercepting and altering the registration payload to explicitly set has_accepted_terms_and_condition: false, the server-side API still accepts the registration, provisions the account, and issues authentication tokens.",
-        exploitation: [
-          "Navigated to signup interface and entered valid registration credentials.",
-          "Intercepted outbound HTTP POST to /api/users/register/ using Burp Suite proxy.",
-          "Modified payload parameter has_accepted_terms_and_condition from true to false.",
-          "Observed response HTTP 201 Created with valid access_token and refresh_token, creating user profile with has_accepted_terms_and_condition: false and terms_accepted_at: null."
-        ],
-        impact: "Regulatory and legal exposure under GDPR/CCPA for processing user data without verifiable consent; undermines contractual enforceability of terms of service and liability limitations.",
-        remediation: [
-          "Enforce server-side schema validation (Express validator / Django DRF serializer) requiring has_accepted_terms_and_condition === true.",
-          "Reject any registration payload with HTTP 400 Bad Request if mandatory terms consent is false or missing.",
-          "Add negative integration test cases to the automated QA regression suite."
-        ]
-      },
-
-      case_ecommerce_bac: {
-        title: "Broken Access Control in Supplier Insights API",
-        target: "Enterprise E-Commerce Platform",
-        severity: "HIGH (CVSS 8.5)",
-        severityColor: "text-amber-400 border-amber-500/30 bg-amber-500/10",
-        category: "API Security / BOLA / Multi-Tenant Isolation",
-        filePath: "cases/broken-access-control.html",
-        overview: "In a major e-commerce supplier portal, authorization logic relied exclusively on a client-controlled HTTP header (Supplier-Id). Authenticated users could tamper with this header to access sales performance, revenue recommendations, and private business intelligence belonging to competing suppliers across the marketplace.",
-        exploitation: [
-          "Authenticated as a standard registered supplier with valid session cookie.",
-          "Intercepted POST request to `/api/insights/business-dashboard/fetchProductsWithRecommendations`.",
-          "Modified the HTTP header from `Supplier-Id: [Own_ID]` to `Supplier-Id: [Victim_ID]`.",
-          "Observed HTTP 200 OK responses leaking complete sales and order records for the target supplier without permission checks."
-        ],
-        impact: "Severe breakdown of tenant isolation across multi-vendor marketplace; competitor data scraping possible at automated scale.",
-        remediation: [
-          "Do not trust client-controlled headers for authorization decisions.",
-          "Derive user and supplier identity strictly from validated server-side session tokens.",
-          "Enforce backend validation verifying session.supplier_id matches the requested entity."
-        ]
-      },
-      case_ridehailing_storage: {
-        title: "Complete Data Exposure via File Storage API & CORS Wildcard",
-        target: "International Ride-Hailing Platform",
-        severity: "CRITICAL (CVSS 9.1)",
-        severityColor: "text-red-400 border-red-500/30 bg-red-500/10",
-        category: "Cloud & Storage Security / IDOR / CORS",
-        filePath: "cases/cloud-storage-exfiltration.html",
-        overview: "Discovered an unauthenticated file storage endpoint backed by CloudFront and an Envoy service mesh. The API served stored files directly by UUID without authentication, while returning a permissive `Access-Control-Allow-Origin: *` wildcard header.",
-        exploitation: [
-          "Sent unauthenticated GET requests to `/api/v1/files/{uuid}` and confirmed HTTP 200 responses returning binary image/document streams.",
-          "Confirmed CORS response header: `access-control-allow-origin: *`.",
-          "Analyzed UUID format: confirmed sequential millisecond timestamps encoded in UUIDv7 structure.",
-          "Constructed proof-of-concept cross-origin fetch script that silently reads victim documents from an attacker-controlled website."
-        ],
-        impact: "Zero-interaction exfiltration of sensitive platform assets including KYC driver documents, license scans, and personal receipts.",
-        remediation: [
-          "Mandate authentication and authorization claims on all file read operations.",
-          "Remove CORS wildcard (*) and restrict allowed origins strictly to trusted first-party domains.",
-          "Transition all client file downloads to short-lived HMAC pre-signed URLs."
-        ]
-      },
-      case_retail_pki: {
-        title: "Public Exposure of Internal PKI Trust Chain via JWKS x5c",
-        target: "Multinational Retail & Fashion Conglomerate",
-        severity: "CRITICAL (CVSS 9.3)",
-        severityColor: "text-red-400 border-red-500/30 bg-red-500/10",
-        category: "PKI & Cryptographic Architecture / Reconnaissance",
-        filePath: "cases/pki-infrastructure-exposure.html",
-        overview: "A public OpenAM JWKS endpoint leaked full X.509 certificate chains in the `x5c` parameter. Certificate extensions pointed to internal Certificate Authority URLs that resolved publicly on the internet, allowing unauthenticated public download of the Root CA, Sub CA, 15KB Certificate Revocation List (CRL), and active OCSP responder.",
-        exploitation: [
-          "Parsed JWKS JSON response from `/oauth2/connect/jwk_uri` and extracted CDP/AIA certificate extensions.",
-          "Resolved internal PKI server hostnames via public DNS (`195.77.x.x`).",
-          "Downloaded valid DER-encoded ASN.1 Root CA and Subordinate CA certificates via unauthenticated HTTP GET.",
-          "Downloaded 15,494 byte CRL file and confirmed active OCSP responder functionality via POST /ocsp.",
-          "Extracted internal corporate hostnames (`*.central.[redacted].grp`) from SAN extensions, mapping internal network topology."
-        ],
-        impact: "Complete exposure of enterprise internal trust hierarchy, enabling internal network TLS interception, service mapping, and potential MiTM attacks when chained with SSRF.",
-        remediation: [
-          "Strip `x5c` certificate chains from public JWKS responses; provide only standard public key components (n, e).",
-          "Place internal PKI servers and OCSP responders behind corporate VPNs and block all public internet access.",
-          "Rotate exposed intermediate CA certificates and revoke compromised keys."
-        ]
-      },
-      case_hospitality_oauth: {
-        title: "Exposed OAuth2 Client Credentials in Client-Side JavaScript Bundle",
-        target: "Global Hospitality Management System",
-        severity: "HIGH (CVSS 8.2)",
-        severityColor: "text-amber-400 border-amber-500/30 bg-amber-500/10",
-        category: "Authentication & Secrets Management",
-        filePath: "cases/oauth-secrets.html",
-        overview: "During static review of a compiled React frontend application, unminified environment configuration variables revealed a production OAuth2 `client_secret`, `client_id`, internal token exchange URLs, and PingFederate SSO configurations.",
-        exploitation: [
-          "Downloaded and analyzed production JavaScript bundle (`main.[hash].js`).",
-          "Extracted valid `client_secret` alongside PingFederate SAML logout URLs and gateway endpoints.",
-          "Executed POST request to token service gateway `/v1/auth-service/token.auth` with extracted secret.",
-          "Server accepted the authorization_code grant type, validated origin headers, and confirmed secret authenticity."
-        ],
-        impact: "Enables arbitrary token minting, internal SSO infrastructure mapping, and potential impersonation of corporate client applications.",
-        remediation: [
-          "Migrate all public single-page applications to OAuth 2.0 PKCE (RFC 7636), which eliminates client secrets.",
-          "Immediately revoke and rotate all leaked OAuth client credentials.",
-          "Deploy TruffleHog / GitGuardian secret scanning in CI/CD pipeline."
-        ]
-      },
-      case_healthcare_session: {
-        title: "Session Replay & Dynamic Account Switching via Session Overwrite",
-        target: "Healthcare & Genetic Analytics Platform",
-        severity: "HIGH (CVSS 8.0)",
-        severityColor: "text-amber-400 border-amber-500/30 bg-amber-500/10",
-        category: "Session Management & Integrity QA",
-        filePath: "cases/session-integrity.html",
-        overview: "The application relied solely on a `sessionid` cookie without binding sessions to client IP or device context. Supplying a different user's session identifier in an active browser request caused the backend to respond with Set-Cookie headers that overwrote the browser cookie, dynamically switching the logged-in user state.",
-        exploitation: [
-          "Captured session cookie from User A session.",
-          "Injected session cookie into independent clean browser session; observed immediate access to User A health profile without challenge.",
-          "Intercepted outbound GET /user/ from User B and replaced cookie with User A's session.",
-          "Server accepted modified cookie and returned headers instructing the browser to overwrite its session, immediately switching active user context to User A."
-        ],
-        impact: "Direct account takeover and dynamic session hijacking without session fixation protection or anomaly detection.",
-        remediation: [
-          "Bind session tokens to client TLS context or device fingerprinting.",
-          "Regenerate session identifiers upon authentication and reject client-supplied session switching.",
-          "Invalidate sessions globally on logout and state changes."
-        ]
-      },
-      case_fintech_graphql: {
-        title: "Unauthenticated User Registration & Auto-Confirmed JWT Minting",
-        target: "Pan-African Mobile Banking Platform",
-        severity: "HIGH (CVSS 7.5)",
-        severityColor: "text-amber-400 border-amber-500/30 bg-amber-500/10",
-        category: "API & GraphQL Security",
-        filePath: "cases/graphql-open-registration.html",
-        overview: "The production Strapi CMS backend exposed an unrestricted GraphQL endpoint allowing unauthenticated users to execute `register` mutations with automatic email confirmation. Anyone could create active production accounts and obtain valid JWT bearer tokens across 1,350+ live production accounts.",
-        exploitation: [
-          "Sent unauthenticated POST request to `/graphql` with mutation: `register(input:{username, email, password})`.",
-          "Received HTTP 200 response with `confirmed: true` account status without email verification.",
-          "Executed `login` mutation with created credentials to receive valid production JWT bearer token.",
-          "Used JWT to query authenticated endpoints (`me`, `uploadFiles`, schema introspection)."
-        ],
-        impact: "Unauthorized authenticated foothold on live financial CMS infrastructure, enabling automated account creation and attack surface expansion.",
-        remediation: [
-          "Disable public self-registration mutations on production GraphQL endpoints.",
-          "Enforce mandatory email verification tokens before activating account status.",
-          "Restrict administrative CMS endpoints behind internal VPN / IP allowlisting."
-        ]
-      }
-    };
-
-    // Filter functionality
-    let currentFilter = 'all';
-
-    function applyFilter(filterKey, shouldScroll = false) {
-      currentFilter = filterKey;
-      const cards = document.querySelectorAll('.case-card');
-      let visible = 0;
-
-      // Update active state on filter buttons
-      document.querySelectorAll('.filter-btn').forEach(btn => {
-        if (btn.getAttribute('data-filter') === filterKey) {
-          btn.className = 'filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-all bg-emerald-500 text-brand-dark font-bold shadow-sm';
-        } else {
-          btn.className = 'filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-all bg-brand-dark hover:bg-slate-800 text-slate-300 border border-brand-border';
-        }
-      });
-
-      // Clear search input when explicit category/severity filter is applied
-      const searchInput = document.getElementById('search-input');
-      if (searchInput && searchInput.value) {
-        searchInput.value = '';
-      }
-
-      cards.forEach(card => {
-        const cat = card.getAttribute('data-category');
-        const sev = card.getAttribute('data-severity');
-
-        let match = false;
-        if (filterKey === 'all') {
-          match = true;
-        } else if (filterKey.startsWith('category-') && cat === filterKey) {
-          match = true;
-        } else if (filterKey.startsWith('severity-') && sev === filterKey) {
-          match = true;
-        }
-
-        if (match) {
-          card.classList.remove('hidden');
-          visible++;
-        } else {
-          card.classList.add('hidden');
-        }
-      });
-
-      updateCount(visible);
-
-      if (shouldScroll) {
-        scrollToElement('cases');
-      }
-    }
-
-    // Live search functionality
-    function searchCases(query, shouldScroll = false) {
-      const q = query.trim().toLowerCase();
-      const cards = document.querySelectorAll('.case-card');
-      let visible = 0;
-
-      cards.forEach(card => {
-        const text = card.textContent.toLowerCase();
-        const tags = (card.getAttribute('data-tags') || '').toLowerCase();
-
-        if (!q || text.includes(q) || tags.includes(q)) {
-          card.classList.remove('hidden');
-          visible++;
-        } else {
-          card.classList.add('hidden');
-        }
-      });
-
-      // Update input if called programmatically
-      const searchInput = document.getElementById('search-input');
-      if (searchInput && searchInput.value !== query) {
-        searchInput.value = query;
-      }
-
-      updateCount(visible);
-
-      if (shouldScroll) {
-        scrollToElement('cases');
-      }
-    }
-
-    function updateCount(visible) {
-      const countEl = document.getElementById('visible-count');
-      const noResults = document.getElementById('no-results');
-      if (countEl) countEl.innerText = visible;
-      if (noResults) {
-        if (visible === 0) {
-          noResults.classList.remove('hidden');
-        } else {
-          noResults.classList.add('hidden');
-        }
-      }
-    }
-
-    function scrollToElement(id) {
-      const el = document.getElementById(id);
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth' });
-      }
-    }
-
-    function handleCardClick(event, caseKey) {
-      openCaseModal(caseKey);
-    }
-
-    function openCaseModal(caseKey) {
-      const data = caseStudies[caseKey];
-      if (!data) return;
-
-      const modal = document.getElementById('case-modal');
-      const container = document.getElementById('modal-content');
-
-      container.innerHTML = `
-        <div class="mb-4">
-          <div class="flex items-center justify-between mb-2">
-            <span class="inline-flex items-center px-2.5 py-1 rounded text-xs font-mono font-bold border ${data.severityColor}">
-              ${data.severity}
-            </span>
-            <a href="${data.filePath}" target="_blank" class="text-xs font-mono text-cyan-400 hover:text-cyan-300 flex items-center gap-1 border border-cyan-500/30 px-2 py-0.5 rounded bg-cyan-950/20">
-              <span>View Markdown File</span>
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-            </a>
-          </div>
-          <h3 class="text-2xl font-bold text-white mb-1">${data.title}</h3>
-          <p class="text-xs font-mono text-slate-400">Target: <span class="text-cyan-400 font-bold">${data.target}</span></p>
-          <p class="text-xs font-mono text-slate-500 mt-0.5">${data.category}</p>
-        </div>
-
-        <div class="space-y-5 text-sm text-slate-300">
-          <div>
-            <h4 class="text-xs font-mono uppercase tracking-wider text-slate-400 font-semibold mb-1">Executive Summary</h4>
-            <p class="leading-relaxed bg-brand-dark/60 p-3.5 rounded-xl border border-brand-border/60">${data.overview}</p>
-          </div>
-
-          <div>
-            <h4 class="text-xs font-mono uppercase tracking-wider text-slate-400 font-semibold mb-2">Proof of Concept & Exploitation Flow (Sanitized)</h4>
-            <ul class="space-y-1.5 font-mono text-xs text-slate-300 bg-brand-dark/60 p-3.5 rounded-xl border border-brand-border/60">
-              ${data.exploitation.map(step => `<li class="flex items-start gap-2"><span class="text-red-400 font-bold">›</span><span>${step}</span></li>`).join('')}
-            </ul>
-          </div>
-
-          <div>
-            <h4 class="text-xs font-mono uppercase tracking-wider text-slate-400 font-semibold mb-1">Business Impact</h4>
-            <p class="leading-relaxed text-red-300/90 bg-red-950/20 p-3.5 rounded-xl border border-red-900/40">${data.impact}</p>
-          </div>
-
-          <div>
-            <h4 class="text-xs font-mono uppercase tracking-wider text-slate-400 font-semibold mb-2">Remediation & QA Fix Guidance</h4>
-            <ul class="space-y-1.5 font-mono text-xs text-emerald-300/90 bg-emerald-950/20 p-3.5 rounded-xl border border-emerald-900/40">
-              ${data.remediation.map(fix => `<li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span><span>${fix}</span></li>`).join('')}
-            </ul>
-          </div>
-        </div>
-
-        <div class="mt-6 pt-4 border-t border-brand-border flex items-center justify-between">
-          <a href="${data.filePath}" target="_blank" class="text-xs font-mono text-cyan-400 hover:underline">
-            📄 Open Standalone Report (${data.filePath})
-          </a>
-          <button onclick="closeCaseModal()" class="px-5 py-2 text-xs font-mono font-semibold rounded-lg bg-brand-dark hover:bg-slate-800 text-white border border-brand-border transition-colors">
-            Close Advisory
-          </button>
-        </div>
-      `;
-
-      modal.classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeCaseModal() {
-      const modal = document.getElementById('case-modal');
-      modal.classList.add('hidden');
-      document.body.style.overflow = '';
-    }
-
-    // Close on backdrop click
-    document.getElementById('case-modal').addEventListener('click', function(e) {
-      if (e.target === this) {
-        closeCaseModal();
-      }
-    });
-
-    // Close on Escape key
-    document.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape') {
-        closeCaseModal();
-      }
-    });
-
-    // Mobile menu toggle
-    const mobileBtn = document.getElementById('mobile-menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-    if (mobileBtn && mobileMenu) {
-      mobileBtn.addEventListener('click', () => {
-        mobileMenu.classList.toggle('hidden');
-      });
-      // Close menu when clicking link
-      mobileMenu.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', () => {
-          mobileMenu.classList.add('hidden');
-        });
-      });
-    }
-
-    // Copy Email Function
-    function copyEmail() {
-      const email = 'kanangandhi62@gmail.com';
-      navigator.clipboard.writeText(email).then(() => {
-        const btn = document.getElementById('copy-email-btn');
-        btn.innerHTML = '<span class="text-emerald-300">✓ Address copied!</span>';
-        setTimeout(() => {
-          btn.innerHTML = '<span>Copy address</span>';
-        }, 2500);
-      });
-    }
-  </script>
+  <script src="assets/js/site.js"></script>
 </body>
 </html>

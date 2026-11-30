@@ -12,6 +12,11 @@ In an Angular Reactive Form with password confirmation and conditional fields (e
 2. Changing the `password` field does not re-evaluate the `confirmPassword` mismatch error if `confirmPassword` was already filled in.
 3. Toggling `accountType` from `"Personal"` to `"Business"` leaves the form invalid or valid inconsistently because `taxId` validators are not updated and recalculated.
 
+### Reproduction Steps
+1. Click **Submit** on an untouched form — no field-level errors appear.
+2. Enter matching passwords in `password` and `confirmPassword`, then edit `password` — mismatch error does not appear.
+3. Switch `accountType` from `"Personal"` to `"Business"` — `taxId` required state does not update form validity until the field is manually edited.
+
 ---
 
 ## 2. Root Cause

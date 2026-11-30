@@ -1,0 +1,315 @@
+---
+layout: null
+---
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QA Automation &amp; Testing | Kanan Gandhi</title>
+  <meta name="description" content="QA Automation &amp; Testing by Kanan Gandhi — Playwright, TypeScript, functional and regression testing, API testing, and negative/boundary verification.">
+  <meta name="keywords" content="QA Automation, Playwright, TypeScript, Functional Testing, Regression Testing, API Testing, Negative Testing, Kanan Gandhi">
+  <link rel="canonical" href="https://kanangandhi93.github.io/portfolio/qa/">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              bg: '#0B1120',
+              card: '#111C30',
+              surface: '#17243A',
+              blue: '#3B82F6',
+              text: '#F8FAFC',
+              muted: '#94A3B8',
+              success: '#22C55E',
+              border: '#26364D',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="../assets/css/theme.css">
+</head>
+<body class="bg-brand-bg text-brand-text font-sans antialiased selection:bg-brand-blue/30 selection:text-white min-h-screen flex flex-col">
+
+  <div class="fixed inset-0 pointer-events-none z-0 bg-grid-pattern opacity-40"></div>
+
+  <div class="relative z-10 flex flex-col min-h-screen">
+
+    <!-- Global Header -->
+    <header class="sticky top-0 z-40 bg-brand-bg/90 backdrop-blur-md border-b border-brand-border">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        <a href="../index.html" class="flex items-center gap-3 group">
+          <div class="w-9 h-9 rounded-lg bg-brand-card border border-brand-border flex items-center justify-center text-brand-blue group-hover:border-brand-blue transition-colors font-mono font-bold text-sm">KG</div>
+          <div>
+            <span class="font-bold text-brand-text text-base tracking-tight group-hover:text-brand-blue transition-colors block leading-tight">Kanan Gandhi</span>
+            <span class="block text-[11px] font-mono text-brand-muted">Security • QA • Angular</span>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium" aria-label="Main Navigation">
+          <a href="../index.html" class="text-brand-muted hover:text-brand-text transition-colors">Home</a>
+          <div class="relative">
+            <button id="services-dropdown-btn" type="button" aria-expanded="false" aria-haspopup="true" class="inline-flex items-center gap-1 text-brand-blue font-semibold py-1">
+              <span>Services</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div id="services-dropdown-menu" class="hidden absolute left-0 mt-2 w-60 rounded-xl bg-brand-card border border-brand-border shadow-xl py-2 z-50">
+              <a href="../security/" class="block px-4 py-2.5 text-sm text-brand-text hover:bg-brand-surface transition-colors">
+                <span class="font-semibold block">Security &amp; VAPT</span>
+                <span class="text-xs text-brand-muted font-mono">Audit dashboard &amp; 10 findings</span>
+              </a>
+              <a href="../qa/" class="block px-4 py-2.5 text-sm text-brand-blue bg-brand-surface font-semibold">
+                <span class="block">QA Automation</span>
+                <span class="text-xs text-brand-muted font-mono font-normal">Playwright, TypeScript &amp; API QA</span>
+              </a>
+              <a href="../angular/" class="block px-4 py-2.5 text-sm text-brand-text hover:bg-brand-surface transition-colors">
+                <span class="font-semibold block">Angular Bug Fixing</span>
+                <span class="text-xs text-brand-muted font-mono">RxJS, NgRx &amp; Reactive Forms</span>
+              </a>
+            </div>
+          </div>
+          <a href="../projects/" class="text-brand-muted hover:text-brand-text transition-colors">Projects</a>
+          <a href="../about/" class="text-brand-muted hover:text-brand-text transition-colors">About</a>
+          <a href="../contact/" class="text-brand-muted hover:text-brand-text transition-colors">Contact</a>
+        </nav>
+
+        <div class="hidden md:flex items-center gap-3">
+          <a href="../contact/" class="px-4 py-2 rounded-lg text-xs font-semibold bg-brand-blue hover:bg-blue-500 text-white transition-colors">
+            Discuss QA Needs
+          </a>
+        </div>
+
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle menu" aria-expanded="false" class="md:hidden p-2 text-brand-muted hover:text-brand-text">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" /></svg>
+        </button>
+      </div>
+
+      <div id="mobile-menu" class="hidden md:hidden border-t border-brand-border bg-brand-card px-4 py-3 space-y-1">
+        <a href="../index.html" class="block px-3 py-2 rounded-lg text-sm text-brand-text hover:bg-brand-surface">Home</a>
+        <div class="px-3 pt-2 pb-1 text-[11px] font-mono uppercase tracking-wider text-brand-muted">Services</div>
+        <a href="../security/" class="block px-3 py-2 rounded-lg text-sm text-brand-text hover:bg-brand-surface">Security &amp; VAPT</a>
+        <a href="../qa/" class="block px-3 py-2 rounded-lg text-sm font-semibold text-brand-blue bg-brand-surface">QA Automation</a>
+        <a href="../angular/" class="block px-3 py-2 rounded-lg text-sm text-brand-text hover:bg-brand-surface">Angular Bug Fixing</a>
+        <a href="../projects/" class="block px-3 py-2 rounded-lg text-sm text-brand-text hover:bg-brand-surface">Projects</a>
+        <a href="../about/" class="block px-3 py-2 rounded-lg text-sm text-brand-text hover:bg-brand-surface">About</a>
+        <a href="../contact/" class="block px-3 py-2 rounded-lg text-sm text-brand-text hover:bg-brand-surface">Contact</a>
+      </div>
+    </header>
+
+    <main class="flex-grow">
+
+      <!-- QA Hero -->
+      <section class="py-14 md:py-20 border-b border-brand-border">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="max-w-3xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono bg-brand-card border border-brand-border text-brand-muted mb-5">
+              <span class="w-2 h-2 rounded-full bg-brand-success"></span>
+              <span class="text-brand-text font-semibold">SERVICE:</span>
+              <span>QA Automation &amp; Testing</span>
+            </div>
+            <h1 class="text-3xl sm:text-5xl font-extrabold text-brand-text tracking-tight leading-tight mb-5">
+              Reliable End-to-End, Regression &amp; API Test Automation.
+            </h1>
+            <p class="text-base sm:text-lg text-brand-muted leading-relaxed mb-8">
+              Systematic Quality Assurance combining Playwright and TypeScript automation with negative testing, boundary analysis, and API validation to catch functional and business-logic regressions before release.
+            </p>
+            <div class="flex flex-wrap gap-3">
+              <a href="mailto:kanangandhi62@gmail.com?subject=QA%20Automation%20%26%20Testing%20Inquiry" class="px-6 py-3.5 rounded-xl bg-brand-blue hover:bg-blue-500 text-white font-semibold text-sm transition-colors">
+                Discuss QA Automation
+              </a>
+              <a href="#qa-examples" class="px-5 py-3.5 rounded-xl bg-brand-card hover:bg-brand-surface border border-brand-border text-brand-text font-semibold text-sm transition-colors">
+                View Code Examples
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Core QA Capabilities -->
+      <section class="py-14 md:py-20 border-b border-brand-border bg-brand-card/30">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="mb-10">
+            <span class="text-xs font-mono uppercase tracking-wider text-brand-blue">01 // Capabilities</span>
+            <h2 class="text-3xl font-bold text-brand-text mt-2">QA Automation &amp; Testing Scope</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="p-6 rounded-2xl bg-brand-card border border-brand-border">
+              <h3 class="text-lg font-bold text-brand-text mb-2">Playwright &amp; TypeScript</h3>
+              <p class="text-sm text-brand-muted leading-relaxed">
+                Cross-browser end-to-end test suites in TypeScript using role-based locators, network interception, and deterministic assertions.
+              </p>
+            </div>
+            <div class="p-6 rounded-2xl bg-brand-card border border-brand-border">
+              <h3 class="text-lg font-bold text-brand-text mb-2">Functional &amp; Regression Testing</h3>
+              <p class="text-sm text-brand-muted leading-relaxed">
+                Structured regression coverage for critical user journeys, authentication flows, form validation, and multi-step state transitions.
+              </p>
+            </div>
+            <div class="p-6 rounded-2xl bg-brand-card border border-brand-border">
+              <h3 class="text-lg font-bold text-brand-text mb-2">API &amp; Negative Testing</h3>
+              <p class="text-sm text-brand-muted leading-relaxed">
+                Validating REST/GraphQL endpoints with Postman/Newman and automated negative payloads—verifying schema enforcement, authorization, and edge cases.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Existing QA Evidence & Projects -->
+      <section class="py-14 md:py-20 border-b border-brand-border">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="mb-10">
+            <span class="text-xs font-mono uppercase tracking-wider text-brand-blue">02 // Verified Evidence</span>
+            <h2 class="text-3xl font-bold text-brand-text mt-2">Existing QA Projects &amp; Case Studies</h2>
+            <p class="text-sm text-brand-muted mt-2">
+              Documented QA findings, automated test integrity work, and technical demonstrations from this repository.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="p-6 rounded-2xl bg-brand-card border border-brand-border flex flex-col justify-between">
+              <div>
+                <span class="text-[11px] font-mono text-brand-success block mb-2">Flagship Project • 60 Automated Suites</span>
+                <h3 class="text-lg font-bold text-brand-text mb-2">PromptPay Guard Test Suite</h3>
+                <p class="text-sm text-brand-muted leading-relaxed mb-4">
+                  Two-tier AI payment firewall engineered with 60 automated test suites covering heuristic filtering, webhook signature verification, and idempotency checks.
+                </p>
+              </div>
+              <a href="https://github.com/kanangandhi93/promptpay-guard" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-brand-blue hover:underline">
+                View Repository on GitHub →
+              </a>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-brand-card border border-brand-border flex flex-col justify-between">
+              <div>
+                <span class="text-[11px] font-mono text-brand-blue block mb-2">Compliance &amp; Negative QA</span>
+                <h3 class="text-lg font-bold text-brand-text mb-2">Terms Acceptance Validation</h3>
+                <p class="text-sm text-brand-muted leading-relaxed mb-4">
+                  Negative API testing revealed that submitting <code class="text-brand-text font-mono text-xs">has_accepted_terms_and_condition: false</code> bypassed front-end checks on registration.
+                </p>
+              </div>
+              <a href="../cases/terms-acceptance-validation.html" class="text-xs font-mono text-brand-blue hover:underline">
+                Read Case Study →
+              </a>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-brand-card border border-brand-border flex flex-col justify-between">
+              <div>
+                <span class="text-[11px] font-mono text-brand-blue block mb-2">Session Integrity QA</span>
+                <h3 class="text-lg font-bold text-brand-text mb-2">Session Replay &amp; Account Switching</h3>
+                <p class="text-sm text-brand-muted leading-relaxed mb-4">
+                  Exploratory QA testing demonstrated dynamic account switching when swapping session cookies without server-side context binding.
+                </p>
+              </div>
+              <a href="../cases/session-integrity.html" class="text-xs font-mono text-brand-blue hover:underline">
+                Read Case Study →
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Code Examples -->
+      <section id="qa-examples" class="py-14 md:py-20 border-b border-brand-border bg-brand-card/30">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="mb-10">
+            <span class="text-xs font-mono uppercase tracking-wider text-brand-blue">03 // Technical Examples</span>
+            <h2 class="text-3xl font-bold text-brand-text mt-2">Playwright &amp; API Negative Testing Examples</h2>
+            <p class="text-sm text-brand-muted mt-2">
+              Independent technical examples illustrating Playwright regression and negative API assertions in TypeScript.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="p-6 rounded-2xl bg-brand-card border border-brand-border">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="text-base font-bold text-brand-text">Playwright E2E + Network Assertion</h3>
+                <span class="text-[11px] font-mono text-brand-muted">TypeScript</span>
+              </div>
+              <pre class="p-4 rounded-xl bg-brand-bg border border-brand-border text-xs font-mono text-slate-200 overflow-x-auto leading-relaxed"><code>import { test, expect } from '@playwright/test';
+
+test('search displays latest query results only', async ({ page }) =&gt; {
+  await page.goto('/search');
+
+  const input = page.getByLabel('Search');
+  await input.fill('angular');
+
+  const responsePromise = page.waitForResponse(
+    (res) =&gt; res.url().includes('/api/items?q=angular') &amp;&amp; res.status() === 200
+  );
+  await responsePromise;
+
+  await expect(page.getByRole('listitem')).toContainText(['Angular']);
+});</code></pre>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-brand-card border border-brand-border">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="text-base font-bold text-brand-text">Playwright API Negative Test</h3>
+                <span class="text-[11px] font-mono text-brand-muted">APIRequestContext</span>
+              </div>
+              <pre class="p-4 rounded-xl bg-brand-bg border border-brand-border text-xs font-mono text-slate-200 overflow-x-auto leading-relaxed"><code>import { test, expect } from '@playwright/test';
+
+test('rejects registration when terms consent is false', async ({ request }) =&gt; {
+  const response = await request.post('/api/users/register/', {
+    data: {
+      email: 'qa-negative@example.com',
+      has_accepted_terms_and_condition: false,
+    },
+  });
+
+  expect(response.status()).toBe(400);
+});</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- QA CTA -->
+      <section class="py-14 md:py-16">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 class="text-2xl sm:text-3xl font-bold text-brand-text mb-3">Need QA Automation or Regression Coverage?</h2>
+          <p class="text-sm sm:text-base text-brand-muted max-w-xl mx-auto mb-6">
+            Share your application workflow or API test requirements and let's plan a practical Playwright or regression testing approach.
+          </p>
+          <a href="mailto:kanangandhi62@gmail.com?subject=QA%20Automation%20%26%20Testing%20Inquiry" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-brand-blue hover:bg-blue-500 text-white font-semibold text-sm transition-colors">
+            <span>Inquire About QA Automation</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Global Footer -->
+    <footer class="border-t border-brand-border py-8 bg-brand-bg text-xs text-brand-muted font-mono">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div>© 2026 Kanan Gandhi. Security, QA Automation &amp; Angular Development.</div>
+        <div class="flex items-center space-x-6">
+          <a href="https://github.com/kanangandhi93" target="_blank" rel="noopener noreferrer" class="hover:text-brand-text transition-colors">GitHub</a>
+          <a href="https://www.linkedin.com/in/kanan-gandhi-159449a2/" target="_blank" rel="noopener noreferrer" class="hover:text-brand-text transition-colors">LinkedIn</a>
+          <a href="mailto:kanangandhi62@gmail.com" class="hover:text-brand-text transition-colors">Email</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="../assets/js/site.js"></script>
+</body>
+</html>

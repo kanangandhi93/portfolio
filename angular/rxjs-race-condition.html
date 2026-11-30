@@ -43,7 +43,7 @@ layout: null
 
   <header class="sticky top-0 z-40 bg-[#070a12]/90 backdrop-blur-md border-b border-[#1f293d]">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <a href="../index.html#angular-bug-fixing" class="inline-flex items-center gap-2 text-xs font-mono text-emerald-400 hover:text-emerald-300 transition-colors">
+      <a href="index.html" class="inline-flex items-center gap-2 text-xs font-mono text-emerald-400 hover:text-emerald-300 transition-colors">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
         <span>Back to Angular Bug Fixing</span>
       </a>
@@ -87,6 +87,14 @@ layout: null
       <p class="text-sm text-slate-300 leading-relaxed">
         In an Angular search or typeahead component, users frequently type multiple characters in quick succession. When each input change triggers an HTTP <code class="text-cyan-400 font-mono">GET</code> request via <code class="text-cyan-400 font-mono">HttpClient</code> and subscribes directly to the response, slower responses from earlier queries can arrive <strong>after</strong> faster responses from later queries. As a result, the UI displays stale search results that do not match the current query in the input box.
       </p>
+      <div class="pt-2">
+        <h3 class="text-sm font-semibold text-white mb-1.5">Reproduction Steps</h3>
+        <ol class="space-y-1 text-sm text-slate-300 list-decimal pl-5">
+          <li>Open the search component and type <code class="font-mono text-amber-300">"ang"</code> (triggers a slow API request taking ~800 ms).</li>
+          <li>Immediately continue typing <code class="font-mono text-emerald-300">"angular"</code> (triggers a faster API request taking ~150 ms).</li>
+          <li>Observe the UI briefly showing results for <code class="font-mono text-emerald-300">"angular"</code> at 150 ms, then being overwritten by <code class="font-mono text-amber-300">"ang"</code> results at 800 ms.</li>
+        </ol>
+      </div>
     </section>
 
     <section class="p-6 rounded-2xl bg-[#0f1423] border border-[#1f293d] space-y-3">

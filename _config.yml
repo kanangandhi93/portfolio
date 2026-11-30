@@ -5,6 +5,13 @@ markdown: kramdown
 include:
   - cases
   - angular
+  - assets
+  - security
+  - qa
+  - projects
+  - about
+  - contact
+  - favicon.ico
   - .nojekyll
 
 collections:

@@ -9,6 +9,11 @@
 
 In an Angular search or typeahead component, users frequently type multiple characters in quick succession. When each input change triggers an HTTP `GET` request via `HttpClient` and subscribes directly to the response, slower responses from earlier queries can arrive **after** faster responses from later queries. As a result, the UI displays stale search results that do not match the current query in the input box.
 
+### Reproduction Steps
+1. Open the search component and type `"ang"` (triggers slow API request taking ~800 ms).
+2. Immediately continue typing `"angular"` (triggers faster API request taking ~150 ms).
+3. Observe the UI briefly showing results for `"angular"` at 150 ms, then being overwritten by `"ang"` results at 800 ms.
+
 ---
 
 ## 2. Root Cause

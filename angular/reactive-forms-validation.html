@@ -43,7 +43,7 @@ layout: null
 
   <header class="sticky top-0 z-40 bg-[#070a12]/90 backdrop-blur-md border-b border-[#1f293d]">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <a href="../index.html#angular-bug-fixing" class="inline-flex items-center gap-2 text-xs font-mono text-emerald-400 hover:text-emerald-300 transition-colors">
+      <a href="index.html" class="inline-flex items-center gap-2 text-xs font-mono text-emerald-400 hover:text-emerald-300 transition-colors">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
         <span>Back to Angular Bug Fixing</span>
       </a>
@@ -89,6 +89,14 @@ layout: null
         <li>Updating <code class="text-cyan-400 font-mono">password</code> does not re-evaluate the <code class="text-cyan-400 font-mono">confirmPassword</code> mismatch state.</li>
         <li>Toggling conditional fields (such as requiring <code class="text-cyan-400 font-mono">taxId</code> for business accounts) leaves <code class="text-cyan-400 font-mono">FormGroup</code> validity out of sync.</li>
       </ul>
+      <div class="pt-2">
+        <h3 class="text-sm font-semibold text-white mb-1.5">Reproduction Steps</h3>
+        <ol class="space-y-1 text-sm text-slate-300 list-decimal pl-5">
+          <li>Click <strong>Submit</strong> on an untouched form — no field-level errors appear.</li>
+          <li>Enter matching passwords in <code class="font-mono text-cyan-400">password</code> and <code class="font-mono text-cyan-400">confirmPassword</code>, then edit <code class="font-mono text-cyan-400">password</code> — mismatch error does not appear.</li>
+          <li>Switch <code class="font-mono text-cyan-400">accountType</code> from <code class="font-mono">"Personal"</code> to <code class="font-mono">"Business"</code> — <code class="font-mono text-cyan-400">taxId</code> required state does not update form validity until manually edited.</li>
+        </ol>
+      </div>
     </section>
 
     <section class="p-6 rounded-2xl bg-[#0f1423] border border-[#1f293d] space-y-3">
