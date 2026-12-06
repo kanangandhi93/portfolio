@@ -1,0 +1,508 @@
+window.PORTFOLIO_DATA = {
+  SITE: {
+    name: "Kanan Gandhi",
+    availability: "Open for VAPT & Angular Audits",
+    tagline: "Web Application Security & VAPT • QA Automation • Angular Bug Fixing",
+    email: "kanangandhi62@gmail.com",
+    github: "https://github.com/kanangandhi93",
+    linkedin: "https://www.linkedin.com/in/kanan-gandhi-159449a2/"
+  },
+
+  FINDINGS: [
+    {
+      id: "F-01",
+      slug: "broken-access-control",
+      title: "Broken Access Control in Supplier Insights API",
+      sev: "HIGH",
+      cat: "API Security / BOLA",
+      owasp: "OWASP API1:2023 (CVSS 8.5)",
+      summary: "Authorization relied on a client-controlled Supplier-Id HTTP header, allowing authenticated suppliers to read competing suppliers' sales metrics.",
+      impact: "Complete breakdown of multi-tenant isolation across the e-commerce marketplace.",
+      fix: "Derive supplier identity strictly from validated server-side session tokens and verify ownership.",
+      caseUrl: "cases/broken-access-control.html"
+    },
+    {
+      id: "F-02",
+      slug: "cloud-storage-exfiltration",
+      title: "File Storage API Complete Data Exposure",
+      sev: "CRITICAL",
+      cat: "Cloud & Storage Security",
+      owasp: "OWASP A01:2021 / IDOR + CORS (CVSS 9.1)",
+      summary: "Unauthenticated /api/v1/files/{uuid} endpoint combined with Access-Control-Allow-Origin: * enabled zero-interaction exfiltration of KYC documents.",
+      impact: "Cross-origin exfiltration of driver licenses, KYC identity scans, and receipts.",
+      fix: "Enforce authentication and authorization checks, remove wildcard CORS, and use short-lived pre-signed URLs.",
+      caseUrl: "cases/cloud-storage-exfiltration.html"
+    },
+    {
+      id: "F-03",
+      slug: "pki-infrastructure-exposure",
+      title: "Public Exposure of Internal PKI Trust Chain",
+      sev: "CRITICAL",
+      cat: "PKI & Cryptography",
+      owasp: "OWASP A02:2021 / Recon (CVSS 9.3)",
+      summary: "Public JWKS x5c parameter leaked internal CA URLs; Root CA, Sub CA, 15KB CRL, and OCSP responder were publicly downloadable.",
+      impact: "Exposure of internal trust hierarchy, corporate hostnames, and TLS architecture.",
+      fix: "Strip x5c chains from public JWKS responses and restrict internal PKI/OCSP endpoints behind corporate VPN.",
+      caseUrl: "cases/pki-infrastructure-exposure.html"
+    },
+    {
+      id: "F-04",
+      slug: "oauth-secrets",
+      title: "Hardcoded OAuth2 Client Credentials in SPA",
+      sev: "HIGH",
+      cat: "Authentication & Secrets",
+      owasp: "OWASP A07:2021 (CVSS 8.2)",
+      summary: "Compiled React frontend bundle exposed a production OAuth2 client_secret, client_id, and PingFederate SSO gateway endpoints.",
+      impact: "Enables unauthorized token exchange and internal SSO infrastructure mapping.",
+      fix: "Migrate SPAs to OAuth 2.0 PKCE (RFC 7636), rotate exposed credentials, and add CI/CD secret scanning.",
+      caseUrl: "cases/oauth-secrets.html"
+    },
+    {
+      id: "F-05",
+      slug: "session-integrity",
+      title: "Session Replay & Dynamic Account Switching",
+      sev: "HIGH",
+      cat: "Session & Integrity QA",
+      owasp: "OWASP A07:2021 (CVSS 8.0)",
+      summary: "Session cookies lacked client context binding; swapping sessionid caused the server to overwrite the active browser cookie and switch accounts.",
+      impact: "Direct account takeover and dynamic session hijacking without fixation protection.",
+      fix: "Bind sessions to device/TLS context, regenerate session IDs on login, and reject client-supplied session switching.",
+      caseUrl: "cases/session-integrity.html"
+    },
+    {
+      id: "F-06",
+      slug: "graphql-open-registration",
+      title: "Open GraphQL User Registration & JWT Minting",
+      sev: "HIGH",
+      cat: "API & GraphQL Security",
+      owasp: "OWASP API5:2023 (CVSS 7.5)",
+      summary: "Unrestricted Strapi GraphQL register mutation created auto-confirmed accounts and minted valid production JWT bearer tokens.",
+      impact: "Unauthorized authenticated foothold on production financial CMS endpoints.",
+      fix: "Disable public self-registration mutations, enforce email verification, and restrict CMS endpoints by IP/VPN.",
+      caseUrl: "cases/graphql-open-registration.html"
+    },
+    {
+      id: "F-07",
+      slug: "terms-acceptance-validation",
+      title: "Missing Server-Side Enforcement of Terms Acceptance",
+      sev: "LOW",
+      cat: "Business Logic & Compliance QA",
+      owasp: "CWE-20 / CWE-840",
+      summary: "Submitting has_accepted_terms_and_condition: false to POST /api/users/register/ still created the user and issued valid JWTs.",
+      impact: "GDPR/CCPA compliance exposure from processing user accounts without verifiable consent.",
+      fix: "Enforce server-side schema validation requiring explicit boolean true and add negative QA regression tests.",
+      caseUrl: "cases/terms-acceptance-validation.html"
+    },
+    {
+      id: "F-08",
+      slug: "waf-bypass-origin-disclosure",
+      title: "Direct Origin Access & WAF Bypass via Header IP Disclosure",
+      sev: "HIGH",
+      cat: "Infrastructure & WAF Bypass",
+      owasp: "OWASP A05:2021 (CVSS 7.5)",
+      summary: "CDN latency headers leaked backend origin IPs, allowing direct connections that bypassed Akamai WAF and triggered HTTP 500 DoS via Client-IP.",
+      impact: "Complete WAF circumvention and persistent backend crash vector on vehicle APIs.",
+      fix: "Restrict origin security groups to verified CDN IP CIDRs and strip profiling/proxy headers at the edge.",
+      caseUrl: "cases/waf-bypass-origin-disclosure.html"
+    },
+    {
+      id: "F-09",
+      slug: "outdated-framework-known-cves",
+      title: "Exposure of EOL Apache Cocoon Framework & Unpatched CVEs",
+      sev: "LOW",
+      cat: "Perimeter & Component Security",
+      owasp: "OWASP A06:2021 (CVSS 5.3 / P5)",
+      summary: "Facility portals exposed retired Apache Cocoon 2.0.4 headers with unpatched XXE/SQLi CVEs and inconsistent cluster WAF enforcement.",
+      impact: "Exposes perimeter portals to known XXE, SQL injection, and predictable session ID CVEs.",
+      fix: "Decommission EOL Apache Cocoon, unify edge WAF rules across nodes, and strip version headers.",
+      caseUrl: "cases/outdated-framework-known-cves.html"
+    },
+    {
+      id: "F-10",
+      slug: "plaintext-login-siteminder-exposure",
+      title: "Cleartext Credential Transmission via Hardcoded HTTP Form Action",
+      sev: "MEDIUM",
+      cat: "Authentication & Transport",
+      owasp: "OWASP A02:2021 (CVSS 6.5 / P4)",
+      summary: "HTTPS login page submitted credentials to a hardcoded http:// CA SiteMinder action URL over port 80 prior to edge 302 redirect.",
+      impact: "Plaintext credential interception on untrusted networks plus SSO metadata disclosure.",
+      fix: "Enforce HTTPS form action, deploy HSTS preload, add CSP form-action, and implement anti-CSRF + rate limiting.",
+      caseUrl: "cases/plaintext-login-siteminder-exposure.html"
+    }
+  ],
+
+  PAGES: [
+    {
+      id: "home",
+      route: "index.html",
+      title: "Kanan Gandhi | Application Security, QA Automation & Angular Bug Fixing",
+      description: "Portfolio of Kanan Gandhi — Web Application Security & VAPT, QA Automation with Playwright & TypeScript, and Angular Bug Fixing & Problem Solving.",
+      bodyHtml: `
+<section class="hero">
+  <span class="badge sev-low">Security • QA • Angular</span>
+  <h1>Building, Testing &amp; Securing Web Applications.</h1>
+  <p class="muted">I help teams solve software problems through application security, QA automation and Angular development.</p>
+  <div class="btn-row">
+    <a class="btn primary" href="#services">Explore Services</a>
+    <a class="btn" href="{{PREFIX}}projects/index.html">View Projects</a>
+    <a class="btn" href="{{PREFIX}}Kanan_Gandhi_Security_Assessment_Report_2026.pdf" download="Kanan_Gandhi_Security_Assessment_Report_2026.pdf">Audit Report (PDF)</a>
+  </div>
+</section>
+
+<section id="services">
+  <h2>Three Focused Services</h2>
+  <div class="grid-3">
+    <article class="card">
+      <span class="badge sev-critical">01. Security</span>
+      <h3>Security &amp; VAPT</h3>
+      <p class="muted">Web application security assessments, vulnerability research and security testing.</p>
+      <a class="btn" href="{{PREFIX}}security/index.html">Explore Security Services →</a>
+    </article>
+    <article class="card">
+      <span class="badge sev-low">02. QA</span>
+      <h3>QA Automation</h3>
+      <p class="muted">Test automation, functional testing, regression testing and Playwright-based solutions.</p>
+      <a class="btn" href="{{PREFIX}}qa/index.html">Explore QA Services →</a>
+    </article>
+    <article class="card">
+      <span class="badge sev-medium">03. Angular</span>
+      <h3>Angular Bug Fixing</h3>
+      <p class="muted">Angular debugging, TypeScript, RxJS, NgRx, API integration and Reactive Forms problem solving.</p>
+      <a class="btn" href="{{PREFIX}}angular/index.html">Explore Angular Services →</a>
+    </article>
+  </div>
+</section>
+
+<section style="margin-top:2.5rem;">
+  <h2>Featured Hackathon Projects</h2>
+  <div class="grid-2">
+    <article class="card">
+      <span class="badge sev-low">PayPal AI Agent Hackathon 2026</span>
+      <h3>PromptPay Guard</h3>
+      <p class="muted">Two-Tier Zero-Trust Security Firewall for Autonomous AI Payments. Drops ~38% of malicious payloads via &lt;0.5ms heuristics, backed by Gemini 1.5 semantic reconciliation, 3-zone SSE triaging, and 60 automated test suites.</p>
+      <div class="btn-row">
+        <a class="btn primary" href="https://youtu.be/2_1kc6dqQbE" target="_blank" rel="noopener noreferrer">Video Demo</a>
+        <a class="btn" href="https://devpost.com/software/promptpay-guard" target="_blank" rel="noopener noreferrer">Devpost</a>
+        <a class="btn" href="https://github.com/kanangandhi93/promptpay-guard" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </article>
+    <article class="card">
+      <span class="badge sev-high">Homingo Hack Days 2026</span>
+      <h3>ClauseGuard AI — Dark-Pattern &amp; Subscription Assassin</h3>
+      <p class="muted">Autonomous consumer-protection and security auditing agent that crawls hidden /terms, /refund, and /cancellation pages via Olostep, detects dark patterns with Gemini 2.5 Flash (XML-fenced prompt-injection defense), calculates a 0–100 Risk Score, and generates one-click cancellation emails.</p>
+      <div class="btn-row">
+        <a class="btn primary" href="https://kanangandhi93.github.io/clauseguard-ai/" target="_blank" rel="noopener noreferrer">Live Demo</a>
+        <a class="btn" href="https://github.com/kanangandhi93/clauseguard-ai" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+        <a class="btn" href="https://youtu.be/8vtmiZuTv-A" target="_blank" rel="noopener noreferrer">Video Demo</a>
+      </div>
+    </article>
+  </div>
+</section>`
+    },
+
+    {
+      id: "security",
+      route: "security/index.html",
+      title: "Web Application Security & VAPT | Kanan Gandhi",
+      description: "Interactive Security Audit Dashboard, 10 verified VAPT findings, severity filters, case studies, and sanitized PDF report.",
+      bodyHtml: `
+<section class="hero">
+  <span class="badge sev-critical">Service 01 // Security &amp; VAPT</span>
+  <h1>Web Application Security &amp; VAPT</h1>
+  <p class="muted">Offensive penetration testing and systematic QA to eliminate broken access controls, OAuth/session flaws, and API vulnerabilities.</p>
+  <div class="btn-row">
+    <a class="btn primary" href="{{PREFIX}}Kanan_Gandhi_Security_Assessment_Report_2026.pdf" download="Kanan_Gandhi_Security_Assessment_Report_2026.pdf">Download Client Report (PDF)</a>
+    <a class="btn" href="{{PREFIX}}contact/index.html">Request Security Assessment</a>
+  </div>
+</section>
+
+<section class="grid-3" aria-label="Audit Summary Metrics">
+  <div class="card"><strong>10+ Verified Findings</strong><p class="muted">Sanitized &amp; reproducible advisories across APIs, Cloud, PKI, Auth, and Logic.</p></div>
+  <div class="card"><strong>2 Critical • 5 High</strong><p class="muted">Includes CVSS 9.3 PKI trust chain exposure and CVSS 9.1 IDOR + CORS exfiltration.</p></div>
+  <div class="card">
+    <strong>Severity Breakdown</strong>
+    <svg viewBox="0 0 220 14" width="100%" height="14" role="img" aria-label="2 Critical, 5 High, 1 Medium, 2 Low">
+      <rect x="0" y="2" width="44" height="10" rx="2" fill="#ef4444"/>
+      <rect x="46" y="2" width="110" height="10" rx="2" fill="#f97316"/>
+      <rect x="158" y="2" width="22" height="10" rx="2" fill="#eab308"/>
+      <rect x="182" y="2" width="38" height="10" rx="2" fill="#3b82f6"/>
+    </svg>
+    <p class="muted">Showing <strong id="visible-count">10</strong> of 10 findings</p>
+  </div>
+</section>
+
+<section style="margin-top:2rem;">
+  <div class="filter-bar">
+    <button class="filter-btn active" data-sev="ALL">All (10)</button>
+    <button class="filter-btn" data-sev="CRITICAL">Critical (2)</button>
+    <button class="filter-btn" data-sev="HIGH">High (5)</button>
+    <button class="filter-btn" data-sev="MEDIUM">Medium (1)</button>
+    <button class="filter-btn" data-sev="LOW">Low (2)</button>
+    <input id="finding-search" class="search-input" type="search" placeholder="Search BOLA, PKI, OAuth, GraphQL..." aria-label="Search findings">
+  </div>
+  <div id="findings-list" class="grid-2"></div>
+</section>
+
+<div id="case-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Finding Details">
+  <div class="modal-box">
+    <div style="display:flex;justify-content:flex-end;">
+      <button id="modal-close" class="btn" aria-label="Close modal">Close ✕</button>
+    </div>
+    <div id="modal-body"></div>
+  </div>
+</div>`
+    },
+
+    {
+      id: "qa",
+      route: "qa/index.html",
+      title: "QA Automation & Testing | Kanan Gandhi",
+      description: "Playwright, TypeScript, functional testing, regression testing, and API negative testing by Kanan Gandhi.",
+      bodyHtml: `
+<section class="hero">
+  <span class="badge sev-low">Service 02 // QA Automation</span>
+  <h1>QA Automation &amp; Testing</h1>
+  <p class="muted">End-to-end Playwright and TypeScript automation, regression coverage, and negative API testing to catch functional and business-logic defects before release.</p>
+  <div class="btn-row">
+    <a class="btn primary" href="{{PREFIX}}contact/index.html">Discuss QA Automation</a>
+    <a class="btn" href="{{PREFIX}}projects/index.html">View QA Evidence</a>
+  </div>
+</section>
+
+<section class="grid-3">
+  <article class="card"><h3>Playwright &amp; TypeScript</h3><p class="muted">Deterministic E2E suites using role-based locators, network wait assertions, and cross-browser runs.</p></article>
+  <article class="card"><h3>Functional &amp; Regression</h3><p class="muted">Critical user flows, form validation boundaries, and multi-step state integrity checks.</p></article>
+  <article class="card"><h3>API &amp; Negative Testing</h3><p class="muted">Schema validation, server-side boolean/consent enforcement, and authorization boundary checks.</p></article>
+</section>
+
+<section style="margin-top:2rem;" class="grid-2">
+  <article class="card">
+    <h3>PromptPay Guard — 60 Automated Test Suites</h3>
+    <p class="muted">Engineered 60 automated test suites covering heuristic payload blocking, PayPal webhook signature verification, and idempotency key caching.</p>
+    <a class="btn" href="https://github.com/kanangandhi93/promptpay-guard" target="_blank" rel="noopener noreferrer">View GitHub Repo →</a>
+  </article>
+  <article class="card">
+    <h3>Verified Negative QA Case Studies</h3>
+    <p class="muted">Documented business-logic and session-integrity defects caught via exploratory and negative API testing.</p>
+    <div class="btn-row">
+      <a class="btn" href="{{PREFIX}}cases/terms-acceptance-validation.html">Terms Validation Case</a>
+      <a class="btn" href="{{PREFIX}}cases/session-integrity.html">Session Integrity Case</a>
+    </div>
+  </article>
+</section>`
+    },
+
+    {
+      id: "angular",
+      route: "angular/index.html",
+      title: "Angular Bug Fixing & Problem Solving | Kanan Gandhi",
+      description: "Angular debugging, TypeScript errors, RxJS race conditions, NgRx state, Reactive Forms validation, and Playwright support.",
+      bodyHtml: `
+<section class="hero">
+  <span class="badge sev-medium">Service 03 // Angular Bug Fixing</span>
+  <h1>Angular Bug Fixing &amp; Problem Solving</h1>
+  <p class="muted">I help developers, startups and software teams identify, debug and resolve Angular application issues through focused problem-solving and reliable implementation.</p>
+  <div class="btn-row">
+    <a class="btn primary" href="{{PREFIX}}contact/index.html">Discuss an Angular Issue</a>
+    <a class="btn" href="{{PREFIX}}angular/demos/rxjs-race-condition.html">Launch RxJS Demo</a>
+  </div>
+</section>
+
+<section class="grid-2">
+  <article class="card">
+    <h3>10 Angular Services Covered</h3>
+    <ol class="muted">
+      <li>Angular application debugging</li>
+      <li>TypeScript errors and runtime issues</li>
+      <li>RxJS observable and subscription problems</li>
+      <li>NgRx state management issues</li>
+      <li>REST API integration and debugging</li>
+      <li>Angular Reactive Forms validation</li>
+      <li>Component and UI functionality issues</li>
+      <li>Performance and unnecessary re-rendering</li>
+      <li>HTTP request handling and race conditions</li>
+      <li>Unit testing and Playwright support</li>
+    </ol>
+  </article>
+  <article class="card">
+    <h3>Technical Stack</h3>
+    <p class="muted">Angular • TypeScript • JavaScript ES6+ • RxJS • NgRx • HTML5 • CSS3 • REST APIs • Git • Playwright</p>
+    <h3>Independent Technical Demonstrations</h3>
+    <div class="btn-row">
+      <a class="btn primary" href="{{PREFIX}}angular/demos/rxjs-race-condition.html">Interactive RxJS Race Condition Demo</a>
+      <a class="btn primary" href="{{PREFIX}}angular/demos/reactive-forms-validation.html">Interactive Reactive Forms Demo</a>
+      <a class="btn" href="{{PREFIX}}angular/rxjs-race-condition.html">RxJS Case Study</a>
+      <a class="btn" href="{{PREFIX}}angular/reactive-forms-validation.html">Reactive Forms Case Study</a>
+    </div>
+  </article>
+</section>`
+    },
+
+    {
+      id: "demo-rxjs",
+      route: "angular/demos/rxjs-race-condition.html",
+      title: "RxJS Request Race Condition Simulator | Independent Technical Demonstration",
+      description: "Interactive demonstration comparing switchMap vs mergeMap to prevent stale API responses from overwriting newer Angular search results.",
+      bodyHtml: `
+<section class="hero">
+  <span class="badge sev-low">Independent Technical Demonstration</span>
+  <h1>RxJS Request Race Condition Simulator</h1>
+  <p class="muted">Compare <code>switchMap</code> (cancels stale in-flight requests) against <code>mergeMap</code> (allows out-of-order responses to overwrite newer results).</p>
+</section>
+
+<section class="card">
+  <div class="filter-bar">
+    <input id="rxjs-query" class="search-input" style="margin-left:0;" type="text" placeholder="Type rapidly (e.g. a, an, ang, angular)..." aria-label="Search query">
+    <select id="rxjs-mode" class="search-input" style="margin-left:0;min-width:160px;" aria-label="RxJS operator mode">
+      <option value="switchMap">switchMap (Fixed)</option>
+      <option value="mergeMap">mergeMap (Race Bug)</option>
+    </select>
+  </div>
+  <p><strong id="rxjs-result">Type above to simulate concurrent HTTP requests.</strong></p>
+  <pre id="rxjs-log" class="card" style="min-height:140px;overflow:auto;"></pre>
+  <div class="btn-row">
+    <a class="btn" href="{{PREFIX}}angular/rxjs-race-condition.html">Read Full Case Study</a>
+    <a class="btn" href="{{PREFIX}}angular/index.html">← Back to Angular Services</a>
+  </div>
+</section>`
+    },
+
+    {
+      id: "demo-forms",
+      route: "angular/demos/reactive-forms-validation.html",
+      title: "Angular Reactive Forms Validation Sandbox | Independent Technical Demonstration",
+      description: "Interactive demonstration of cross-field password matching and email validation in Angular Reactive Forms.",
+      bodyHtml: `
+<section class="hero">
+  <span class="badge sev-low">Independent Technical Demonstration</span>
+  <h1>Reactive Forms Cross-Field Validator Sandbox</h1>
+  <p class="muted">Live validation evaluating email format, minimum 8-character password, and group-level password match.</p>
+</section>
+
+<section class="card">
+  <form id="rf-form" style="display:grid;gap:0.9rem;max-width:460px;">
+    <label>Email <input name="email" type="email" class="search-input" style="width:100%;margin-left:0;" placeholder="dev@example.com"></label>
+    <label>Password (8+ chars) <input name="password" type="password" class="search-input" style="width:100%;margin-left:0;" placeholder="••••••••"></label>
+    <label>Confirm Password <input name="confirm" type="password" class="search-input" style="width:100%;margin-left:0;" placeholder="••••••••"></label>
+  </form>
+  <p style="margin-top:1rem;"><strong id="rf-status">Enter fields above to evaluate group validity.</strong></p>
+  <div class="btn-row">
+    <a class="btn" href="{{PREFIX}}angular/reactive-forms-validation.html">Read Full Case Study</a>
+    <a class="btn" href="{{PREFIX}}angular/index.html">← Back to Angular Services</a>
+  </div>
+</section>`
+    },
+
+    {
+      id: "projects",
+      route: "projects/index.html",
+      title: "Projects & Case Studies | Kanan Gandhi",
+      description: "Unified project index: PromptPay Guard, ClauseGuard AI, 10 VAPT findings, QA evidence, and Angular technical demonstrations.",
+      bodyHtml: `
+<section class="hero">
+  <span class="badge sev-low">Unified Project Index</span>
+  <h1>Projects, Audits &amp; Demonstrations</h1>
+  <p class="muted">Verified projects, sanitized security assessments, and independent technical demonstrations organized by discipline.</p>
+</section>
+
+<section class="grid-2">
+  <article class="card">
+    <span class="badge sev-low">Security • PayPal AI Agent Hackathon 2026</span>
+    <h3>PromptPay Guard</h3>
+    <p class="muted">Two-Tier Zero-Trust Security Firewall for Autonomous AI Payments with &lt;0.5ms heuristic blocking, Gemini 1.5 intent reconciliation, SSE HITL triaging, and 60 automated test suites.</p>
+    <div class="btn-row">
+      <a class="btn primary" href="https://youtu.be/2_1kc6dqQbE" target="_blank" rel="noopener noreferrer">Video Demo</a>
+      <a class="btn" href="https://devpost.com/software/promptpay-guard" target="_blank" rel="noopener noreferrer">Devpost</a>
+      <a class="btn" href="https://github.com/kanangandhi93/promptpay-guard" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </article>
+
+  <article class="card">
+    <span class="badge sev-high">AI Security • Homingo Hack Days 2026</span>
+    <h3>ClauseGuard AI — Dark-Pattern &amp; Subscription Assassin</h3>
+    <p class="muted">Autonomous consumer-protection and security auditing agent using n8n Cloud, Olostep API, and Gemini 2.5 Flash (XML-fenced prompt-injection defense) to score dark patterns (0–100) and generate cancellation emails.</p>
+    <div class="btn-row">
+      <a class="btn primary" href="https://kanangandhi93.github.io/clauseguard-ai/" target="_blank" rel="noopener noreferrer">Live Demo</a>
+      <a class="btn" href="https://github.com/kanangandhi93/clauseguard-ai" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+      <a class="btn" href="https://youtu.be/8vtmiZuTv-A" target="_blank" rel="noopener noreferrer">Video Demo</a>
+    </div>
+  </article>
+
+  <article class="card">
+    <span class="badge sev-critical">VAPT Portfolio • 10 Findings</span>
+    <h3>Web &amp; API Security Assessment Portfolio</h3>
+    <p class="muted">Interactive audit dashboard and 10 sanitized vulnerability case studies across API/BOLA, Cloud/CORS, PKI, OAuth2, WAF Bypass, and Session Integrity.</p>
+    <div class="btn-row">
+      <a class="btn primary" href="{{PREFIX}}security/index.html">Open Audit Dashboard</a>
+      <a class="btn" href="{{PREFIX}}Kanan_Gandhi_Security_Assessment_Report_2026.pdf" download="Kanan_Gandhi_Security_Assessment_Report_2026.pdf">Download PDF</a>
+    </div>
+  </article>
+
+  <article class="card">
+    <span class="badge sev-medium">Angular • Independent Technical Demonstrations</span>
+    <h3>RxJS Race Condition &amp; Reactive Forms</h3>
+    <p class="muted">Interactive sandboxes and documented case studies covering switchMap request cancellation and cross-field/conditional FormGroup validation.</p>
+    <div class="btn-row">
+      <a class="btn" href="{{PREFIX}}angular/demos/rxjs-race-condition.html">RxJS Demo</a>
+      <a class="btn" href="{{PREFIX}}angular/demos/reactive-forms-validation.html">Forms Demo</a>
+    </div>
+  </article>
+</section>`
+    },
+
+    {
+      id: "about",
+      route: "about/index.html",
+      title: "About | Kanan Gandhi",
+      description: "About Kanan Gandhi — Build, Break, Verify workflow across Application Security, QA Automation, and Angular Development.",
+      bodyHtml: `
+<section class="hero">
+  <span class="badge sev-low">Profile</span>
+  <h1>About Kanan Gandhi</h1>
+  <p class="muted">Web Application Security &amp; QA Consultant and Angular problem solver focused on eliminating vulnerabilities, business-logic flaws, and frontend defects.</p>
+</section>
+
+<section class="grid-3">
+  <article class="card"><h3>Build</h3><p class="muted">Angular, TypeScript, RxJS, NgRx, Reactive Forms, and REST API integration with clean, maintainable architecture.</p></article>
+  <article class="card"><h3>Break</h3><p class="muted">Offensive Web &amp; API penetration testing, BOLA/IDOR verification, OAuth/session auditing, and Burp Suite workflows.</p></article>
+  <article class="card"><h3>Verify</h3><p class="muted">Playwright &amp; TypeScript E2E automation, negative API testing, and regression-safe verification suites.</p></article>
+</section>`
+    },
+
+    {
+      id: "contact",
+      route: "contact/index.html",
+      title: "Contact & Inquiries | Kanan Gandhi",
+      description: "Contact Kanan Gandhi for Web Application Security Assessments, QA Automation, or Angular Bug Fixing.",
+      bodyHtml: `
+<section class="hero">
+  <span class="badge sev-low">Contact</span>
+  <h1>Start a Technical Conversation</h1>
+  <p class="muted">Choose an engagement scope below or copy my direct email address.</p>
+  <div class="btn-row">
+    <button class="btn primary" data-copy-email>Copy Email: kanangandhi62@gmail.com</button>
+    <a class="btn" href="https://github.com/kanangandhi93" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a class="btn" href="https://www.linkedin.com/in/kanan-gandhi-159449a2/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+  </div>
+</section>
+
+<section class="grid-3">
+  <article class="card">
+    <h3>01. Security Assessment</h3>
+    <p class="muted">Web application penetration testing, API authorization (BOLA/IDOR) reviews, and VAPT reporting.</p>
+    <a class="btn" href="mailto:kanangandhi62@gmail.com?subject=Security%20Assessment%20Inquiry">Inquire: Security</a>
+  </article>
+  <article class="card">
+    <h3>02. QA Automation</h3>
+    <p class="muted">Playwright &amp; TypeScript E2E automation, regression suites, and negative API testing.</p>
+    <a class="btn" href="mailto:kanangandhi62@gmail.com?subject=QA%20Automation%20Inquiry">Inquire: QA</a>
+  </article>
+  <article class="card">
+    <h3>03. Angular Bug Fixing</h3>
+    <p class="muted">Debugging TypeScript errors, RxJS race conditions, NgRx state, Reactive Forms, and REST APIs.</p>
+    <a class="btn" href="mailto:kanangandhi62@gmail.com?subject=Angular%20Bug%20Fixing%20Inquiry">Discuss an Angular Issue</a>
+  </article>
+</section>`
+    }
+  ]
+};

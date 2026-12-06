@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>RxJS Request Race Condition Simulator | Independent Technical Demonstration</title>
+  <meta name="description" content="Interactive demonstration comparing switchMap vs mergeMap to prevent stale API responses from overwriting newer Angular search results.">
+  <link rel="canonical" href="https://kanangandhi93.github.io/portfolio/angular/demos/rxjs-race-condition.html">
+  <meta property="og:title" content="RxJS Request Race Condition Simulator | Independent Technical Demonstration">
+  <meta property="og:description" content="Interactive demonstration comparing switchMap vs mergeMap to prevent stale API responses from overwriting newer Angular search results.">
+  <meta property="og:url" content="https://kanangandhi93.github.io/portfolio/angular/demos/rxjs-race-condition.html">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="../../assets/css/theme.css">
+</head>
+<body data-page="demo-rxjs" data-prefix="../../">
+  
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="../../index.html">Kanan Gandhi<span class="dot">.</span></a>
+      <span class="status-pill"><span class="pulse"></span>Open for VAPT &amp; Angular Audits</span>
+      <button id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle Menu">☰</button>
+      <nav id="primary-nav" class="primary-nav">
+        <a href="../../index.html">Home</a>
+        <div class="dropdown">
+          <button id="services-btn" class="drop-btn" aria-expanded="false" aria-haspopup="true">Services ▾</button>
+          <div id="services-menu" class="drop-menu" role="menu">
+            <a href="../../security/index.html">Web Security & VAPT</a>
+            <a href="../../qa/index.html">QA Automation</a>
+            <a href="../../angular/index.html">Angular Bug Fixing</a>
+          </div>
+        </div>
+        <a href="../../projects/index.html">Projects</a>
+        <a href="../../about/index.html">About</a>
+        <a href="../../contact/index.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="container page-main">
+<section class="hero">
+  <span class="badge sev-low">Independent Technical Demonstration</span>
+  <h1>RxJS Request Race Condition Simulator</h1>
+  <p class="muted">Compare <code>switchMap</code> (cancels stale in-flight requests) against <code>mergeMap</code> (allows out-of-order responses to overwrite newer results).</p>
+</section>
+
+<section class="card">
+  <div class="filter-bar">
+    <input id="rxjs-query" class="search-input" style="margin-left:0;" type="text" placeholder="Type rapidly (e.g. a, an, ang, angular)..." aria-label="Search query">
+    <select id="rxjs-mode" class="search-input" style="margin-left:0;min-width:160px;" aria-label="RxJS operator mode">
+      <option value="switchMap">switchMap (Fixed)</option>
+      <option value="mergeMap">mergeMap (Race Bug)</option>
+    </select>
+  </div>
+  <p><strong id="rxjs-result">Type above to simulate concurrent HTTP requests.</strong></p>
+  <pre id="rxjs-log" class="card" style="min-height:140px;overflow:auto;"></pre>
+  <div class="btn-row">
+    <a class="btn" href="../../angular/rxjs-race-condition.html">Read Full Case Study</a>
+    <a class="btn" href="../../angular/index.html">← Back to Angular Services</a>
+  </div>
+</section></main>
+  
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><strong>Kanan Gandhi</strong><p class="muted">Web Application Security &amp; VAPT • QA Automation • Angular Bug Fixing</p></div>
+      <div class="footer-links">
+        <a href="../../security/index.html">Security</a>
+        <a href="../../qa/index.html">QA</a>
+        <a href="../../angular/index.html">Angular</a>
+        <a href="../../projects/index.html">Projects</a>
+        <a href="https://github.com/kanangandhi93" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/kanan-gandhi-159449a2/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="../../assets/js/data.js" defer></script>
+  <script src="../../assets/js/site.js" defer></script>
+</body>
+</html>

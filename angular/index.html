@@ -1,280 +1,97 @@
----
-layout: null
----
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth dark">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Angular Bug Fixing &amp; Problem Solving | Kanan Gandhi</title>
-  <meta name="description" content="Angular Bug Fixing &amp; Problem Solving by Kanan Gandhi — TypeScript errors, RxJS race conditions, NgRx state, Reactive Forms validation, REST APIs, and Playwright support.">
-  <meta name="keywords" content="Angular Bug Fixing, Angular Developer, Angular Debugging, TypeScript Problem Solving, RxJS Debugging, NgRx, Angular API Integration, Angular Reactive Forms">
+  <meta name="description" content="Angular debugging, TypeScript errors, RxJS race conditions, NgRx state, Reactive Forms validation, and Playwright support.">
   <link rel="canonical" href="https://kanangandhi93.github.io/portfolio/angular/">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            brand: {
-              bg: '#0B1120',
-              card: '#111C30',
-              surface: '#17243A',
-              blue: '#3B82F6',
-              text: '#F8FAFC',
-              muted: '#94A3B8',
-              success: '#22C55E',
-              border: '#26364D',
-            }
-          }
-        }
-      }
-    }
-  </script>
+  <meta property="og:title" content="Angular Bug Fixing &amp; Problem Solving | Kanan Gandhi">
+  <meta property="og:description" content="Angular debugging, TypeScript errors, RxJS race conditions, NgRx state, Reactive Forms validation, and Playwright support.">
+  <meta property="og:url" content="https://kanangandhi93.github.io/portfolio/angular/">
+  <meta property="og:type" content="website">
   <link rel="stylesheet" href="../assets/css/theme.css">
 </head>
-<body class="bg-brand-bg text-brand-text font-sans antialiased selection:bg-brand-blue/30 selection:text-white min-h-screen flex flex-col">
-
-  <div class="fixed inset-0 pointer-events-none z-0 bg-grid-pattern opacity-40"></div>
-
-  <div class="relative z-10 flex flex-col min-h-screen">
-
-    <!-- Global Header -->
-    <header class="sticky top-0 z-40 bg-brand-bg/90 backdrop-blur-md border-b border-brand-border">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-        <a href="../index.html" class="flex items-center gap-3 group">
-          <div class="w-9 h-9 rounded-lg bg-brand-card border border-brand-border flex items-center justify-center text-brand-blue group-hover:border-brand-blue transition-colors font-mono font-bold text-sm">KG</div>
-          <div>
-            <span class="font-bold text-brand-text text-base tracking-tight group-hover:text-brand-blue transition-colors block leading-tight">Kanan Gandhi</span>
-            <span class="block text-[11px] font-mono text-brand-muted">Security • QA • Angular</span>
-          </div>
-        </a>
-
-        <nav class="hidden md:flex items-center gap-6 text-sm font-medium" aria-label="Main Navigation">
-          <a href="../index.html" class="text-brand-muted hover:text-brand-text transition-colors">Home</a>
-          <div class="relative">
-            <button id="services-dropdown-btn" type="button" aria-expanded="false" aria-haspopup="true" class="inline-flex items-center gap-1 text-brand-blue font-semibold py-1">
-              <span>Services</span>
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-            </button>
-            <div id="services-dropdown-menu" class="hidden absolute left-0 mt-2 w-60 rounded-xl bg-brand-card border border-brand-border shadow-xl py-2 z-50">
-              <a href="../security/" class="block px-4 py-2.5 text-sm text-brand-text hover:bg-brand-surface transition-colors">
-                <span class="font-semibold block">Security &amp; VAPT</span>
-                <span class="text-xs text-brand-muted font-mono">Audit dashboard &amp; 10 findings</span>
-              </a>
-              <a href="../qa/" class="block px-4 py-2.5 text-sm text-brand-text hover:bg-brand-surface transition-colors">
-                <span class="font-semibold block">QA Automation</span>
-                <span class="text-xs text-brand-muted font-mono">Playwright, TypeScript &amp; API QA</span>
-              </a>
-              <a href="../angular/" class="block px-4 py-2.5 text-sm text-brand-blue bg-brand-surface font-semibold">
-                <span class="block">Angular Bug Fixing</span>
-                <span class="text-xs text-brand-muted font-mono font-normal">RxJS, NgRx &amp; Reactive Forms</span>
-              </a>
-            </div>
-          </div>
-          <a href="../projects/" class="text-brand-muted hover:text-brand-text transition-colors">Projects</a>
-          <a href="../about/" class="text-brand-muted hover:text-brand-text transition-colors">About</a>
-          <a href="../contact/" class="text-brand-muted hover:text-brand-text transition-colors">Contact</a>
-        </nav>
-
-        <div class="hidden md:flex items-center gap-3">
-          <a href="mailto:kanangandhi62@gmail.com?subject=Angular%20Bug%20Fixing%20Inquiry" class="px-4 py-2 rounded-lg text-xs font-semibold bg-brand-blue hover:bg-blue-500 text-white transition-colors">
-            Discuss an Angular Issue
-          </a>
-        </div>
-
-        <button id="mobile-menu-btn" type="button" aria-label="Toggle menu" aria-expanded="false" class="md:hidden p-2 text-brand-muted hover:text-brand-text">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" /></svg>
-        </button>
-      </div>
-
-      <div id="mobile-menu" class="hidden md:hidden border-t border-brand-border bg-brand-card px-4 py-3 space-y-1">
-        <a href="../index.html" class="block px-3 py-2 rounded-lg text-sm text-brand-text hover:bg-brand-surface">Home</a>
-        <div class="px-3 pt-2 pb-1 text-[11px] font-mono uppercase tracking-wider text-brand-muted">Services</div>
-        <a href="../security/" class="block px-3 py-2 rounded-lg text-sm text-brand-text hover:bg-brand-surface">Security &amp; VAPT</a>
-        <a href="../qa/" class="block px-3 py-2 rounded-lg text-sm text-brand-text hover:bg-brand-surface">QA Automation</a>
-        <a href="../angular/" class="block px-3 py-2 rounded-lg text-sm font-semibold text-brand-blue bg-brand-surface">Angular Bug Fixing</a>
-        <a href="../projects/" class="block px-3 py-2 rounded-lg text-sm text-brand-text hover:bg-brand-surface">Projects</a>
-        <a href="../about/" class="block px-3 py-2 rounded-lg text-sm text-brand-text hover:bg-brand-surface">About</a>
-        <a href="../contact/" class="block px-3 py-2 rounded-lg text-sm text-brand-text hover:bg-brand-surface">Contact</a>
-      </div>
-    </header>
-
-    <main class="flex-grow">
-
-      <!-- Angular Hero -->
-      <section class="py-14 md:py-20 border-b border-brand-border">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="max-w-3xl">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono bg-brand-card border border-brand-border text-brand-muted mb-5">
-              <span class="w-2 h-2 rounded-full bg-brand-blue"></span>
-              <span class="text-brand-text font-semibold">SERVICE:</span>
-              <span>Angular Bug Fixing &amp; Problem Solving</span>
-            </div>
-            <h1 class="text-3xl sm:text-5xl font-extrabold text-brand-text tracking-tight leading-tight mb-5">
-              Angular Bug Fixing &amp; Problem Solving
-            </h1>
-            <p class="text-base sm:text-lg text-brand-muted leading-relaxed mb-8">
-              I help developers, startups and software teams identify, debug and resolve Angular application issues through focused problem-solving and reliable implementation.
-            </p>
-            <div class="flex flex-wrap gap-3">
-              <a href="mailto:kanangandhi62@gmail.com?subject=Angular%20Bug%20Fixing%20Inquiry" class="px-6 py-3.5 rounded-xl bg-brand-blue hover:bg-blue-500 text-white font-semibold text-sm transition-colors">
-                Discuss an Angular Issue
-              </a>
-              <a href="#case-studies" class="px-5 py-3.5 rounded-xl bg-brand-card hover:bg-brand-surface border border-brand-border text-brand-text font-semibold text-sm transition-colors">
-                View Case Studies
-              </a>
-            </div>
+<body data-page="angular" data-prefix="../">
+  
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="../index.html">Kanan Gandhi<span class="dot">.</span></a>
+      <span class="status-pill"><span class="pulse"></span>Open for VAPT &amp; Angular Audits</span>
+      <button id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle Menu">☰</button>
+      <nav id="primary-nav" class="primary-nav">
+        <a href="../index.html">Home</a>
+        <div class="dropdown">
+          <button id="services-btn" class="drop-btn" aria-expanded="false" aria-haspopup="true">Services ▾</button>
+          <div id="services-menu" class="drop-menu" role="menu">
+            <a href="../security/index.html">Web Security & VAPT</a>
+            <a href="../qa/index.html">QA Automation</a>
+            <a href="../angular/index.html" aria-current="page" class="active">Angular Bug Fixing</a>
           </div>
         </div>
-      </section>
-
-      <!-- Services & Tech Stack -->
-      <section class="py-14 md:py-20 border-b border-brand-border bg-brand-card/30">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            <div class="lg:col-span-8 p-6 sm:p-8 rounded-2xl bg-brand-card border border-brand-border">
-              <h2 class="text-xl font-bold text-brand-text mb-5">Angular Issues &amp; Services Covered</h2>
-              <ol class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm text-brand-text">
-                <li class="flex items-start gap-2.5 p-3 rounded-xl bg-brand-surface border border-brand-border"><span class="font-mono text-xs text-brand-blue font-bold mt-0.5">01</span><span>Angular application debugging</span></li>
-                <li class="flex items-start gap-2.5 p-3 rounded-xl bg-brand-surface border border-brand-border"><span class="font-mono text-xs text-brand-blue font-bold mt-0.5">02</span><span>TypeScript errors and runtime issues</span></li>
-                <li class="flex items-start gap-2.5 p-3 rounded-xl bg-brand-surface border border-brand-border"><span class="font-mono text-xs text-brand-blue font-bold mt-0.5">03</span><span>RxJS observable and subscription problems</span></li>
-                <li class="flex items-start gap-2.5 p-3 rounded-xl bg-brand-surface border border-brand-border"><span class="font-mono text-xs text-brand-blue font-bold mt-0.5">04</span><span>NgRx state management issues</span></li>
-                <li class="flex items-start gap-2.5 p-3 rounded-xl bg-brand-surface border border-brand-border"><span class="font-mono text-xs text-brand-blue font-bold mt-0.5">05</span><span>REST API integration and debugging</span></li>
-                <li class="flex items-start gap-2.5 p-3 rounded-xl bg-brand-surface border border-brand-border"><span class="font-mono text-xs text-brand-blue font-bold mt-0.5">06</span><span>Angular Reactive Forms validation</span></li>
-                <li class="flex items-start gap-2.5 p-3 rounded-xl bg-brand-surface border border-brand-border"><span class="font-mono text-xs text-brand-blue font-bold mt-0.5">07</span><span>Component and UI functionality issues</span></li>
-                <li class="flex items-start gap-2.5 p-3 rounded-xl bg-brand-surface border border-brand-border"><span class="font-mono text-xs text-brand-blue font-bold mt-0.5">08</span><span>HTTP request handling and race conditions</span></li>
-                <li class="flex items-start gap-2.5 p-3 rounded-xl bg-brand-surface border border-brand-border"><span class="font-mono text-xs text-brand-blue font-bold mt-0.5">09</span><span>Performance and unnecessary re-rendering debugging</span></li>
-                <li class="flex items-start gap-2.5 p-3 rounded-xl bg-brand-surface border border-brand-border"><span class="font-mono text-xs text-brand-blue font-bold mt-0.5">10</span><span>Unit testing and Playwright support</span></li>
-              </ol>
-            </div>
-
-            <div class="lg:col-span-4 p-6 sm:p-8 rounded-2xl bg-brand-card border border-brand-border flex flex-col justify-between">
-              <div>
-                <h2 class="text-xl font-bold text-brand-text mb-3">Technical Stack</h2>
-                <p class="text-xs text-brand-muted mb-5 leading-relaxed">
-                  Technologies used to diagnose, fix, and test Angular applications.
-                </p>
-                <div class="flex flex-wrap gap-2 text-xs font-mono">
-                  <span class="px-3 py-1.5 rounded-lg bg-brand-surface text-brand-blue border border-brand-border">Angular</span>
-                  <span class="px-3 py-1.5 rounded-lg bg-brand-surface text-brand-text border border-brand-border">TypeScript</span>
-                  <span class="px-3 py-1.5 rounded-lg bg-brand-surface text-brand-text border border-brand-border">JavaScript ES6+</span>
-                  <span class="px-3 py-1.5 rounded-lg bg-brand-surface text-brand-text border border-brand-border">RxJS</span>
-                  <span class="px-3 py-1.5 rounded-lg bg-brand-surface text-brand-text border border-brand-border">NgRx</span>
-                  <span class="px-3 py-1.5 rounded-lg bg-brand-surface text-brand-text border border-brand-border">HTML</span>
-                  <span class="px-3 py-1.5 rounded-lg bg-brand-surface text-brand-text border border-brand-border">CSS</span>
-                  <span class="px-3 py-1.5 rounded-lg bg-brand-surface text-brand-text border border-brand-border">REST APIs</span>
-                  <span class="px-3 py-1.5 rounded-lg bg-brand-surface text-brand-text border border-brand-border">Git</span>
-                  <span class="px-3 py-1.5 rounded-lg bg-brand-surface text-brand-success border border-brand-border">Playwright</span>
-                </div>
-              </div>
-              <div class="mt-6 pt-4 border-t border-brand-border text-xs font-mono text-brand-muted">
-                Root-cause fixes with clean TypeScript and regression-safe test specs.
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Case Studies -->
-      <section id="case-studies" class="py-14 md:py-20 border-b border-brand-border">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-8">
-            <div>
-              <span class="text-xs font-mono uppercase tracking-wider text-brand-blue">02 // Case Studies</span>
-              <h2 class="text-3xl font-bold text-brand-text mt-2">Angular Technical Case Studies</h2>
-            </div>
-            <span class="px-3 py-1 rounded text-xs font-mono bg-brand-card text-brand-blue border border-brand-border self-start sm:self-auto">
-              Independent Technical Demonstration
-            </span>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <article class="p-6 rounded-2xl bg-brand-card border border-brand-border hover:border-brand-blue transition-colors flex flex-col justify-between">
-              <div>
-                <div class="flex items-center justify-between gap-2 mb-3">
-                  <span class="px-2.5 py-0.5 rounded text-[11px] font-mono bg-brand-surface text-brand-blue border border-brand-border">
-                    Independent Technical Demonstration
-                  </span>
-                  <span class="text-xs font-mono text-brand-muted">RxJS / HTTP</span>
-                </div>
-                <h3 class="text-xl font-bold text-brand-text mb-2">RxJS Request Race Condition</h3>
-                <p class="text-sm text-brand-muted leading-relaxed mb-4">
-                  Preventing outdated API responses from overwriting newer search results in Angular using <code class="text-brand-text font-mono text-xs">debounceTime</code>, <code class="text-brand-text font-mono text-xs">distinctUntilChanged</code>, and <code class="text-brand-text font-mono text-xs">switchMap</code>. Includes problem, root cause, reproduction steps, code, tests, and expected behavior.
-                </p>
-              </div>
-              <div class="pt-4 border-t border-brand-border flex items-center justify-between text-xs font-mono">
-                <a href="rxjs-race-condition.html" class="text-brand-blue hover:underline font-semibold">Read Case Study →</a>
-                <a href="rxjs-race-condition.md" class="text-brand-muted hover:text-brand-text">View Markdown (.md)</a>
-              </div>
-            </article>
-
-            <article class="p-6 rounded-2xl bg-brand-card border border-brand-border hover:border-brand-blue transition-colors flex flex-col justify-between">
-              <div>
-                <div class="flex items-center justify-between gap-2 mb-3">
-                  <span class="px-2.5 py-0.5 rounded text-[11px] font-mono bg-brand-surface text-brand-blue border border-brand-border">
-                    Independent Technical Demonstration
-                  </span>
-                  <span class="text-xs font-mono text-brand-muted">Reactive Forms</span>
-                </div>
-                <h3 class="text-xl font-bold text-brand-text mb-2">Angular Reactive Forms Validation</h3>
-                <p class="text-sm text-brand-muted leading-relaxed mb-4">
-                  Debugging and fixing hidden submit errors, cross-field password mismatch synchronization, and conditional validators using <code class="text-brand-text font-mono text-xs">FormGroup</code> validators, <code class="text-brand-text font-mono text-xs">updateValueAndValidity()</code>, and <code class="text-brand-text font-mono text-xs">markAllAsTouched()</code>.
-                </p>
-              </div>
-              <div class="pt-4 border-t border-brand-border flex items-center justify-between text-xs font-mono">
-                <a href="reactive-forms-validation.html" class="text-brand-blue hover:underline font-semibold">Read Case Study →</a>
-                <a href="reactive-forms-validation.md" class="text-brand-muted hover:text-brand-text">View Markdown (.md)</a>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- Angular CTA -->
-      <section class="py-14 md:py-16 bg-brand-card/30">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 class="text-2xl sm:text-3xl font-bold text-brand-text mb-3">Need Help Fixing an Angular Issue?</h2>
-          <p class="text-sm sm:text-base text-brand-muted max-w-xl mx-auto mb-6">
-            Have an Angular bug, API integration issue or RxJS problem? Share the issue details and let's discuss a practical solution.
-          </p>
-          <div class="flex flex-wrap items-center justify-center gap-3">
-            <a href="mailto:kanangandhi62@gmail.com?subject=Angular%20Bug%20Fixing%20Inquiry" class="px-6 py-3.5 rounded-xl bg-brand-blue hover:bg-blue-500 text-white font-semibold text-sm transition-colors">
-              Discuss an Angular Issue
-            </a>
-            <a href="../contact/" class="px-5 py-3.5 rounded-xl bg-brand-card hover:bg-brand-surface border border-brand-border text-brand-text text-sm font-medium transition-colors">
-              All Contact Options
-            </a>
-          </div>
-        </div>
-      </section>
-
-    </main>
-
-    <!-- Global Footer -->
-    <footer class="border-t border-brand-border py-8 bg-brand-bg text-xs text-brand-muted font-mono">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div>© 2026 Kanan Gandhi. Security, QA Automation &amp; Angular Development.</div>
-        <div class="flex items-center space-x-6">
-          <a href="https://github.com/kanangandhi93" target="_blank" rel="noopener noreferrer" class="hover:text-brand-text transition-colors">GitHub</a>
-          <a href="https://www.linkedin.com/in/kanan-gandhi-159449a2/" target="_blank" rel="noopener noreferrer" class="hover:text-brand-text transition-colors">LinkedIn</a>
-          <a href="mailto:kanangandhi62@gmail.com" class="hover:text-brand-text transition-colors">Email</a>
-        </div>
-      </div>
-    </footer>
-
+        <a href="../projects/index.html">Projects</a>
+        <a href="../about/index.html">About</a>
+        <a href="../contact/index.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="container page-main">
+<section class="hero">
+  <span class="badge sev-medium">Service 03 // Angular Bug Fixing</span>
+  <h1>Angular Bug Fixing &amp; Problem Solving</h1>
+  <p class="muted">I help developers, startups and software teams identify, debug and resolve Angular application issues through focused problem-solving and reliable implementation.</p>
+  <div class="btn-row">
+    <a class="btn primary" href="../contact/index.html">Discuss an Angular Issue</a>
+    <a class="btn" href="../angular/demos/rxjs-race-condition.html">Launch RxJS Demo</a>
   </div>
+</section>
 
-  <script src="../assets/js/site.js"></script>
+<section class="grid-2">
+  <article class="card">
+    <h3>10 Angular Services Covered</h3>
+    <ol class="muted">
+      <li>Angular application debugging</li>
+      <li>TypeScript errors and runtime issues</li>
+      <li>RxJS observable and subscription problems</li>
+      <li>NgRx state management issues</li>
+      <li>REST API integration and debugging</li>
+      <li>Angular Reactive Forms validation</li>
+      <li>Component and UI functionality issues</li>
+      <li>Performance and unnecessary re-rendering</li>
+      <li>HTTP request handling and race conditions</li>
+      <li>Unit testing and Playwright support</li>
+    </ol>
+  </article>
+  <article class="card">
+    <h3>Technical Stack</h3>
+    <p class="muted">Angular • TypeScript • JavaScript ES6+ • RxJS • NgRx • HTML5 • CSS3 • REST APIs • Git • Playwright</p>
+    <h3>Independent Technical Demonstrations</h3>
+    <div class="btn-row">
+      <a class="btn primary" href="../angular/demos/rxjs-race-condition.html">Interactive RxJS Race Condition Demo</a>
+      <a class="btn primary" href="../angular/demos/reactive-forms-validation.html">Interactive Reactive Forms Demo</a>
+      <a class="btn" href="../angular/rxjs-race-condition.html">RxJS Case Study</a>
+      <a class="btn" href="../angular/reactive-forms-validation.html">Reactive Forms Case Study</a>
+    </div>
+  </article>
+</section></main>
+  
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><strong>Kanan Gandhi</strong><p class="muted">Web Application Security &amp; VAPT • QA Automation • Angular Bug Fixing</p></div>
+      <div class="footer-links">
+        <a href="../security/index.html">Security</a>
+        <a href="../qa/index.html">QA</a>
+        <a href="../angular/index.html">Angular</a>
+        <a href="../projects/index.html">Projects</a>
+        <a href="https://github.com/kanangandhi93" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/kanan-gandhi-159449a2/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="../assets/js/data.js" defer></script>
+  <script src="../assets/js/site.js" defer></script>
 </body>
 </html>

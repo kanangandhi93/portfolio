@@ -1,448 +1,119 @@
----
-layout: null
----
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth dark">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Kanan Gandhi | Application Security, QA Automation &amp; Angular Bug Fixing</title>
   <meta name="description" content="Portfolio of Kanan Gandhi — Web Application Security &amp; VAPT, QA Automation with Playwright &amp; TypeScript, and Angular Bug Fixing &amp; Problem Solving.">
-  <meta name="keywords" content="Kanan Gandhi, Web Application Security, VAPT, Penetration Tester, QA Automation, Playwright, TypeScript, Angular Bug Fixing, RxJS Debugging, API Security, OWASP">
   <link rel="canonical" href="https://kanangandhi93.github.io/portfolio/">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            brand: {
-              bg: '#0B1120',
-              card: '#111C30',
-              surface: '#17243A',
-              blue: '#3B82F6',
-              text: '#F8FAFC',
-              muted: '#94A3B8',
-              success: '#22C55E',
-              border: '#26364D',
-            }
-          }
-        }
-      }
-    }
-  </script>
-  <link rel="stylesheet" href="assets/css/theme.css">
+  <meta property="og:title" content="Kanan Gandhi | Application Security, QA Automation &amp; Angular Bug Fixing">
+  <meta property="og:description" content="Portfolio of Kanan Gandhi — Web Application Security &amp; VAPT, QA Automation with Playwright &amp; TypeScript, and Angular Bug Fixing &amp; Problem Solving.">
+  <meta property="og:url" content="https://kanangandhi93.github.io/portfolio/">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="./assets/css/theme.css">
 </head>
-<body class="bg-brand-bg text-brand-text font-sans antialiased selection:bg-brand-blue/30 selection:text-white min-h-screen flex flex-col">
-
-  <!-- Background Grid -->
-  <div class="fixed inset-0 pointer-events-none z-0 bg-grid-pattern opacity-40"></div>
-
-  <div class="relative z-10 flex flex-col min-h-screen">
-
-    <!-- Global Header / Navigation -->
-    <header class="sticky top-0 z-40 bg-brand-bg/90 backdrop-blur-md border-b border-brand-border">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-        <a href="index.html" class="flex items-center gap-3 group">
-          <div class="w-9 h-9 rounded-lg bg-brand-card border border-brand-border flex items-center justify-center text-brand-blue group-hover:border-brand-blue transition-colors font-mono font-bold text-sm">
-            KG
-          </div>
-          <div>
-            <span class="font-bold text-brand-text text-base tracking-tight group-hover:text-brand-blue transition-colors block leading-tight">Kanan Gandhi</span>
-            <span class="block text-[11px] font-mono text-brand-muted">Security • QA • Angular</span>
-          </div>
-        </a>
-
-        <!-- Desktop Nav -->
-        <nav class="hidden md:flex items-center gap-6 text-sm font-medium" aria-label="Main Navigation">
-          <a href="index.html" class="text-brand-blue font-semibold">Home</a>
-
-          <!-- Services Dropdown -->
-          <div class="relative">
-            <button id="services-dropdown-btn" type="button" aria-expanded="false" aria-haspopup="true" class="inline-flex items-center gap-1 text-brand-muted hover:text-brand-text transition-colors py-1">
-              <span>Services</span>
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-            </button>
-            <div id="services-dropdown-menu" class="hidden absolute left-0 mt-2 w-60 rounded-xl bg-brand-card border border-brand-border shadow-xl py-2 z-50">
-              <a href="security/" class="block px-4 py-2.5 text-sm text-brand-text hover:bg-brand-surface transition-colors">
-                <span class="font-semibold block">Security &amp; VAPT</span>
-                <span class="text-xs text-brand-muted font-mono">Audit dashboard &amp; 10 findings</span>
-              </a>
-              <a href="qa/" class="block px-4 py-2.5 text-sm text-brand-text hover:bg-brand-surface transition-colors">
-                <span class="font-semibold block">QA Automation</span>
-                <span class="text-xs text-brand-muted font-mono">Playwright, TypeScript &amp; API QA</span>
-              </a>
-              <a href="angular/" class="block px-4 py-2.5 text-sm text-brand-text hover:bg-brand-surface transition-colors">
-                <span class="font-semibold block">Angular Bug Fixing</span>
-                <span class="text-xs text-brand-muted font-mono">RxJS, NgRx &amp; Reactive Forms</span>
-              </a>
-            </div>
-          </div>
-
-          <a href="projects/" class="text-brand-muted hover:text-brand-text transition-colors">Projects</a>
-          <a href="about/" class="text-brand-muted hover:text-brand-text transition-colors">About</a>
-          <a href="contact/" class="text-brand-muted hover:text-brand-text transition-colors">Contact</a>
-        </nav>
-
-        <div class="hidden md:flex items-center gap-3">
-          <a href="Kanan_Gandhi_Security_Assessment_Report_2026.pdf" download="Kanan_Gandhi_Security_Assessment_Report_2026.pdf" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-brand-card border border-brand-border text-brand-muted hover:text-brand-text hover:border-brand-blue transition-colors">
-            Report PDF
-          </a>
-          <a href="contact/" class="px-4 py-2 rounded-lg text-xs font-semibold bg-brand-blue hover:bg-blue-500 text-white transition-colors">
-            Get in Touch
-          </a>
-        </div>
-
-        <!-- Mobile Menu Button -->
-        <button id="mobile-menu-btn" type="button" aria-label="Toggle menu" aria-expanded="false" class="md:hidden p-2 text-brand-muted hover:text-brand-text">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
-          </svg>
-        </button>
-      </div>
-
-      <!-- Mobile Menu -->
-      <div id="mobile-menu" class="hidden md:hidden border-t border-brand-border bg-brand-card px-4 py-3 space-y-1">
-        <a href="index.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-brand-blue bg-brand-surface">Home</a>
-        <div class="px-3 pt-2 pb-1 text-[11px] font-mono uppercase tracking-wider text-brand-muted">Services</div>
-        <a href="security/" class="block px-3 py-2 rounded-lg text-sm text-brand-text hover:bg-brand-surface">Security &amp; VAPT</a>
-        <a href="qa/" class="block px-3 py-2 rounded-lg text-sm text-brand-text hover:bg-brand-surface">QA Automation</a>
-        <a href="angular/" class="block px-3 py-2 rounded-lg text-sm text-brand-text hover:bg-brand-surface">Angular Bug Fixing</a>
-        <a href="projects/" class="block px-3 py-2 rounded-lg text-sm text-brand-text hover:bg-brand-surface">Projects</a>
-        <a href="about/" class="block px-3 py-2 rounded-lg text-sm text-brand-text hover:bg-brand-surface">About</a>
-        <a href="contact/" class="block px-3 py-2 rounded-lg text-sm text-brand-text hover:bg-brand-surface">Contact</a>
-      </div>
-    </header>
-
-    <main class="flex-grow">
-
-      <!-- HERO SECTION -->
-      <section class="py-16 md:py-24 border-b border-brand-border">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="max-w-3xl">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono bg-brand-card border border-brand-border text-brand-muted mb-6">
-              <span class="w-2 h-2 rounded-full bg-brand-success"></span>
-              <span class="text-brand-text font-semibold">Kanan Gandhi</span>
-              <span>• Application Security, QA &amp; Angular</span>
-            </div>
-
-            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-brand-text tracking-tight leading-[1.12] mb-6">
-              Building, Testing &amp; Securing Web Applications.
-            </h1>
-
-            <p class="text-lg sm:text-xl text-brand-muted leading-relaxed mb-8">
-              I help teams solve software problems through application security, QA automation and Angular development.
-            </p>
-
-            <div class="flex flex-wrap items-center gap-4">
-              <a href="#services" class="px-6 py-3.5 rounded-xl bg-brand-blue hover:bg-blue-500 text-white font-semibold text-sm transition-colors">
-                Explore Services
-              </a>
-              <a href="projects/" class="px-6 py-3.5 rounded-xl bg-brand-card hover:bg-brand-surface border border-brand-border text-brand-text font-semibold text-sm transition-colors">
-                View Projects
-              </a>
-              <a href="security/#dashboard" class="px-5 py-3.5 rounded-xl bg-brand-card hover:bg-brand-surface border border-brand-border text-brand-muted hover:text-brand-text font-mono text-xs transition-colors">
-                Security Audit Dashboard →
-              </a>
-            </div>
+<body data-page="home" data-prefix="./">
+  
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="./index.html">Kanan Gandhi<span class="dot">.</span></a>
+      <span class="status-pill"><span class="pulse"></span>Open for VAPT &amp; Angular Audits</span>
+      <button id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle Menu">☰</button>
+      <nav id="primary-nav" class="primary-nav">
+        <a href="./index.html" aria-current="page" class="active">Home</a>
+        <div class="dropdown">
+          <button id="services-btn" class="drop-btn" aria-expanded="false" aria-haspopup="true">Services ▾</button>
+          <div id="services-menu" class="drop-menu" role="menu">
+            <a href="./security/index.html">Web Security & VAPT</a>
+            <a href="./qa/index.html">QA Automation</a>
+            <a href="./angular/index.html">Angular Bug Fixing</a>
           </div>
         </div>
-      </section>
-
-      <!-- A. THREE SERVICE CARDS -->
-      <section id="services" class="py-16 md:py-20 border-b border-brand-border bg-brand-card/30">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="max-w-2xl mb-10">
-            <span class="text-xs font-mono uppercase tracking-wider text-brand-blue">01 // Services</span>
-            <h2 class="text-3xl font-bold text-brand-text mt-2">Three Focused Engineering Services</h2>
-            <p class="text-sm text-brand-muted mt-2">
-              Dedicated service pages with real evidence, technical case studies, and direct inquiry paths.
-            </p>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <!-- Service 1: Security & VAPT -->
-            <div class="p-6 rounded-2xl bg-brand-card border border-brand-border hover:border-brand-blue transition-colors flex flex-col justify-between">
-              <div>
-                <div class="flex items-center justify-between mb-4">
-                  <div class="w-10 h-10 rounded-xl bg-brand-surface border border-brand-border flex items-center justify-center text-brand-blue">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                    </svg>
-                  </div>
-                  <span class="text-xs font-mono text-brand-success">10+ Verified Findings</span>
-                </div>
-                <h3 class="text-xl font-bold text-brand-text mb-2">Security &amp; VAPT</h3>
-                <p class="text-sm text-brand-muted leading-relaxed mb-5">
-                  Web application security assessments, vulnerability research and security testing.
-                </p>
-              </div>
-              <a href="security/" class="inline-flex items-center justify-between px-4 py-2.5 rounded-xl bg-brand-surface hover:bg-brand-blue text-brand-text text-xs font-mono font-semibold border border-brand-border transition-colors">
-                <span>Explore Security Services</span>
-                <span aria-hidden="true">→</span>
-              </a>
-            </div>
-
-            <!-- Service 2: QA Automation -->
-            <div class="p-6 rounded-2xl bg-brand-card border border-brand-border hover:border-brand-blue transition-colors flex flex-col justify-between">
-              <div>
-                <div class="flex items-center justify-between mb-4">
-                  <div class="w-10 h-10 rounded-xl bg-brand-surface border border-brand-border flex items-center justify-center text-brand-blue">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
-                    </svg>
-                  </div>
-                  <span class="text-xs font-mono text-brand-muted">Playwright &amp; TypeScript</span>
-                </div>
-                <h3 class="text-xl font-bold text-brand-text mb-2">QA Automation</h3>
-                <p class="text-sm text-brand-muted leading-relaxed mb-5">
-                  Test automation, functional testing, regression testing and Playwright-based solutions.
-                </p>
-              </div>
-              <a href="qa/" class="inline-flex items-center justify-between px-4 py-2.5 rounded-xl bg-brand-surface hover:bg-brand-blue text-brand-text text-xs font-mono font-semibold border border-brand-border transition-colors">
-                <span>Explore QA Services</span>
-                <span aria-hidden="true">→</span>
-              </a>
-            </div>
-
-            <!-- Service 3: Angular Bug Fixing -->
-            <div class="p-6 rounded-2xl bg-brand-card border border-brand-border hover:border-brand-blue transition-colors flex flex-col justify-between">
-              <div>
-                <div class="flex items-center justify-between mb-4">
-                  <div class="w-10 h-10 rounded-xl bg-brand-surface border border-brand-border flex items-center justify-center text-brand-blue">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
-                    </svg>
-                  </div>
-                  <span class="text-xs font-mono text-brand-muted">RxJS, NgRx &amp; Forms</span>
-                </div>
-                <h3 class="text-xl font-bold text-brand-text mb-2">Angular Bug Fixing</h3>
-                <p class="text-sm text-brand-muted leading-relaxed mb-5">
-                  Angular debugging, TypeScript, RxJS, NgRx, API integration and Reactive Forms problem solving.
-                </p>
-              </div>
-              <a href="angular/" class="inline-flex items-center justify-between px-4 py-2.5 rounded-xl bg-brand-surface hover:bg-brand-blue text-brand-text text-xs font-mono font-semibold border border-brand-border transition-colors">
-                <span>Explore Angular Services</span>
-                <span aria-hidden="true">→</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- B. FEATURED PROJECTS -->
-      <section id="projects" class="py-16 md:py-20 border-b border-brand-border">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-            <div>
-              <span class="text-xs font-mono uppercase tracking-wider text-brand-blue">02 // Featured Work</span>
-              <h2 class="text-3xl font-bold text-brand-text mt-2">Featured Projects &amp; Demonstrations</h2>
-              <p class="text-sm text-brand-muted mt-2">
-                Flagship security engineering and independent technical demonstrations.
-              </p>
-            </div>
-            <a href="projects/" class="text-xs font-mono text-brand-blue hover:underline">
-              View Unified Project Index →
-            </a>
-          </div>
-
-          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <!-- PromptPay Guard -->
-            <div class="lg:col-span-2 p-6 sm:p-8 rounded-2xl bg-brand-card border border-brand-border flex flex-col justify-between">
-              <div>
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                  <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-brand-surface text-brand-success border border-brand-border">
-                    PayPal AI Agent Hackathon 2026
-                  </span>
-                  <span class="text-xs font-mono text-brand-muted">Flagship Security Project</span>
-                </div>
-                <h3 class="text-2xl font-bold text-brand-text mb-2">PromptPay Guard</h3>
-                <p class="text-sm text-brand-muted leading-relaxed mb-4">
-                  Two-Tier Zero-Trust Security Firewall for Autonomous AI Payments. Drops ~38% of malicious payloads via &lt;0.5ms in-memory heuristics, backed by Google Gemini 1.5 semantic intent reconciliation, 3-zone operational triaging via Server-Sent Events, idempotency caching, and 60 automated test suites.
-                </p>
-                <div class="flex flex-wrap gap-2 mb-6 text-xs font-mono">
-                  <span class="px-2.5 py-1 rounded bg-brand-surface border border-brand-border text-brand-text">Zero-Trust</span>
-                  <span class="px-2.5 py-1 rounded bg-brand-surface border border-brand-border text-brand-text">Node.js</span>
-                  <span class="px-2.5 py-1 rounded bg-brand-surface border border-brand-border text-brand-text">PayPal API</span>
-                  <span class="px-2.5 py-1 rounded bg-brand-surface border border-brand-border text-brand-text">Google Gemini 1.5</span>
-                </div>
-              </div>
-              <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-brand-border text-xs font-mono">
-                <a href="https://youtu.be/2_1kc6dqQbE" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg bg-brand-blue text-white font-semibold hover:bg-blue-500 transition-colors">Video Demo</a>
-                <a href="https://devpost.com/software/promptpay-guard" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg bg-brand-surface border border-brand-border text-brand-text hover:border-brand-blue transition-colors">Devpost</a>
-                <a href="https://github.com/kanangandhi93/promptpay-guard" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg bg-brand-surface border border-brand-border text-brand-text hover:border-brand-blue transition-colors">GitHub</a>
-              </div>
-            </div>
-
-            <!-- Technical Demonstrations & Security Report -->
-            <div class="p-6 rounded-2xl bg-brand-card border border-brand-border flex flex-col justify-between space-y-5">
-              <div>
-                <span class="text-[11px] font-mono text-brand-blue uppercase tracking-wider">Technical Demonstrations</span>
-                <h3 class="text-lg font-bold text-brand-text mt-1 mb-3">Angular &amp; Security Artifacts</h3>
-                <ul class="space-y-3 text-sm">
-                  <li class="p-3 rounded-xl bg-brand-surface border border-brand-border">
-                    <span class="text-[10px] font-mono text-brand-muted block mb-1">Independent Technical Demonstration</span>
-                    <a href="angular/rxjs-race-condition.html" class="font-semibold text-brand-text hover:text-brand-blue block">RxJS Request Race Condition Fix →</a>
-                  </li>
-                  <li class="p-3 rounded-xl bg-brand-surface border border-brand-border">
-                    <span class="text-[10px] font-mono text-brand-muted block mb-1">Independent Technical Demonstration</span>
-                    <a href="angular/reactive-forms-validation.html" class="font-semibold text-brand-text hover:text-brand-blue block">Angular Reactive Forms Validation →</a>
-                  </li>
-                  <li class="p-3 rounded-xl bg-brand-surface border border-brand-border">
-                    <span class="text-[10px] font-mono text-brand-success block mb-1">Sanitized Audit Report (PDF)</span>
-                    <a href="Kanan_Gandhi_Security_Assessment_Report_2026.pdf" download="Kanan_Gandhi_Security_Assessment_Report_2026.pdf" class="font-semibold text-brand-text hover:text-brand-blue block">Security Assessment Report 2026 →</a>
-                  </li>
-                </ul>
-              </div>
-              <a href="security/#cases" class="text-xs font-mono text-brand-blue hover:underline">
-                Browse all 10 Security Case Studies →
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- C. TECHNICAL EXPERTISE BY DOMAIN -->
-      <section id="skills" class="py-16 md:py-20 border-b border-brand-border bg-brand-card/30">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="max-w-2xl mb-10">
-            <span class="text-xs font-mono uppercase tracking-wider text-brand-blue">03 // Technical Expertise</span>
-            <h2 class="text-3xl font-bold text-brand-text mt-2">Skills Organized by Domain</h2>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="p-6 rounded-2xl bg-brand-card border border-brand-border">
-              <h3 class="text-base font-bold text-brand-text mb-3">Application Security</h3>
-              <div class="flex flex-wrap gap-2 text-xs font-mono">
-                <span class="px-2.5 py-1 rounded bg-brand-surface border border-brand-border text-brand-text">Web Application Security</span>
-                <span class="px-2.5 py-1 rounded bg-brand-surface border border-brand-border text-brand-text">OWASP</span>
-                <span class="px-2.5 py-1 rounded bg-brand-surface border border-brand-border text-brand-text">Burp Suite</span>
-                <span class="px-2.5 py-1 rounded bg-brand-surface border border-brand-border text-brand-text">API Security</span>
-                <span class="px-2.5 py-1 rounded bg-brand-surface border border-brand-border text-brand-text">Vulnerability Research</span>
-              </div>
-            </div>
-
-            <div class="p-6 rounded-2xl bg-brand-card border border-brand-border">
-              <h3 class="text-base font-bold text-brand-text mb-3">QA Automation</h3>
-              <div class="flex flex-wrap gap-2 text-xs font-mono">
-                <span class="px-2.5 py-1 rounded bg-brand-surface border border-brand-border text-brand-text">Playwright</span>
-                <span class="px-2.5 py-1 rounded bg-brand-surface border border-brand-border text-brand-text">TypeScript</span>
-                <span class="px-2.5 py-1 rounded bg-brand-surface border border-brand-border text-brand-text">Functional Testing</span>
-                <span class="px-2.5 py-1 rounded bg-brand-surface border border-brand-border text-brand-text">Regression Testing</span>
-                <span class="px-2.5 py-1 rounded bg-brand-surface border border-brand-border text-brand-text">Test Automation</span>
-              </div>
-            </div>
-
-            <div class="p-6 rounded-2xl bg-brand-card border border-brand-border">
-              <h3 class="text-base font-bold text-brand-text mb-3">Angular Development</h3>
-              <div class="flex flex-wrap gap-2 text-xs font-mono">
-                <span class="px-2.5 py-1 rounded bg-brand-surface border border-brand-border text-brand-text">Angular</span>
-                <span class="px-2.5 py-1 rounded bg-brand-surface border border-brand-border text-brand-text">TypeScript</span>
-                <span class="px-2.5 py-1 rounded bg-brand-surface border border-brand-border text-brand-text">RxJS</span>
-                <span class="px-2.5 py-1 rounded bg-brand-surface border border-brand-border text-brand-text">NgRx</span>
-                <span class="px-2.5 py-1 rounded bg-brand-surface border border-brand-border text-brand-text">REST API Integration</span>
-                <span class="px-2.5 py-1 rounded bg-brand-surface border border-brand-border text-brand-text">Reactive Forms</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- D. ABOUT SUMMARY -->
-      <section id="about" class="py-16 md:py-20 border-b border-brand-border">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="grid md:grid-cols-12 gap-8 items-center">
-            <div class="md:col-span-7">
-              <span class="text-xs font-mono uppercase tracking-wider text-brand-blue">04 // About</span>
-              <h2 class="text-3xl font-bold text-brand-text mt-2 mb-4">
-                Practical Engineering Across Security, QA &amp; Angular
-              </h2>
-              <p class="text-brand-muted leading-relaxed mb-4">
-                I work across <strong class="text-brand-text">Web Application Security &amp; VAPT</strong>, <strong class="text-brand-text">QA Automation</strong>, and <strong class="text-brand-text">Angular Bug Fixing</strong>—helping teams uncover business logic and authorization vulnerabilities, build reliable automated test suites, and resolve complex frontend defects.
-              </p>
-              <p class="text-brand-muted leading-relaxed mb-6">
-                Rather than delivering surface-level reports, I focus on reproducible root-cause analysis, concrete code-level fixes, and maintainable verification.
-              </p>
-              <a href="about/" class="inline-flex items-center gap-2 text-sm font-mono text-brand-blue hover:underline">
-                <span>Read Full Profile</span>
-                <span aria-hidden="true">→</span>
-              </a>
-            </div>
-            <div class="md:col-span-5 p-6 rounded-2xl bg-brand-card border border-brand-border font-mono text-xs space-y-2.5">
-              <div class="text-brand-muted">// core_services.json</div>
-              <pre class="text-brand-text overflow-x-auto leading-relaxed">{
-  "security": "Web &amp; API VAPT, OWASP Top 10",
-  "qa": "Playwright, TypeScript, Regression",
-  "angular": "RxJS, NgRx, Reactive Forms",
-  "focus": "Root-cause fixes &amp; verification"
-}</pre>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- E. CONTACT SUMMARY -->
-      <section id="contact" class="py-16 md:py-20 bg-brand-card/30">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <span class="text-xs font-mono uppercase tracking-wider text-brand-blue">05 // Contact</span>
-          <h2 class="text-3xl font-bold text-brand-text mt-2 mb-4">Start a Technical Conversation</h2>
-          <p class="text-brand-muted text-base max-w-xl mx-auto mb-8">
-            Reach out for Web Application Security assessments, QA Automation with Playwright, or Angular Bug Fixing.
-          </p>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-lg mx-auto mb-8 text-left">
-            <div class="p-5 rounded-2xl bg-brand-card border border-brand-border">
-              <span class="text-xs font-mono text-brand-muted block mb-1">Direct Email</span>
-              <a href="mailto:kanangandhi62@gmail.com" class="text-sm font-semibold text-brand-text hover:text-brand-blue block truncate">
-                kanangandhi62@gmail.com
-              </a>
-              <button onclick="copyEmail()" id="copy-email-btn" class="mt-2 text-xs font-mono text-brand-blue hover:underline">
-                Copy address
-              </button>
-            </div>
-            <div class="p-5 rounded-2xl bg-brand-card border border-brand-border">
-              <span class="text-xs font-mono text-brand-muted block mb-1">Professional Network</span>
-              <span class="text-sm font-semibold text-brand-text block">LinkedIn &amp; GitHub</span>
-              <div class="mt-2 flex items-center gap-4 text-xs font-mono">
-                <a href="https://www.linkedin.com/in/kanan-gandhi-159449a2/" target="_blank" rel="noopener noreferrer" class="text-brand-blue hover:underline">LinkedIn →</a>
-                <a href="https://github.com/kanangandhi93" target="_blank" rel="noopener noreferrer" class="text-brand-blue hover:underline">GitHub →</a>
-              </div>
-            </div>
-          </div>
-
-          <a href="contact/" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-brand-blue hover:bg-blue-500 text-white font-semibold text-sm transition-colors">
-            <span>Choose Inquiry Category</span>
-            <span aria-hidden="true">→</span>
-          </a>
-        </div>
-      </section>
-
-    </main>
-
-    <!-- Global Footer -->
-    <footer class="border-t border-brand-border py-8 bg-brand-bg text-xs text-brand-muted font-mono">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div>© 2026 Kanan Gandhi. Security, QA Automation &amp; Angular Development.</div>
-        <div class="flex items-center space-x-6">
-          <a href="https://github.com/kanangandhi93" target="_blank" rel="noopener noreferrer" class="hover:text-brand-text transition-colors">GitHub</a>
-          <a href="https://www.linkedin.com/in/kanan-gandhi-159449a2/" target="_blank" rel="noopener noreferrer" class="hover:text-brand-text transition-colors">LinkedIn</a>
-          <a href="mailto:kanangandhi62@gmail.com" class="hover:text-brand-text transition-colors">Email</a>
-        </div>
-      </div>
-    </footer>
-
+        <a href="./projects/index.html">Projects</a>
+        <a href="./about/index.html">About</a>
+        <a href="./contact/index.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="container page-main">
+<section class="hero">
+  <span class="badge sev-low">Security • QA • Angular</span>
+  <h1>Building, Testing &amp; Securing Web Applications.</h1>
+  <p class="muted">I help teams solve software problems through application security, QA automation and Angular development.</p>
+  <div class="btn-row">
+    <a class="btn primary" href="#services">Explore Services</a>
+    <a class="btn" href="./projects/index.html">View Projects</a>
+    <a class="btn" href="./Kanan_Gandhi_Security_Assessment_Report_2026.pdf" download="Kanan_Gandhi_Security_Assessment_Report_2026.pdf">Audit Report (PDF)</a>
   </div>
+</section>
 
-  <script src="assets/js/site.js"></script>
+<section id="services">
+  <h2>Three Focused Services</h2>
+  <div class="grid-3">
+    <article class="card">
+      <span class="badge sev-critical">01. Security</span>
+      <h3>Security &amp; VAPT</h3>
+      <p class="muted">Web application security assessments, vulnerability research and security testing.</p>
+      <a class="btn" href="./security/index.html">Explore Security Services →</a>
+    </article>
+    <article class="card">
+      <span class="badge sev-low">02. QA</span>
+      <h3>QA Automation</h3>
+      <p class="muted">Test automation, functional testing, regression testing and Playwright-based solutions.</p>
+      <a class="btn" href="./qa/index.html">Explore QA Services →</a>
+    </article>
+    <article class="card">
+      <span class="badge sev-medium">03. Angular</span>
+      <h3>Angular Bug Fixing</h3>
+      <p class="muted">Angular debugging, TypeScript, RxJS, NgRx, API integration and Reactive Forms problem solving.</p>
+      <a class="btn" href="./angular/index.html">Explore Angular Services →</a>
+    </article>
+  </div>
+</section>
+
+<section style="margin-top:2.5rem;">
+  <h2>Featured Hackathon Projects</h2>
+  <div class="grid-2">
+    <article class="card">
+      <span class="badge sev-low">PayPal AI Agent Hackathon 2026</span>
+      <h3>PromptPay Guard</h3>
+      <p class="muted">Two-Tier Zero-Trust Security Firewall for Autonomous AI Payments. Drops ~38% of malicious payloads via &lt;0.5ms heuristics, backed by Gemini 1.5 semantic reconciliation, 3-zone SSE triaging, and 60 automated test suites.</p>
+      <div class="btn-row">
+        <a class="btn primary" href="https://youtu.be/2_1kc6dqQbE" target="_blank" rel="noopener noreferrer">Video Demo</a>
+        <a class="btn" href="https://devpost.com/software/promptpay-guard" target="_blank" rel="noopener noreferrer">Devpost</a>
+        <a class="btn" href="https://github.com/kanangandhi93/promptpay-guard" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </article>
+    <article class="card">
+      <span class="badge sev-high">Homingo Hack Days 2026</span>
+      <h3>ClauseGuard AI — Dark-Pattern &amp; Subscription Assassin</h3>
+      <p class="muted">Autonomous consumer-protection and security auditing agent that crawls hidden /terms, /refund, and /cancellation pages via Olostep, detects dark patterns with Gemini 2.5 Flash (XML-fenced prompt-injection defense), calculates a 0–100 Risk Score, and generates one-click cancellation emails.</p>
+      <div class="btn-row">
+        <a class="btn primary" href="https://kanangandhi93.github.io/clauseguard-ai/" target="_blank" rel="noopener noreferrer">Live Demo</a>
+        <a class="btn" href="https://github.com/kanangandhi93/clauseguard-ai" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+        <a class="btn" href="https://youtu.be/8vtmiZuTv-A" target="_blank" rel="noopener noreferrer">Video Demo</a>
+      </div>
+    </article>
+  </div>
+</section></main>
+  
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><strong>Kanan Gandhi</strong><p class="muted">Web Application Security &amp; VAPT • QA Automation • Angular Bug Fixing</p></div>
+      <div class="footer-links">
+        <a href="./security/index.html">Security</a>
+        <a href="./qa/index.html">QA</a>
+        <a href="./angular/index.html">Angular</a>
+        <a href="./projects/index.html">Projects</a>
+        <a href="https://github.com/kanangandhi93" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/kanan-gandhi-159449a2/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./assets/js/data.js" defer></script>
+  <script src="./assets/js/site.js" defer></script>
 </body>
 </html>
