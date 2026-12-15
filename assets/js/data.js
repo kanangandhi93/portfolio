@@ -135,8 +135,8 @@ window.PORTFOLIO_DATA = {
     {
       id: "home",
       route: "index.html",
-      title: "Kanan Gandhi | Application Security, QA Automation & Angular Bug Fixing",
-      description: "Portfolio of Kanan Gandhi — Web Application Security & VAPT, QA Automation with Playwright & TypeScript, and Angular Bug Fixing & Problem Solving.",
+      title: "Kanan Gandhi | AppSec, QA Automation & Angular",
+      description: "Portfolio of Kanan Gandhi — Web Application Security & VAPT, Playwright QA Automation, and Angular Bug Fixing for global remote teams.",
       bodyHtml: `
 <section class="hero">
   <span class="badge sev-low">Security • QA • Angular</span>
@@ -196,6 +196,39 @@ window.PORTFOLIO_DATA = {
         <a class="btn" href="https://youtu.be/8vtmiZuTv-A" target="_blank" rel="noopener noreferrer">Video Demo</a>
       </div>
     </article>
+  </div>
+</section>
+
+<section style="margin-top:2.5rem;">
+  <h2>Featured Security Advisories</h2>
+  <div class="grid-3">
+    <article class="card">
+      <span class="badge sev-critical">Critical • CVSS 9.3</span>
+      <h3>Internal PKI Trust Chain Exposure</h3>
+      <p class="muted">Exposed internal Certificate Authority topology and trust chain metadata enabling targeted spoofing analysis.</p>
+      <a class="btn" href="{{PREFIX}}cases/pki-infrastructure-exposure.html">Read Advisory →</a>
+    </article>
+    <article class="card">
+      <span class="badge sev-critical">Critical • CVSS 9.1</span>
+      <h3>Cloud Storage API IDOR &amp; CORS</h3>
+      <p class="muted">Unauthenticated object enumeration combined with permissive CORS allowing cross-origin file exfiltration.</p>
+      <a class="btn" href="{{PREFIX}}cases/cloud-storage-exfiltration.html">Read Advisory →</a>
+    </article>
+    <article class="card">
+      <span class="badge sev-high">High • CVSS 8.5</span>
+      <h3>Broken Access Control (BOLA)</h3>
+      <p class="muted">Multi-tenant isolation bypass in an e-commerce supplier insights API via client-controlled headers.</p>
+      <a class="btn" href="{{PREFIX}}cases/broken-access-control.html">Read Advisory →</a>
+    </article>
+  </div>
+</section>
+
+<section class="card" style="margin-top:2.5rem;">
+  <h2>Need an Audit, Automation Suite, or Angular Fix?</h2>
+  <p class="muted">Available globally for remote consulting engagements and full-time AppSec, SDET/QA, or Angular Engineering roles.</p>
+  <div class="btn-row">
+    <a class="btn primary" href="{{PREFIX}}contact/">Get in Touch</a>
+    <a class="btn" href="{{PREFIX}}security/">Explore All 10 Findings</a>
   </div>
 </section>`
     },
@@ -341,7 +374,7 @@ window.PORTFOLIO_DATA = {
     {
       id: "demo-rxjs",
       route: "angular/demos/rxjs-race-condition.html",
-      title: "RxJS Request Race Condition Simulator | Independent Technical Demonstration",
+      title: "RxJS Race Condition Simulator | Angular Demo",
       description: "Interactive demonstration comparing switchMap vs mergeMap to prevent stale API responses from overwriting newer Angular search results.",
       bodyHtml: `
 <section class="hero">
@@ -370,7 +403,7 @@ window.PORTFOLIO_DATA = {
     {
       id: "demo-forms",
       route: "angular/demos/reactive-forms-validation.html",
-      title: "Angular Reactive Forms Validation Sandbox | Independent Technical Demonstration",
+      title: "Angular Reactive Forms Sandbox | Technical Demo",
       description: "Interactive demonstration of cross-field password matching and email validation in Angular Reactive Forms.",
       bodyHtml: `
 <section class="hero">
@@ -466,6 +499,29 @@ window.PORTFOLIO_DATA = {
   <article class="card"><h3>Build</h3><p class="muted">Angular, TypeScript, RxJS, NgRx, Reactive Forms, and REST API integration with clean, maintainable architecture.</p></article>
   <article class="card"><h3>Break</h3><p class="muted">Offensive Web &amp; API penetration testing, BOLA/IDOR verification, OAuth/session auditing, and Burp Suite workflows.</p></article>
   <article class="card"><h3>Verify</h3><p class="muted">Playwright &amp; TypeScript E2E automation, negative API testing, and regression-safe verification suites.</p></article>
+</section>
+
+<section style="margin-top:2.5rem;">
+  <h2>Core Technical Stack &amp; Focus Areas</h2>
+  <div class="grid-2">
+    <article class="card">
+      <h3>Application Security &amp; VAPT</h3>
+      <p class="muted">OWASP Top 10 &amp; API Security Top 10, BOLA/IDOR, OAuth2/JWT/Session Integrity, GraphQL security, CORS &amp; WAF bypass analysis, and executive remediation reporting.</p>
+    </article>
+    <article class="card">
+      <h3>QA Automation &amp; Angular Engineering</h3>
+      <p class="muted">Playwright, TypeScript, CI/CD regression suites, negative API contract testing, Angular Reactive Forms, RxJS concurrency/race-condition fixes, and NgRx state debugging.</p>
+    </article>
+  </div>
+</section>
+
+<section class="card" style="margin-top:2rem;">
+  <h2>Work With Me</h2>
+  <p class="muted">Open to global remote consulting, security/QA audits, and full-time roles in AppSec, QA Automation (SDET), or Angular Development.</p>
+  <div class="btn-row">
+    <a class="btn primary" href="{{PREFIX}}contact/">Start a Conversation</a>
+    <a class="btn" href="{{PREFIX}}projects/">View Projects &amp; Case Studies</a>
+  </div>
 </section>`
     },
 

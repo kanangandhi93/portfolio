@@ -33,7 +33,7 @@
   }
   document.querySelectorAll('[data-copy-email]').forEach(btn => {
     btn.addEventListener('click', async () => {
-      const email = data.SITE.email || 'kanangandhi93@gmail.com';
+      const email = data.SITE.email || 'kanangandhi62@gmail.com';
       try { await navigator.clipboard.writeText(email); } catch {}
       showToast(`Copied: ${email}`);
     });
@@ -149,14 +149,19 @@
       const id = ++reqId;
       activeToken = id;
       const delay = Math.floor(250 + Math.random() * 950);
-      if (logEl) logEl.textContent += `[#${id}] Sent "${q}" (${delay}ms)\n`;
+      const appendLog = (line) => {
+        if (!logEl) return;
+        const lines = (logEl.textContent + line + '\n').split('\n').slice(-50);
+        logEl.textContent = lines.join('\n');
+      };
+      appendLog(`[#${id}] Sent "${q}" (${delay}ms)`);
       setTimeout(() => {
         if (mode === 'switchMap' && id !== activeToken) {
-          if (logEl) logEl.textContent += `[#${id}] Cancelled stale response for "${q}"\n`;
+          appendLog(`[#${id}] Cancelled stale response for "${q}"`);
           return;
         }
         if (outEl) outEl.textContent = `Rendered (${mode}): "${q}" [Req #${id}]`;
-        if (logEl) logEl.textContent += `[#${id}] Applied "${q}"\n`;
+        appendLog(`[#${id}] Applied "${q}"`);
       }, delay);
     });
   }

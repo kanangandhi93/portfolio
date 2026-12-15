@@ -1,48 +1,28 @@
----
-layout: null
----
 <!DOCTYPE html>
 <html lang="en" class="dark scroll-smooth">
 <head>
   <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Complete Data Exposure via File Storage API & CORS Wildcard | Kanan Gandhi Security Advisory</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            brand: {
-              dark: '#070a12',
-              card: '#0f1423',
-              cardHover: '#161c30',
-              border: '#1f293d',
-              accent: '#10b981',
-              cyan: '#06b6d4',
-              amber: '#f59e0b',
-              red: '#ef4444'
-            }
-          }
-        }
-      }
-    }
-  </script>
+  <title>Cloud Storage API IDOR &amp; CORS Case Study | Kanan Gandhi</title>
+  <meta name="description" content="Unauthenticated /api/v1/files/{uuid} endpoint combined with Access-Control-Allow-Origin: * enabled zero-interaction exfiltration of KYC documents.">
+  <link rel="icon" href="../favicon.ico">
+  <link rel="canonical" href="https://kanangandhi93.github.io/portfolio/cases/cloud-storage-exfiltration.html">
+  <meta property="og:title" content="Cloud Storage API IDOR &amp; CORS Case Study | Kanan Gandhi">
+  <meta property="og:description" content="Unauthenticated /api/v1/files/{uuid} endpoint combined with Access-Control-Allow-Origin: * enabled zero-interaction exfiltration of KYC documents.">
+  <meta property="og:url" content="https://kanangandhi93.github.io/portfolio/cases/cloud-storage-exfiltration.html">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"File Storage API Complete Data Exposure","description":"Unauthenticated /api/v1/files/{uuid} endpoint combined with Access-Control-Allow-Origin: * enabled zero-interaction exfiltration of KYC documents.","author":{"@type":"Person","name":"Kanan Gandhi","url":"https://kanangandhi93.github.io/portfolio/"},"url":"https://kanangandhi93.github.io/portfolio/cases/cloud-storage-exfiltration.html"}</script>
+  <link rel="stylesheet" href="../assets/css/case.css">
 </head>
 <body class="bg-[#070a12] text-slate-300 font-sans antialiased selection:bg-emerald-500/30 selection:text-emerald-300 min-h-screen">
 
   <!-- Sticky Header -->
   <header class="sticky top-0 z-40 bg-[#070a12]/90 backdrop-blur-md border-b border-[#1f293d]">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <a href="../index.html" class="inline-flex items-center gap-2 text-xs font-mono text-emerald-400 hover:text-emerald-300 transition-colors">
+      <a href="../" class="inline-flex items-center gap-2 text-xs font-mono text-emerald-400 hover:text-emerald-300 transition-colors">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
         <span>Back to Portfolio Home</span>
       </a>
