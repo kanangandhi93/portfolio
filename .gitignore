@@ -10,3 +10,6 @@ _site/
 .jekyll-cache/
 .jekyll-metadata
 scratch/
+node_modules/
+dist/
+.angular/
