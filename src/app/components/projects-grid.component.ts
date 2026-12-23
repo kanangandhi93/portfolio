@@ -1,5 +1,15 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import {
+  AfterViewInit,
+  Component,
+  ElementRef,
+  NgZone,
+  OnDestroy,
+  ViewChild,
+  inject,
+} from '@angular/core';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { BENTO_PROJECTS, BentoProject } from '../data/portfolio.data';
 
 @Component({
@@ -7,28 +17,33 @@ import { BENTO_PROJECTS, BentoProject } from '../data/portfolio.data';
   standalone: true,
   imports: [CommonModule],
   template: `
-    <section id="projects" class="projects-section" aria-labelledby="projects-heading">
+    <section
+      #hoardingSection
+      id="projects"
+      class="hoardings-section"
+      aria-labelledby="projects-heading"
+    >
       <div class="container-wide">
         <div class="section-head">
-          <span class="eyebrow mono">VERIFIED ARTIFACTS // BENTO ARCHIVE</span>
+          <span class="eyebrow mono">BUILDING HOARDINGS // VERIFIED ARCHIVE</span>
           <h2 id="projects-heading" class="section-title">Featured Builds, Audits &amp; Demos</h2>
           <p class="section-sub">
-            Every live repository, hackathon build, sanitized CVSS advisory, and interactive Angular sandbox.
+            Illuminated billboards mounted along the HQ district — linking to every live repo, hackathon build, and VAPT advisory.
           </p>
         </div>
 
-        <div class="bento-grid">
+        <div class="hoardings-grid">
           <article
             *ngFor="let proj of projects"
-            class="glass-panel bento-card"
-            [class.span-wide]="proj.span === 'wide'"
-            [style.--card-accent]="proj.accent"
-            (pointermove)="onCardMove($event)"
-            (pointerleave)="onCardLeave($event)"
+            class="hoarding-unit"
+            [style.--board-accent]="proj.accent"
           >
-            <div class="card-glow" aria-hidden="true"></div>
-            <div class="card-inner">
-              <span class="proj-badge mono">{{ proj.badge }}</span>
+            <!-- Glowing Outdoor Billboard Frame -->
+            <div class="billboard">
+              <div class="billboard-top mono">
+                <span class="led-strip"></span>
+                <span>{{ proj.badge }}</span>
+              </div>
               <h3 class="proj-title">{{ proj.title }}</h3>
               <p class="proj-desc">{{ proj.description }}</p>
 
@@ -51,6 +66,12 @@ import { BENTO_PROJECTS, BentoProject } from '../data/portfolio.data';
                 </a>
               </div>
             </div>
+
+            <!-- Building Frame Support Trusses -->
+            <div class="support-legs" aria-hidden="true">
+              <span class="leg"></span>
+              <span class="leg"></span>
+            </div>
           </article>
         </div>
       </div>
@@ -58,15 +79,15 @@ import { BENTO_PROJECTS, BentoProject } from '../data/portfolio.data';
   `,
   styles: [
     `
-      .projects-section {
+      .hoardings-section {
         position: relative;
         z-index: 15;
         padding: 4.5rem 0 6rem;
-        background: #070d1c;
+        background: #050a16;
       }
 
       .section-head {
-        margin-bottom: 2.5rem;
+        margin-bottom: 2.6rem;
         max-width: 680px;
       }
 
@@ -74,13 +95,13 @@ import { BENTO_PROJECTS, BentoProject } from '../data/portfolio.data';
         display: inline-block;
         font-size: 0.72rem;
         letter-spacing: 0.14em;
-        color: #10b981;
-        margin-bottom: 0.65rem;
+        color: #00f0ff;
+        margin-bottom: 0.6rem;
       }
 
       .section-title {
-        font-size: clamp(1.85rem, 3.2vw, 2.6rem);
-        margin: 0 0 0.6rem;
+        font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+        margin: 0 0 0.55rem;
         color: #f8fafc;
         letter-spacing: -0.02em;
       }
@@ -88,82 +109,67 @@ import { BENTO_PROJECTS, BentoProject } from '../data/portfolio.data';
       .section-sub {
         margin: 0;
         color: #94a3b8;
-        font-size: 0.98rem;
+        font-size: 0.96rem;
       }
 
-      .bento-grid {
+      .hoardings-grid {
         display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 1.25rem;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.65rem;
       }
 
-      .bento-card {
-        --rx: 0deg;
-        --ry: 0deg;
-        --mx: 50%;
-        --my: 50%;
-        position: relative;
-        grid-column: span 2;
-        padding: 1.65rem;
-        overflow: hidden;
-        transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
-        transition: transform 0.22s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-        border-color: rgba(148, 163, 184, 0.16);
-      }
-
-      .bento-card:hover {
-        border-color: color-mix(in srgb, var(--card-accent) 55%, transparent);
-        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55),
-          0 0 30px color-mix(in srgb, var(--card-accent) 16%, transparent);
-      }
-
-      .card-glow {
-        position: absolute;
-        inset: 0;
-        background: radial-gradient(
-          280px circle at var(--mx) var(--my),
-          color-mix(in srgb, var(--card-accent) 16%, transparent),
-          transparent 70%
-        );
-        opacity: 0;
-        transition: opacity 0.25s ease;
-        pointer-events: none;
-      }
-
-      .bento-card:hover .card-glow {
-        opacity: 1;
-      }
-
-      .card-inner {
-        position: relative;
-        z-index: 1;
+      .hoarding-unit {
         display: flex;
         flex-direction: column;
-        height: 100%;
       }
 
-      .proj-badge {
-        align-self: flex-start;
+      .billboard {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        padding: 1.55rem 1.65rem;
+        border-radius: 12px;
+        background: linear-gradient(160deg, rgba(13, 22, 42, 0.96), rgba(6, 11, 24, 0.98));
+        border: 2px solid color-mix(in srgb, var(--board-accent) 44%, rgba(148, 163, 184, 0.2));
+        box-shadow: 0 18px 42px rgba(0, 0, 0, 0.5),
+          0 0 24px color-mix(in srgb, var(--board-accent) 14%, transparent);
+        transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+      }
+
+      .hoarding-unit:hover .billboard {
+        transform: translateY(-3px);
+        border-color: var(--board-accent);
+        box-shadow: 0 22px 48px rgba(0, 0, 0, 0.55),
+          0 0 32px color-mix(in srgb, var(--board-accent) 26%, transparent);
+      }
+
+      .billboard-top {
+        display: flex;
+        align-items: center;
+        gap: 0.55rem;
         font-size: 0.68rem;
-        letter-spacing: 0.08em;
+        letter-spacing: 0.09em;
         text-transform: uppercase;
-        color: var(--card-accent);
-        background: color-mix(in srgb, var(--card-accent) 12%, transparent);
-        border: 1px solid color-mix(in srgb, var(--card-accent) 32%, transparent);
-        padding: 0.22rem 0.6rem;
-        border-radius: 999px;
-        margin-bottom: 0.9rem;
+        color: var(--board-accent);
+        margin-bottom: 0.85rem;
+      }
+
+      .led-strip {
+        width: 10px;
+        height: 10px;
+        border-radius: 2px;
+        background: var(--board-accent);
+        box-shadow: 0 0 10px var(--board-accent);
       }
 
       .proj-title {
-        font-size: 1.32rem;
+        font-size: 1.28rem;
         margin: 0 0 0.55rem;
         color: #f8fafc;
-        letter-spacing: -0.01em;
       }
 
       .proj-desc {
-        margin: 0 0 1.15rem;
+        margin: 0 0 1.1rem;
         color: #cbd5e1;
         font-size: 0.9rem;
         line-height: 1.55;
@@ -173,14 +179,14 @@ import { BENTO_PROJECTS, BentoProject } from '../data/portfolio.data';
         display: flex;
         flex-wrap: wrap;
         gap: 0.4rem;
-        margin-bottom: 1.25rem;
+        margin-bottom: 1.2rem;
         margin-top: auto;
       }
 
       .tag {
         font-size: 0.68rem;
         padding: 0.2rem 0.55rem;
-        border-radius: 6px;
+        border-radius: 5px;
         background: rgba(30, 41, 59, 0.72);
         border: 1px solid rgba(148, 163, 184, 0.14);
         color: #94a3b8;
@@ -192,44 +198,67 @@ import { BENTO_PROJECTS, BentoProject } from '../data/portfolio.data';
         gap: 0.55rem;
       }
 
-      @media (max-width: 900px) {
-        .bento-grid {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-        .bento-card {
-          grid-column: span 2;
-        }
+      /* Steel Support Trusses under each hoarding */
+      .support-legs {
+        display: flex;
+        justify-content: space-around;
+        height: 18px;
+        padding: 0 18%;
       }
 
-      @media (max-width: 640px) {
-        .bento-card {
-          padding: 1.35rem;
+      .leg {
+        width: 6px;
+        height: 100%;
+        background: linear-gradient(180deg, #334155, #0f172a);
+        border-left: 1px solid rgba(148, 163, 184, 0.22);
+        border-right: 1px solid rgba(148, 163, 184, 0.22);
+      }
+
+      @media (max-width: 820px) {
+        .hoardings-grid {
+          grid-template-columns: 1fr;
         }
       }
     `,
   ],
 })
-export class ProjectsGridComponent {
-  readonly projects: BentoProject[] = BENTO_PROJECTS;
+export class ProjectsGridComponent implements AfterViewInit, OnDestroy {
+  @ViewChild('hoardingSection', { static: true }) private sectionRef!: ElementRef<HTMLElement>;
 
-  onCardMove(event: PointerEvent): void {
-    const card = event.currentTarget as HTMLElement | null;
-    if (!card || window.innerWidth < 768) return;
-    const rect = card.getBoundingClientRect();
-    const px = (event.clientX - rect.left) / rect.width;
-    const py = (event.clientY - rect.top) / rect.height;
-    const rx = (0.5 - py) * 5;
-    const ry = (px - 0.5) * 6;
-    card.style.setProperty('--rx', `${rx.toFixed(2)}deg`);
-    card.style.setProperty('--ry', `${ry.toFixed(2)}deg`);
-    card.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
-    card.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
+  private readonly ngZone = inject(NgZone);
+  readonly projects: BentoProject[] = BENTO_PROJECTS;
+  private triggers: ScrollTrigger[] = [];
+
+  ngAfterViewInit(): void {
+    this.ngZone.runOutsideAngular(() => {
+      gsap.registerPlugin(ScrollTrigger);
+      const cards = this.sectionRef.nativeElement.querySelectorAll('.hoarding-unit');
+      cards.forEach((card, i) => {
+        const tween = gsap.fromTo(
+          card,
+          { opacity: 0, y: 26 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.55,
+            delay: (i % 2) * 0.08,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: card,
+              start: 'top 88%',
+              once: true,
+            },
+          }
+        );
+        if (tween.scrollTrigger) {
+          this.triggers.push(tween.scrollTrigger);
+        }
+      });
+    });
   }
 
-  onCardLeave(event: PointerEvent): void {
-    const card = event.currentTarget as HTMLElement | null;
-    if (!card) return;
-    card.style.setProperty('--rx', '0deg');
-    card.style.setProperty('--ry', '0deg');
+  ngOnDestroy(): void {
+    this.triggers.forEach((st) => st.kill());
+    this.triggers = [];
   }
 }

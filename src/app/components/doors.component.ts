@@ -7,57 +7,62 @@ import { VAULT_DOORS, VaultDoor } from '../data/portfolio.data';
   standalone: true,
   imports: [CommonModule],
   template: `
-    <section id="vault-doors" class="doors-section" aria-labelledby="doors-heading">
+    <section id="vault-doors" class="lift-section" aria-labelledby="doors-heading">
       <div class="container-wide">
         <div class="section-head">
-          <span class="eyebrow mono">INTERACTIVE ACCESS // 04 DISCIPLINES</span>
-          <h2 id="doors-heading" class="section-title">Choose Your Vault Door</h2>
+          <span class="eyebrow mono">HQ ELEVATOR BANK // SELECT FLOOR</span>
+          <h2 id="doors-heading" class="section-title">Choose Your Floor</h2>
           <p class="section-sub">
-            Hover or focus any vault door to swing open its blast panel and inspect capabilities.
+            Hover or focus any elevator bay to slide open the twin metallic lift doors.
           </p>
         </div>
 
-        <div class="doors-grid">
+        <div class="lift-grid">
           <div
             *ngFor="let door of doors"
-            class="door-frame"
-            [style.--door-accent]="door.accent"
+            class="lift-bay"
+            [style.--bay-accent]="door.accent"
             tabindex="0"
           >
-            <!-- Interior Chamber (Revealed as door swings open) -->
-            <div class="door-chamber">
-              <span class="chamber-code mono">{{ door.code }} // UNLOCKED</span>
-              <h3 class="chamber-title">{{ door.title }}</h3>
-              <ul class="chamber-list">
-                <li *ngFor="let cap of door.capabilities">{{ cap }}</li>
-              </ul>
-              <a
-                class="pill-btn primary chamber-cta"
-                [href]="door.ctaHref"
-                [attr.target]="door.external ? '_blank' : null"
-                [attr.rel]="door.external ? 'noopener noreferrer' : null"
-              >
-                {{ door.ctaLabel }}
-                <span *ngIf="door.external" aria-hidden="true">↗</span>
-              </a>
+            <!-- Floor Indicator Display Above Doors -->
+            <div class="floor-display mono">
+              <span class="display-arrow">▲</span>
+              <span class="display-num">{{ door.code }}</span>
+              <span class="display-dot"></span>
             </div>
 
-            <!-- 3D Perspective Hinged Vault Door -->
-            <div class="door-leaf" aria-hidden="true">
-              <div class="door-grid-lines"></div>
-              <div class="door-top">
-                <span class="door-code mono">{{ door.code }}</span>
-                <span class="door-led"></span>
+            <!-- Door Frame -->
+            <div class="door-shaft">
+              <!-- Interior Revealed on Slide Open -->
+              <div class="shaft-interior">
+                <h3 class="interior-title">{{ door.title }}</h3>
+                <ul class="interior-list">
+                  <li *ngFor="let cap of door.capabilities">{{ cap }}</li>
+                </ul>
+                <a
+                  class="pill-btn primary interior-cta"
+                  [href]="door.ctaHref"
+                  [attr.target]="door.external ? '_blank' : null"
+                  [attr.rel]="door.external ? 'noopener noreferrer' : null"
+                >
+                  {{ door.ctaLabel }}
+                  <span *ngIf="door.external" aria-hidden="true">↗</span>
+                </a>
               </div>
-              <div class="door-emblem">
-                <div class="lock-ring">
-                  <div class="lock-core"></div>
-                </div>
+
+              <!-- Twin Horizontally Sliding Metallic Doors -->
+              <div class="lift-door door-left" aria-hidden="true">
+                <div class="brushed-seam"></div>
               </div>
-              <div class="door-bottom">
-                <h3 class="door-title">{{ door.title }}</h3>
-                <p class="door-subtitle">{{ door.subtitle }}</p>
-                <span class="door-hint mono">HOVER TO UNLOCK →</span>
+              <div class="lift-door door-right" aria-hidden="true">
+                <div class="brushed-seam"></div>
+              </div>
+
+              <!-- Center Floor Label Painted Across Doors -->
+              <div class="door-overlay" aria-hidden="true">
+                <span class="overlay-title">{{ door.title }}</span>
+                <span class="overlay-sub">{{ door.subtitle }}</span>
+                <span class="overlay-hint mono">HOVER TO OPEN →</span>
               </div>
             </div>
           </div>
@@ -67,30 +72,30 @@ import { VAULT_DOORS, VaultDoor } from '../data/portfolio.data';
   `,
   styles: [
     `
-      .doors-section {
+      .lift-section {
         position: relative;
         z-index: 15;
-        padding: 6rem 0 4.5rem;
-        background: linear-gradient(180deg, rgba(15, 23, 42, 0.96) 0%, #070d1c 100%);
+        padding: 5.5rem 0 4.5rem;
+        background: linear-gradient(180deg, #070d1c 0%, #050a16 100%);
         border-top: 1px solid rgba(148, 163, 184, 0.14);
       }
 
       .section-head {
-        margin-bottom: 2.75rem;
-        max-width: 660px;
+        margin-bottom: 2.5rem;
+        max-width: 640px;
       }
 
       .eyebrow {
         display: inline-block;
         font-size: 0.72rem;
         letter-spacing: 0.14em;
-        color: #00f0ff;
-        margin-bottom: 0.65rem;
+        color: #10b981;
+        margin-bottom: 0.6rem;
       }
 
       .section-title {
-        font-size: clamp(1.85rem, 3.2vw, 2.6rem);
-        margin: 0 0 0.6rem;
+        font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+        margin: 0 0 0.55rem;
         color: #f8fafc;
         letter-spacing: -0.02em;
       }
@@ -98,64 +103,95 @@ import { VAULT_DOORS, VaultDoor } from '../data/portfolio.data';
       .section-sub {
         margin: 0;
         color: #94a3b8;
-        font-size: 0.98rem;
+        font-size: 0.96rem;
       }
 
-      .doors-grid {
+      .lift-grid {
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 1.35rem;
       }
 
-      .door-frame {
-        position: relative;
-        height: 360px;
-        perspective: 1200px;
-        border-radius: 16px;
+      .lift-bay {
+        display: flex;
+        flex-direction: column;
+        gap: 0.65rem;
         outline: none;
       }
 
-      .door-chamber {
+      .floor-display {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.6rem;
+        padding: 0.45rem 0.9rem;
+        border-radius: 8px;
+        background: #0a1224;
+        border: 1px solid color-mix(in srgb, var(--bay-accent) 42%, transparent);
+        color: var(--bay-accent);
+        font-size: 0.92rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+      }
+
+      .display-arrow {
+        font-size: 0.68rem;
+      }
+
+      .display-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--bay-accent);
+        box-shadow: 0 0 10px var(--bay-accent);
+      }
+
+      .door-shaft {
+        position: relative;
+        height: 330px;
+        border-radius: 14px;
+        overflow: hidden;
+        border: 2px solid rgba(148, 163, 184, 0.24);
+        background: #060b16;
+      }
+
+      .shaft-interior {
         position: absolute;
         inset: 0;
-        border-radius: 16px;
-        padding: 1.45rem;
+        padding: 1.3rem;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        background: linear-gradient(160deg, rgba(15, 23, 42, 0.95), rgba(5, 8, 17, 0.98));
-        border: 1px solid color-mix(in srgb, var(--door-accent) 45%, transparent);
-        box-shadow: inset 0 0 36px color-mix(in srgb, var(--door-accent) 16%, transparent);
+        background: radial-gradient(
+            circle at 50% 0%,
+            color-mix(in srgb, var(--bay-accent) 18%, transparent),
+            transparent 65%
+          ),
+          #070f20;
       }
 
-      .chamber-code {
-        font-size: 0.68rem;
-        letter-spacing: 0.12em;
-        color: var(--door-accent);
-      }
-
-      .chamber-title {
-        font-size: 1.15rem;
-        margin: 0.4rem 0 0.75rem;
+      .interior-title {
+        font-size: 1.08rem;
+        margin: 0 0 0.65rem;
         color: #f8fafc;
       }
 
-      .chamber-list {
+      .interior-list {
         list-style: none;
         padding: 0;
         margin: 0 0 auto;
         display: grid;
-        gap: 0.5rem;
-        font-size: 0.84rem;
+        gap: 0.48rem;
+        font-size: 0.82rem;
         color: #cbd5e1;
       }
 
-      .chamber-list li {
-        padding-left: 0.9rem;
+      .interior-list li {
+        padding-left: 0.85rem;
         position: relative;
       }
 
-      .chamber-list li::before {
+      .interior-list li::before {
         content: '';
         position: absolute;
         left: 0;
@@ -163,139 +199,110 @@ import { VAULT_DOORS, VaultDoor } from '../data/portfolio.data';
         width: 5px;
         height: 5px;
         border-radius: 50%;
-        background: var(--door-accent);
+        background: var(--bay-accent);
       }
 
-      .chamber-cta {
+      .interior-cta {
         align-self: flex-start;
-        margin-top: 1rem;
+        margin-top: 0.9rem;
         font-size: 0.8rem;
       }
 
-      /* Hinged 3D Door Leaf */
-      .door-leaf {
+      /* Twin Sliding Metallic Lift Doors */
+      .lift-door {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 50%;
+        background: linear-gradient(180deg, #1e293b 0%, #0f172a 55%, #0b1220 100%);
+        transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        z-index: 2;
+      }
+
+      .door-left {
+        left: 0;
+        border-right: 1px solid color-mix(in srgb, var(--bay-accent) 45%, rgba(148, 163, 184, 0.3));
+      }
+
+      .door-right {
+        right: 0;
+        border-left: 1px solid color-mix(in srgb, var(--bay-accent) 45%, rgba(148, 163, 184, 0.3));
+      }
+
+      .brushed-seam {
+        position: absolute;
+        inset: 14px 10px;
+        border: 1px solid rgba(148, 163, 184, 0.12);
+        border-radius: 4px;
+      }
+
+      .door-overlay {
         position: absolute;
         inset: 0;
-        border-radius: 16px;
-        padding: 1.45rem;
+        z-index: 3;
+        padding: 1.35rem;
         display: flex;
         flex-direction: column;
-        justify-content: space-between;
-        background: linear-gradient(150deg, #0f172a 0%, #091020 60%, #060a14 100%);
-        border: 1px solid color-mix(in srgb, var(--door-accent) 36%, rgba(148, 163, 184, 0.16));
-        box-shadow: 0 22px 45px rgba(0, 0, 0, 0.55),
-          inset 0 1px 0 rgba(255, 255, 255, 0.08);
-        transform-origin: left center;
-        transform: rotateY(0deg);
-        backface-visibility: hidden;
-        transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
-        overflow: hidden;
-      }
-
-      .door-frame:hover .door-leaf,
-      .door-frame:focus-within .door-leaf {
-        transform: rotateY(-102deg);
-        opacity: 0.18;
-        pointer-events: none;
-      }
-
-      .door-grid-lines {
-        position: absolute;
-        inset: 0;
-        background-image: linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
-        background-size: 24px 24px;
-        pointer-events: none;
-      }
-
-      .door-top,
-      .door-bottom,
-      .door-emblem {
-        position: relative;
-        z-index: 1;
-      }
-
-      .door-top {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-      }
-
-      .door-code {
-        font-size: 0.72rem;
-        letter-spacing: 0.14em;
-        color: var(--door-accent);
-      }
-
-      .door-led {
-        width: 9px;
-        height: 9px;
-        border-radius: 50%;
-        background: var(--door-accent);
-        box-shadow: 0 0 12px var(--door-accent);
-      }
-
-      .door-emblem {
-        display: flex;
         justify-content: center;
         align-items: center;
-        margin: 0.5rem 0;
+        text-align: center;
+        gap: 0.55rem;
+        pointer-events: none;
+        transition: opacity 0.25s ease;
       }
 
-      .lock-ring {
-        width: 72px;
-        height: 72px;
-        border-radius: 50%;
-        border: 2px dashed color-mix(in srgb, var(--door-accent) 70%, transparent);
-        display: grid;
-        place-items: center;
-        box-shadow: 0 0 24px color-mix(in srgb, var(--door-accent) 18%, transparent);
-      }
-
-      .lock-core {
-        width: 24px;
-        height: 24px;
-        border-radius: 6px;
-        transform: rotate(45deg);
-        background: color-mix(in srgb, var(--door-accent) 28%, transparent);
-        border: 1.5px solid var(--door-accent);
-      }
-
-      .door-title {
-        font-size: 1.18rem;
-        margin: 0 0 0.45rem;
+      .overlay-title {
+        font-size: 1.12rem;
+        font-weight: 700;
         color: #f8fafc;
       }
 
-      .door-subtitle {
-        font-size: 0.84rem;
+      .overlay-sub {
+        font-size: 0.8rem;
         color: #94a3b8;
-        margin: 0 0 0.9rem;
-        line-height: 1.5;
+        line-height: 1.45;
       }
 
-      .door-hint {
-        font-size: 0.68rem;
+      .overlay-hint {
+        margin-top: 0.5rem;
+        font-size: 0.66rem;
         letter-spacing: 0.12em;
-        color: var(--door-accent);
+        color: var(--bay-accent);
+      }
+
+      /* Part Horizontally on Hover / Focus */
+      .lift-bay:hover .door-left,
+      .lift-bay:focus-within .door-left {
+        transform: translateX(-102%);
+      }
+
+      .lift-bay:hover .door-right,
+      .lift-bay:focus-within .door-right {
+        transform: translateX(102%);
+      }
+
+      .lift-bay:hover .door-overlay,
+      .lift-bay:focus-within .door-overlay {
+        opacity: 0;
       }
 
       @media (max-width: 1120px) {
-        .doors-grid {
+        .lift-grid {
           grid-template-columns: repeat(2, minmax(0, 1fr));
         }
       }
 
       @media (max-width: 640px) {
-        .doors-grid {
+        .lift-grid {
           grid-template-columns: 1fr;
         }
-        .door-frame {
+        .door-shaft {
           height: auto;
-          min-height: 280px;
+          min-height: 260px;
         }
-        /* Keep doors open & readable by default on touch phones */
-        .door-leaf {
+        /* Keep lift bays open on touch devices */
+        .lift-door,
+        .door-overlay {
           display: none;
         }
       }

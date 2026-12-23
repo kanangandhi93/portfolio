@@ -2,13 +2,12 @@ import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { DoorsComponent } from './components/doors.component';
 import { LabSceneComponent } from './components/lab-scene.component';
-import { ProjectsGridComponent } from './components/projects-grid.component';
 import { SITE_CONTACT } from './data/portfolio.data';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, LabSceneComponent, DoorsComponent, ProjectsGridComponent],
+  imports: [CommonModule, LabSceneComponent, DoorsComponent],
   template: `
     <!-- Minimal Floating Navigation -->
     <header class="top-nav">
@@ -21,7 +20,7 @@ import { SITE_CONTACT } from './data/portfolio.data';
         <nav class="nav-links" aria-label="Primary navigation">
           <a href="#zone-vault">Lab</a>
           <a href="#vault-doors">Doors</a>
-          <a href="#projects">Projects</a>
+          <a href="#rooftop-hoarding-0">Projects</a>
           <a href="security/index.html">VAPT</a>
           <a class="nav-cta mono" [href]="'mailto:' + contact.email + '?subject=Portfolio%20Inquiry'">
             Contact
@@ -33,7 +32,6 @@ import { SITE_CONTACT } from './data/portfolio.data';
     <main>
       <app-lab-scene></app-lab-scene>
       <app-doors></app-doors>
-      <app-projects-grid></app-projects-grid>
     </main>
 
     <!-- Contact Footer -->
