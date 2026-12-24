@@ -101,7 +101,10 @@ export class WorldStageComponent {
     });
 
     // The router isn't involved, so links that arrive with a #floor are honoured here.
-    if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
+    const goToHash = () => {
+      if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
+    };
+    goToHash();
     measure();
     Object.assign(now, goal);
 
@@ -119,6 +122,8 @@ export class WorldStageComponent {
       stage.classList.add('ready');
     } catch {
       this.zone.run(() => this.failed.emit());
+      // The page without the building is much shorter, so find the requested floor again once it has settled.
+      requestAnimationFrame(() => requestAnimationFrame(goToHash));
     }
   }
 }

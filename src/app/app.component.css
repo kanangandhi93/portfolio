@@ -80,9 +80,9 @@ article .ruled { margin: 1.2rem 0; font-size: 0.98rem; }
 /* No 3D: plain sky, and the name appears in the headline */
 :host(.flat) .gate { height: auto; }
 :host(.flat) .given { position: static; width: auto; height: auto; clip-path: none; }
-:host(.flat) .floor { padding-block: 3rem; }
+:host(.flat) .floor { padding-block: 3rem; scroll-margin-top: 1rem; }
 :host(.flat) .board { width: min(46rem, 100%); }
-:host(.flat) .terrace { height: auto; }
+:host(.flat) .terrace { height: auto; scroll-margin-top: 0; }
 
 @media (max-width: 1100px) { .ledge { grid-template-columns: 1fr; } .ledge .actions { justify-content: flex-start; } }
 @media (max-aspect-ratio: 9/10), (max-width: 760px) {
