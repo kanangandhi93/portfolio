@@ -10,10 +10,9 @@ import { VAULT_DOORS, VaultDoor } from '../data/portfolio.data';
     <section id="vault-doors" class="lift-section" aria-labelledby="doors-heading">
       <div class="container-wide">
         <div class="section-head">
-          <span class="eyebrow mono">HQ ELEVATOR BANK // SELECT FLOOR</span>
           <h2 id="doors-heading" class="section-title">Choose Your Floor</h2>
           <p class="section-sub">
-            Hover or focus any elevator bay to slide open the twin metallic lift doors.
+            Hover or focus any elevator bay to open its doors.
           </p>
         </div>
 
@@ -62,7 +61,7 @@ import { VAULT_DOORS, VaultDoor } from '../data/portfolio.data';
               <div class="door-overlay" aria-hidden="true">
                 <span class="overlay-title">{{ door.title }}</span>
                 <span class="overlay-sub">{{ door.subtitle }}</span>
-                <span class="overlay-hint mono">HOVER TO OPEN →</span>
+                <span class="overlay-hint mono">Hover to open</span>
               </div>
             </div>
           </div>
@@ -72,240 +71,39 @@ import { VAULT_DOORS, VaultDoor } from '../data/portfolio.data';
   `,
   styles: [
     `
-      .lift-section {
-        position: relative;
-        z-index: 15;
-        padding: 5.5rem 0 4.5rem;
-        background: linear-gradient(180deg, #070d1c 0%, #050a16 100%);
-        border-top: 1px solid rgba(148, 163, 184, 0.14);
+      .lift-section { position: relative; z-index: 31; padding: 6rem 0; background: var(--card); border-block: 2px solid var(--ink); }
+      .section-head { margin-bottom: 2.5rem; max-width: 640px; }
+      .section-title { font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.05; margin: 0 0 0.6rem; }
+      .section-sub { margin: 0; color: var(--ink-soft); font-size: 1.1rem; }
+      .lift-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
+      .lift-bay { display: flex; flex-direction: column; }
+      .floor-display { display: flex; align-items: center; justify-content: center; gap: 0.6rem; padding: 0.4rem; background: var(--ink); color: #fff; font-family: var(--font-display); border-radius: 4px 4px 0 0; }
+      .display-arrow { font-size: 0.7rem; }
+      .display-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--bay-accent); box-shadow: 0 0 0 2px #fff; }
+      .door-shaft { position: relative; height: 370px; overflow: hidden; border: 2px solid var(--ink); border-top: 0; background: var(--card); }
+      .shaft-interior { position: absolute; inset: 0; padding: 1.2rem; display: flex; flex-direction: column; border-bottom: 8px solid var(--bay-accent); overflow-y: auto; }
+      .interior-title { font-size: 1.1rem; line-height: 1.2; margin: 0 0 0.75rem; }
+      .interior-list { list-style: none; padding: 0; margin: 0 0 auto; font-size: 0.92rem; line-height: 1.4; }
+      .interior-list li { padding: 0.4rem 0; border-top: 1px solid var(--line); }
+      .interior-cta { align-self: flex-start; margin-top: 0.9rem; }
+      .lift-door { position: absolute; top: 0; bottom: 0; width: 50%; z-index: 2; background: linear-gradient(100deg, #cfd7df, #eef1f4 45%, #c5ced8); transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+      .door-left { left: 0; border-right: 1px solid var(--ink); }
+      .door-right { right: 0; border-left: 1px solid var(--ink); }
+      .brushed-seam { position: absolute; inset: 14px 10px; border: 1px solid #aab5c2; }
+      .door-overlay { position: absolute; inset: 0; z-index: 3; padding: 1.2rem; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 0.6rem; pointer-events: none; transition: opacity 0.25s ease; }
+      .overlay-title { font-family: var(--font-display); font-size: 1.2rem; line-height: 1.15; background: var(--card); border: 2px solid var(--ink); padding: 0.7rem 0.8rem; }
+      .overlay-sub { font-size: 0.92rem; font-weight: 600; line-height: 1.4; }
+      .overlay-hint { font-size: 0.85rem; font-weight: 700; color: var(--bay-accent); }
+      .lift-bay:hover .door-left, .lift-bay:focus-within .door-left { transform: translateX(-102%); }
+      .lift-bay:hover .door-right, .lift-bay:focus-within .door-right { transform: translateX(102%); }
+      .lift-bay:hover .door-overlay, .lift-bay:focus-within .door-overlay { opacity: 0; }
+      @media (max-width: 1120px) { .lift-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+      @media (hover: none), (max-width: 640px) {
+        .door-shaft { height: auto; min-height: 260px; }
+        .shaft-interior { position: static; min-height: 260px; }
+        .lift-door, .door-overlay { display: none; }
       }
-
-      .section-head {
-        margin-bottom: 2.5rem;
-        max-width: 640px;
-      }
-
-      .eyebrow {
-        display: inline-block;
-        font-size: 0.72rem;
-        letter-spacing: 0.14em;
-        color: #10b981;
-        margin-bottom: 0.6rem;
-      }
-
-      .section-title {
-        font-size: clamp(1.85rem, 3.2vw, 2.55rem);
-        margin: 0 0 0.55rem;
-        color: #f8fafc;
-        letter-spacing: -0.02em;
-      }
-
-      .section-sub {
-        margin: 0;
-        color: #94a3b8;
-        font-size: 0.96rem;
-      }
-
-      .lift-grid {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 1.35rem;
-      }
-
-      .lift-bay {
-        display: flex;
-        flex-direction: column;
-        gap: 0.65rem;
-        outline: none;
-      }
-
-      .floor-display {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0.6rem;
-        padding: 0.45rem 0.9rem;
-        border-radius: 8px;
-        background: #0a1224;
-        border: 1px solid color-mix(in srgb, var(--bay-accent) 42%, transparent);
-        color: var(--bay-accent);
-        font-size: 0.92rem;
-        font-weight: 700;
-        letter-spacing: 0.14em;
-      }
-
-      .display-arrow {
-        font-size: 0.68rem;
-      }
-
-      .display-dot {
-        width: 7px;
-        height: 7px;
-        border-radius: 50%;
-        background: var(--bay-accent);
-        box-shadow: 0 0 10px var(--bay-accent);
-      }
-
-      .door-shaft {
-        position: relative;
-        height: 330px;
-        border-radius: 14px;
-        overflow: hidden;
-        border: 2px solid rgba(148, 163, 184, 0.24);
-        background: #060b16;
-      }
-
-      .shaft-interior {
-        position: absolute;
-        inset: 0;
-        padding: 1.3rem;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        background: radial-gradient(
-            circle at 50% 0%,
-            color-mix(in srgb, var(--bay-accent) 18%, transparent),
-            transparent 65%
-          ),
-          #070f20;
-      }
-
-      .interior-title {
-        font-size: 1.08rem;
-        margin: 0 0 0.65rem;
-        color: #f8fafc;
-      }
-
-      .interior-list {
-        list-style: none;
-        padding: 0;
-        margin: 0 0 auto;
-        display: grid;
-        gap: 0.48rem;
-        font-size: 0.82rem;
-        color: #cbd5e1;
-      }
-
-      .interior-list li {
-        padding-left: 0.85rem;
-        position: relative;
-      }
-
-      .interior-list li::before {
-        content: '';
-        position: absolute;
-        left: 0;
-        top: 0.52em;
-        width: 5px;
-        height: 5px;
-        border-radius: 50%;
-        background: var(--bay-accent);
-      }
-
-      .interior-cta {
-        align-self: flex-start;
-        margin-top: 0.9rem;
-        font-size: 0.8rem;
-      }
-
-      /* Twin Sliding Metallic Lift Doors */
-      .lift-door {
-        position: absolute;
-        top: 0;
-        bottom: 0;
-        width: 50%;
-        background: linear-gradient(180deg, #1e293b 0%, #0f172a 55%, #0b1220 100%);
-        transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-        z-index: 2;
-      }
-
-      .door-left {
-        left: 0;
-        border-right: 1px solid color-mix(in srgb, var(--bay-accent) 45%, rgba(148, 163, 184, 0.3));
-      }
-
-      .door-right {
-        right: 0;
-        border-left: 1px solid color-mix(in srgb, var(--bay-accent) 45%, rgba(148, 163, 184, 0.3));
-      }
-
-      .brushed-seam {
-        position: absolute;
-        inset: 14px 10px;
-        border: 1px solid rgba(148, 163, 184, 0.12);
-        border-radius: 4px;
-      }
-
-      .door-overlay {
-        position: absolute;
-        inset: 0;
-        z-index: 3;
-        padding: 1.35rem;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        text-align: center;
-        gap: 0.55rem;
-        pointer-events: none;
-        transition: opacity 0.25s ease;
-      }
-
-      .overlay-title {
-        font-size: 1.12rem;
-        font-weight: 700;
-        color: #f8fafc;
-      }
-
-      .overlay-sub {
-        font-size: 0.8rem;
-        color: #94a3b8;
-        line-height: 1.45;
-      }
-
-      .overlay-hint {
-        margin-top: 0.5rem;
-        font-size: 0.66rem;
-        letter-spacing: 0.12em;
-        color: var(--bay-accent);
-      }
-
-      /* Part Horizontally on Hover / Focus */
-      .lift-bay:hover .door-left,
-      .lift-bay:focus-within .door-left {
-        transform: translateX(-102%);
-      }
-
-      .lift-bay:hover .door-right,
-      .lift-bay:focus-within .door-right {
-        transform: translateX(102%);
-      }
-
-      .lift-bay:hover .door-overlay,
-      .lift-bay:focus-within .door-overlay {
-        opacity: 0;
-      }
-
-      @media (max-width: 1120px) {
-        .lift-grid {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-      }
-
-      @media (max-width: 640px) {
-        .lift-grid {
-          grid-template-columns: 1fr;
-        }
-        .door-shaft {
-          height: auto;
-          min-height: 260px;
-        }
-        /* Keep lift bays open on touch devices */
-        .lift-door,
-        .door-overlay {
-          display: none;
-        }
-      }
+      @media (max-width: 640px) { .lift-grid { grid-template-columns: 1fr; } }
     `,
   ],
 })

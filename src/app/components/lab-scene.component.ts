@@ -94,7 +94,7 @@ interface RooftopHoarding {
           type="button"
           class="hud-dot-btn"
           [class.active]="activeHudIndex === 4"
-          style="--dot-color: #00f0ff"
+          style="--dot-color: #00748f"
           (click)="scrollToZone('rooftop-hoarding-0')"
           aria-label="Jump to Rooftop Terrace Hoardings"
         >
@@ -105,7 +105,7 @@ interface RooftopHoarding {
           type="button"
           class="hud-dot-btn"
           [class.active]="activeHudIndex === 5"
-          style="--dot-color: #10b981"
+          style="--dot-color: #0b7a55"
           (click)="scrollToZone('zone-finale')"
           aria-label="Jump to Security Lock Finale"
         >
@@ -140,7 +140,7 @@ interface RooftopHoarding {
           </div>
         </div>
         <div class="scroll-cue mono" *ngIf="!isMobile">
-          <span>FLOORS 04 → 01 → ROOFTOP HOARDINGS → LOCK</span>
+          <span>Scroll to ride down from floor 04 to the rooftop projects</span>
           <span class="cue-line"></span>
         </div>
       </div>
@@ -195,7 +195,7 @@ interface RooftopHoarding {
         >
           <div class="zone-header">
             <span class="zone-index mono">0{{ i + 1 }}</span>
-            <span class="zone-eyebrow mono">ROOFTOP HOARDING // {{ proj.badge }}</span>
+            <span class="zone-eyebrow mono">{{ proj.badge }}</span>
           </div>
           <h2 class="zone-title">{{ proj.title }}</h2>
           <p class="zone-desc">{{ proj.description }}</p>
@@ -221,7 +221,7 @@ interface RooftopHoarding {
 
       <!-- Finale Security Lock Step -->
       <div id="zone-finale" class="story-step zone-step finale-step">
-        <article class="glass-panel zone-card" style="--accent: #10b981">
+        <article class="glass-panel zone-card" style="--accent: #0b7a55">
           <div class="zone-header">
             <span class="zone-index mono">{{ finaleZone.index }}</span>
             <span class="zone-eyebrow mono">{{ finaleZone.eyebrow }}</span>
@@ -253,427 +253,63 @@ interface RooftopHoarding {
   `,
   styles: [
     `
-      .scene-track {
-        position: relative;
-        width: 100%;
-        background: #050811;
-      }
+      .scene-track { position: relative; width: 100%; background: var(--paper); }
+      .canvas-stage { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+      .webgl-canvas { display: block; width: 100%; height: 100%; }
+      .vignette-overlay { display: none; }
+      .mobile-fallback-bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: var(--paper); }
+      .fallback-grid { position: absolute; inset: 0; background-image: linear-gradient(#d3dce3 1px, transparent 1px), linear-gradient(90deg, #d3dce3 1px, transparent 1px); background-size: 40px 40px; }
+      .fallback-glow { display: none; }
 
-      .canvas-stage {
-        position: fixed;
-        inset: 0;
-        width: 100vw;
-        height: 100vh;
-        min-height: 100vh;
-        z-index: 0;
-        pointer-events: none;
-      }
+      .floor-hud { position: fixed; right: 1.25rem; top: 50%; transform: translateY(-50%); z-index: 30; display: flex; flex-direction: column; align-items: flex-end; gap: 1.05rem; padding: 0.75rem 0; }
+      .hud-track { position: absolute; right: 6px; top: 16px; bottom: 16px; width: 2px; background: var(--line); }
+      .hud-fill { width: 100%; background: var(--ink); transition: height 0.12s linear; }
+      .hud-dot-btn { position: relative; display: flex; align-items: center; gap: 0.6rem; background: transparent; border: 0; padding: 0; cursor: pointer; color: var(--ink); }
+      .hud-label { font-size: 0.8rem; font-weight: 700; padding: 0 0.45rem; background: var(--card); border: 1px solid var(--ink); border-radius: 3px; opacity: 0; transition: opacity 0.2s ease; }
+      .hud-dot-btn:hover .hud-label, .hud-dot-btn:focus-visible .hud-label, .hud-dot-btn.active .hud-label { opacity: 1; }
+      .hud-dot { width: 14px; height: 14px; border: 2px solid var(--ink); background: var(--card); }
+      .hud-dot-btn.active .hud-dot { background: var(--dot-color); border-color: var(--dot-color); }
 
-      .webgl-canvas {
-        display: block;
-        width: 100%;
-        height: 100%;
-      }
+      .story-step { position: relative; z-index: 10; min-height: 100vh; width: min(1240px, 100% - 2.5rem); margin: 0 auto; display: flex; align-items: center; padding: 5.5rem 0; }
+      .hero-step { flex-direction: column; justify-content: center; align-items: flex-start; padding-top: 6rem; }
+      .hero-content { max-width: 620px; }
+      .status-badge { display: inline-flex; align-items: center; gap: 0.55rem; margin-bottom: 1.2rem; font-size: 1rem; font-weight: 700; color: #0b7a55; }
+      .live-dot { width: 10px; height: 10px; border-radius: 50%; background: #0b7a55; }
+      .hero-title { font-size: clamp(2.7rem, 6.4vw, 5.6rem); line-height: 0.98; letter-spacing: -0.02em; margin: 0 0 1.25rem; color: var(--ink); }
+      .hero-subtitle { font-size: 1.2rem; color: var(--ink-soft); margin: 0 0 1.8rem; display: flex; flex-direction: column; }
+      .hero-subtitle strong { color: var(--ink); font-size: 1.35rem; }
+      .sep { display: none; }
+      .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+      .scroll-cue { position: absolute; bottom: 2rem; left: 0; display: flex; align-items: center; gap: 0.75rem; font-size: 0.85rem; font-weight: 600; color: var(--ink-soft); }
+      .cue-line { width: 44px; height: 2px; background: var(--ink); }
 
-      .vignette-overlay {
-        position: absolute;
-        inset: 0;
-        background: radial-gradient(circle at center, transparent 54%, rgba(5, 8, 17, 0.56) 100%);
-      }
+      .zone-step { justify-content: flex-start; }
+      .zone-step.align-right { justify-content: flex-end; }
+      .hoarding-step { justify-content: center; align-items: flex-end; padding-bottom: 4rem; min-height: 88vh; }
+      .zone-step.finale-step { justify-content: center; min-height: 92vh; }
 
-      .mobile-fallback-bg {
-        position: fixed;
-        inset: 0;
-        z-index: 0;
-        pointer-events: none;
-        background: linear-gradient(180deg, #050811 0%, #091225 60%, #0f1b32 100%);
-        overflow: hidden;
-      }
+      .zone-card, .hoarding-overlay-card { width: min(450px, 100%); padding: 1.6rem 1.7rem; box-shadow: 10px 10px 0 var(--accent); }
+      .hoarding-overlay-card { width: min(580px, 100%); box-shadow: 10px 10px 0 var(--line); transition: box-shadow 0.25s ease; }
+      .hoarding-overlay-card.is-active { box-shadow: 10px 10px 0 var(--accent); }
+      .finale-step .zone-card { width: min(620px, 100%); }
+      .zone-header { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 0.7rem; }
+      .zone-index { font-family: var(--font-display); font-size: 0.85rem; color: #fff; background: var(--accent); padding: 0.15rem 0.55rem; border-radius: 3px; }
+      .zone-eyebrow { font-size: 0.9rem; font-weight: 700; color: var(--accent); }
+      .zone-title { font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.12; margin: 0 0 0.7rem; }
+      .zone-desc { margin: 0 0 0.9rem; color: var(--ink-soft); }
+      .zone-list { list-style: none; padding: 0; margin: 0 0 1.3rem; }
+      .zone-list li { display: flex; gap: 0.65rem; padding: 0.45rem 0; border-top: 1px solid var(--line); font-size: 0.93rem; line-height: 1.4; }
+      .bullet { flex-shrink: 0; width: 8px; height: 8px; background: var(--accent); margin-top: 0.4rem; }
+      .tag-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.1rem; }
+      .tag { font-size: 0.8rem; font-weight: 600; padding: 0.1rem 0.55rem; border: 1px solid var(--line); border-radius: 3px; color: var(--ink-soft); }
+      .zone-links { display: flex; flex-wrap: wrap; gap: 0.55rem; }
 
-      .fallback-grid {
-        position: absolute;
-        inset: 0;
-        background-image: linear-gradient(rgba(16, 185, 129, 0.06) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(0, 240, 255, 0.06) 1px, transparent 1px);
-        background-size: 38px 38px;
-      }
+      .mobile-mode .story-step, .mobile-mode .hoarding-step { min-height: auto; padding: 1.2rem 0; width: min(100% - 2.2rem, 640px); align-items: stretch; }
+      .mobile-mode .hero-step { padding: 6.5rem 0 2rem; }
+      .mobile-mode .zone-step.align-right { justify-content: flex-start; }
+      .mobile-mode .zone-card, .mobile-mode .hoarding-overlay-card { width: 100%; box-shadow: 7px 7px 0 var(--accent); }
 
-      .fallback-glow {
-        position: absolute;
-        border-radius: 50%;
-        filter: blur(68px);
-        opacity: 0.24;
-      }
-
-      .glow-emerald {
-        width: 220px;
-        height: 220px;
-        background: #10b981;
-        top: 10%;
-        left: -60px;
-      }
-
-      .glow-cyan {
-        width: 220px;
-        height: 220px;
-        background: #00f0ff;
-        top: 46%;
-        right: -60px;
-      }
-
-      .glow-amber {
-        width: 220px;
-        height: 220px;
-        background: #f59e0b;
-        bottom: 6%;
-        left: 20%;
-      }
-
-      /* Right-edge Floor HUD */
-      .floor-hud {
-        position: fixed;
-        right: 1.4rem;
-        top: 50%;
-        transform: translateY(-50%);
-        z-index: 30;
-        display: flex;
-        flex-direction: column;
-        align-items: flex-end;
-        gap: 1.05rem;
-        padding: 0.75rem 0;
-      }
-
-      .hud-track {
-        position: absolute;
-        right: 5px;
-        top: 16px;
-        bottom: 16px;
-        width: 2px;
-        background: rgba(148, 163, 184, 0.2);
-        border-radius: 999px;
-        overflow: hidden;
-      }
-
-      .hud-fill {
-        width: 100%;
-        background: linear-gradient(180deg, #10b981, #00f0ff, #3b82f6, #f59e0b, #00f0ff, #10b981);
-        transition: height 0.12s linear;
-      }
-
-      .hud-dot-btn {
-        position: relative;
-        display: flex;
-        align-items: center;
-        gap: 0.55rem;
-        background: transparent;
-        border: none;
-        padding: 0;
-        cursor: pointer;
-        color: rgba(148, 163, 184, 0.65);
-      }
-
-      .hud-dot-btn.active {
-        color: #f8fafc;
-      }
-
-      .hud-label {
-        font-size: 0.65rem;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        opacity: 0;
-        transform: translateX(5px);
-        transition: opacity 0.2s ease, transform 0.2s ease;
-        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
-      }
-
-      .hud-dot-btn:hover .hud-label,
-      .hud-dot-btn.active .hud-label {
-        opacity: 1;
-        transform: translateX(0);
-      }
-
-      .hud-dot {
-        width: 12px;
-        height: 12px;
-        border-radius: 50%;
-        border: 2px solid rgba(148, 163, 184, 0.5);
-        background: #050811;
-        transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
-      }
-
-      .hud-dot-btn.active .hud-dot {
-        border-color: var(--dot-color);
-        background: var(--dot-color);
-        transform: scale(1.25);
-        box-shadow: 0 0 12px var(--dot-color);
-      }
-
-      /* Story Steps */
-      .story-step {
-        position: relative;
-        z-index: 10;
-        min-height: 100vh;
-        width: min(1240px, 100% - 2.5rem);
-        margin: 0 auto;
-        display: flex;
-        align-items: center;
-        padding: 5.5rem 0;
-      }
-
-      .hero-step {
-        flex-direction: column;
-        justify-content: center;
-        align-items: flex-start;
-        padding-top: 6rem;
-      }
-
-      .hero-content {
-        max-width: 680px;
-      }
-
-      .status-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.55rem;
-        padding: 0.38rem 0.85rem;
-        border-radius: 999px;
-        background: rgba(16, 185, 129, 0.14);
-        border: 1px solid rgba(16, 185, 129, 0.42);
-        color: #6ee7b7;
-        font-size: 0.72rem;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        margin-bottom: 1.2rem;
-      }
-
-      .live-dot {
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: #10b981;
-      }
-
-      .hero-title {
-        font-size: clamp(2.35rem, 5.2vw, 4.3rem);
-        line-height: 1.06;
-        letter-spacing: -0.03em;
-        margin: 0 0 1rem;
-        background: linear-gradient(135deg, #f8fafc 0%, #bae6fd 55%, #00f0ff 100%);
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
-      }
-
-      .hero-subtitle {
-        font-size: clamp(1rem, 1.6vw, 1.18rem);
-        color: #cbd5e1;
-        margin: 0 0 1.7rem;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.5rem;
-        align-items: center;
-      }
-
-      .sep {
-        color: #00f0ff;
-      }
-
-      .hero-actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.75rem;
-      }
-
-      .scroll-cue {
-        position: absolute;
-        bottom: 2rem;
-        left: 0;
-        display: flex;
-        align-items: center;
-        gap: 0.75rem;
-        font-size: 0.68rem;
-        letter-spacing: 0.14em;
-        color: rgba(148, 163, 184, 0.85);
-      }
-
-      .cue-line {
-        width: 44px;
-        height: 1px;
-        background: linear-gradient(90deg, #10b981, transparent);
-      }
-
-      .zone-step {
-        justify-content: flex-start;
-      }
-
-      .zone-step.align-right {
-        justify-content: flex-end;
-      }
-
-      .hoarding-step {
-        justify-content: center;
-        align-items: flex-end;
-        padding-bottom: 4rem;
-        min-height: 88vh;
-      }
-
-      .zone-step.finale-step {
-        justify-content: center;
-        min-height: 92vh;
-      }
-
-      .zone-card,
-      .hoarding-overlay-card {
-        width: min(440px, 100%);
-        padding: 1.55rem 1.65rem;
-        border-color: color-mix(in srgb, var(--accent) 42%, transparent);
-        box-shadow: 0 18px 46px rgba(0, 0, 0, 0.56),
-          0 0 26px color-mix(in srgb, var(--accent) 16%, transparent);
-      }
-
-      .hoarding-overlay-card {
-        width: min(560px, 100%);
-        opacity: 0.72;
-        transform: translateY(10px);
-        transition: opacity 0.35s ease, transform 0.35s ease, border-color 0.35s ease;
-      }
-
-      .hoarding-overlay-card.is-active {
-        opacity: 1;
-        transform: translateY(0);
-        border-color: var(--accent);
-      }
-
-      .finale-step .zone-card {
-        width: min(620px, 100%);
-        text-align: center;
-        border-color: rgba(16, 185, 129, 0.56);
-      }
-
-      .finale-step .zone-header,
-      .finale-step .zone-links {
-        justify-content: center;
-      }
-
-      .finale-step .zone-list {
-        text-align: left;
-        display: inline-block;
-      }
-
-      .zone-header {
-        display: flex;
-        align-items: center;
-        gap: 0.65rem;
-        margin-bottom: 0.55rem;
-      }
-
-      .zone-index {
-        font-size: 0.72rem;
-        font-weight: 700;
-        color: #050811;
-        background: var(--accent);
-        padding: 0.14rem 0.48rem;
-        border-radius: 6px;
-      }
-
-      .zone-eyebrow {
-        font-size: 0.66rem;
-        letter-spacing: 0.1em;
-        color: var(--accent);
-      }
-
-      .zone-title {
-        font-size: clamp(1.32rem, 2.2vw, 1.72rem);
-        line-height: 1.18;
-        margin: 0 0 0.55rem;
-        color: #f8fafc;
-      }
-
-      .zone-desc {
-        margin: 0 0 0.9rem;
-        color: #cbd5e1;
-        font-size: 0.89rem;
-      }
-
-      .zone-list {
-        list-style: none;
-        padding: 0;
-        margin: 0 0 1.2rem;
-        display: grid;
-        gap: 0.46rem;
-      }
-
-      .zone-list li {
-        display: flex;
-        align-items: flex-start;
-        gap: 0.55rem;
-        font-size: 0.84rem;
-        color: #e2e8f0;
-      }
-
-      .bullet {
-        flex-shrink: 0;
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: var(--accent);
-        margin-top: 0.48rem;
-      }
-
-      .tag-row {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.38rem;
-        margin-bottom: 1.05rem;
-      }
-
-      .tag {
-        font-size: 0.66rem;
-        padding: 0.18rem 0.52rem;
-        border-radius: 5px;
-        background: rgba(30, 41, 59, 0.78);
-        border: 1px solid rgba(148, 163, 184, 0.16);
-        color: #94a3b8;
-      }
-
-      .zone-links {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.5rem;
-      }
-
-      .mobile-mode .story-step,
-      .mobile-mode .hoarding-step {
-        min-height: auto;
-        padding: 1.6rem 0;
-        width: min(100% - 1.5rem, 640px);
-        align-items: stretch;
-      }
-
-      .mobile-mode .hero-step {
-        padding-top: 5.5rem;
-        padding-bottom: 1.5rem;
-      }
-
-      .mobile-mode .zone-step.align-right {
-        justify-content: flex-start;
-      }
-
-      .mobile-mode .zone-card,
-      .mobile-mode .hoarding-overlay-card {
-        width: 100%;
-        opacity: 1;
-        transform: none;
-      }
-
-      @media (max-width: 1024px) {
-        .floor-hud {
-          right: 0.85rem;
-        }
-        .hud-label {
-          display: none;
-        }
-      }
+      @media (max-width: 1024px) { .floor-hud { right: 0.85rem; } .hud-label { display: none; } }
     `,
   ],
 })
@@ -798,26 +434,26 @@ export class LabSceneComponent implements AfterViewInit, OnDestroy {
       foliageGeo: new THREE.IcosahedronGeometry(0.38, 0),
       ledDotGeo: new THREE.BoxGeometry(0.14, 0.08, 0.04),
 
-      concreteMat: new THREE.MeshLambertMaterial({ color: 0x1e293b }),
-      wallMat: new THREE.MeshLambertMaterial({ color: 0x0f172a }),
-      deskMat: new THREE.MeshLambertMaterial({ color: 0x334155 }),
-      chairMat: new THREE.MeshLambertMaterial({ color: 0x0f172a }),
-      devShirtMat: new THREE.MeshLambertMaterial({ color: 0x475569 }),
-      skinMat: new THREE.MeshLambertMaterial({ color: 0x94a3b8 }),
+      concreteMat: new THREE.MeshLambertMaterial({ color: 0xf6f7f8 }),
+      wallMat: new THREE.MeshLambertMaterial({ color: 0xdfe5ea }),
+      deskMat: new THREE.MeshLambertMaterial({ color: 0x8f9db0 }),
+      chairMat: new THREE.MeshLambertMaterial({ color: 0x26334f }),
+      devShirtMat: new THREE.MeshLambertMaterial({ color: 0x51638a }),
+      skinMat: new THREE.MeshLambertMaterial({ color: 0xc29a7c }),
       glassRailMat: new THREE.MeshBasicMaterial({
-        color: 0x38bdf8,
+        color: 0x6f8fd8,
         transparent: true,
         opacity: 0.15,
         side: THREE.DoubleSide,
       }),
       partitionGlassMat: new THREE.MeshBasicMaterial({
-        color: 0x38bdf8,
+        color: 0x6f8fd8,
         transparent: true,
         opacity: 0.2,
         side: THREE.DoubleSide,
       }),
       ceilingLedMat: new THREE.MeshBasicMaterial({ color: 0xf8fafc }),
-      potMat: new THREE.MeshLambertMaterial({ color: 0x475569 }),
+      potMat: new THREE.MeshLambertMaterial({ color: 0x8f9db0 }),
       plantMat: new THREE.MeshLambertMaterial({ color: 0x15803d }),
     };
   }
@@ -839,8 +475,8 @@ export class LabSceneComponent implements AfterViewInit, OnDestroy {
     this.renderer = renderer;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x050811);
-    scene.fog = new THREE.FogExp2(0x050811, 0.016);
+    scene.background = new THREE.Color(0xe8edf0);
+    scene.fog = new THREE.FogExp2(0xe8edf0, 0.012);
     this.scene = scene;
 
     const camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 500);
@@ -848,21 +484,21 @@ export class LabSceneComponent implements AfterViewInit, OnDestroy {
     camera.lookAt(this.cameraRig.lx, this.cameraRig.ly, this.cameraRig.lz);
     this.camera = camera;
 
-    scene.add(new THREE.AmbientLight(0xcbd5e1, 0.92));
-    const keyLight = new THREE.DirectionalLight(0xf8fafc, 0.85);
+    scene.add(new THREE.AmbientLight(0xffffff, 1.9));
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.35);
     keyLight.position.set(14, 24, 18);
     scene.add(keyLight);
-    const fillLight = new THREE.DirectionalLight(0x94a3b8, 0.45);
+    const fillLight = new THREE.DirectionalLight(0xc9d6ff, 0.55);
     fillLight.position.set(-14, 10, 12);
     scene.add(fillLight);
 
     const ground = new THREE.Mesh(
       new THREE.PlaneGeometry(130, 130),
-      new THREE.MeshBasicMaterial({ color: 0x050914 })
+      new THREE.MeshBasicMaterial({ color: 0xdce3e9 })
     );
     ground.rotation.x = -Math.PI / 2;
     scene.add(ground);
-    scene.add(new THREE.GridHelper(96, 30, 0x0e3446, 0x0b1526));
+    scene.add(new THREE.GridHelper(96, 30, 0x9fadbd, 0xc3ccd6));
 
     this.buildCityBoxes(scene);
 
@@ -875,7 +511,7 @@ export class LabSceneComponent implements AfterViewInit, OnDestroy {
     const count = 28;
     const instanced = new THREE.InstancedMesh(
       new THREE.BoxGeometry(1, 1, 1),
-      new THREE.MeshLambertMaterial({ color: 0x0a1120 }),
+      new THREE.MeshLambertMaterial({ color: 0xf1f3f5 }),
       count
     );
     const dummy = new THREE.Object3D();
@@ -919,10 +555,10 @@ export class LabSceneComponent implements AfterViewInit, OnDestroy {
     const ledStripGeo = new THREE.BoxGeometry(tw - 1.6, 0.06, 0.16);
 
     [
-      { y: this.floorY.f1, accent: 0xf59e0b },
-      { y: this.floorY.f2, accent: 0x3b82f6 },
-      { y: this.floorY.f3, accent: 0x00f0ff },
-      { y: this.floorY.f4, accent: 0x10b981 },
+      { y: this.floorY.f1, accent: 0x9a5b00 },
+      { y: this.floorY.f2, accent: 0x3457d5 },
+      { y: this.floorY.f3, accent: 0x00748f },
+      { y: this.floorY.f4, accent: 0x0b7a55 },
     ].forEach((f) => {
       const slab = new THREE.Mesh(slabGeo, kit.concreteMat);
       slab.position.y = f.y;
@@ -956,7 +592,7 @@ export class LabSceneComponent implements AfterViewInit, OnDestroy {
     tower.add(roof);
     const roofTrim = new THREE.LineSegments(
       new THREE.EdgesGeometry(slabGeo),
-      new THREE.LineBasicMaterial({ color: 0x00f0ff })
+      new THREE.LineBasicMaterial({ color: 0x00748f })
     );
     roofTrim.position.y = this.floorY.roof;
     tower.add(roofTrim);
@@ -987,47 +623,48 @@ export class LabSceneComponent implements AfterViewInit, OnDestroy {
     c.width = 512;
     c.height = 256;
     const ctx = c.getContext('2d');
-    if (ctx) {
-      // Dark metallic billboard backing
-      ctx.fillStyle = '#070e1d';
+    const draw = (): void => {
+      if (!ctx) return;
+      ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, 512, 256);
-
-      // Glowing border
-      ctx.strokeStyle = project.accent;
-      ctx.lineWidth = 8;
-      ctx.strokeRect(10, 10, 492, 236);
-
-      // Badge pill
       ctx.fillStyle = project.accent;
-      ctx.font = 'bold 18px ui-monospace, monospace';
-      ctx.fillText(project.badge.toUpperCase().slice(0, 34), 34, 62);
+      ctx.fillRect(0, 0, 512, 60);
 
-      // Project title wrapped cleanly
-      ctx.fillStyle = '#f8fafc';
-      ctx.font = 'bold 34px "Inter", system-ui, sans-serif';
-      const words = project.title.split(' ');
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '700 22px "Source Sans 3", system-ui, sans-serif';
+      ctx.fillText(project.badge.slice(0, 40), 28, 39);
+
+      ctx.fillStyle = '#14213d';
+      ctx.font = '32px "Archivo Black", "Arial Black", sans-serif';
       let line = '';
-      let y = 122;
-      for (const word of words) {
+      let y = 112;
+      for (const word of project.title.split(' ')) {
         const test = line ? `${line} ${word}` : word;
-        if (ctx.measureText(test).width > 438 && line) {
-          ctx.fillText(line, 34, y);
+        if (ctx.measureText(test).width > 456 && line) {
+          ctx.fillText(line, 28, y);
           line = word;
-          y += 42;
+          y += 40;
         } else {
           line = test;
         }
       }
-      if (line) ctx.fillText(line, 34, y);
+      if (line) ctx.fillText(line, 28, y);
 
-      // Bottom tags bar
-      ctx.fillStyle = '#94a3b8';
-      ctx.font = '600 17px ui-monospace, monospace';
-      ctx.fillText(project.tags.slice(0, 3).join('  •  '), 34, 218);
-    }
+      ctx.fillStyle = '#46546f';
+      ctx.font = '600 20px "Source Sans 3", system-ui, sans-serif';
+      ctx.fillText(project.tags.slice(0, 3).join(', '), 28, 232);
+    };
+    draw();
 
     const tex = new THREE.CanvasTexture(c);
     this.canvasTextures.push(tex);
+    void Promise.all([
+      document.fonts.load('32px "Archivo Black"'),
+      document.fonts.load('700 22px "Source Sans 3"'),
+    ]).then(() => {
+      draw();
+      tex.needsUpdate = true;
+    });
     return tex;
   }
 
@@ -1192,7 +829,7 @@ export class LabSceneComponent implements AfterViewInit, OnDestroy {
       rack.position.set(rx, 1.18, -2.15);
       g.add(rack);
       for (let r = 0; r < 4; r++) {
-        const dotMat = new THREE.MeshBasicMaterial({ color: 0x10b981 });
+        const dotMat = new THREE.MeshBasicMaterial({ color: 0x0b7a55 });
         this.socLedMats.push(dotMat);
         const dot = new THREE.Mesh(kit.ledDotGeo, dotMat);
         dot.position.set(rx - 0.14, 0.55 + r * 0.45, -1.79);
@@ -1203,7 +840,7 @@ export class LabSceneComponent implements AfterViewInit, OnDestroy {
     const threatScreen = new THREE.Mesh(
       new THREE.CylinderGeometry(3.2, 3.2, 1.55, 18, 1, true, Math.PI * 0.72, Math.PI * 0.56),
       new THREE.MeshBasicMaterial({
-        color: 0x10b981,
+        color: 0x0b7a55,
         wireframe: true,
         transparent: true,
         opacity: 0.45,
@@ -1215,7 +852,7 @@ export class LabSceneComponent implements AfterViewInit, OnDestroy {
 
     const sweep = new THREE.Mesh(
       new THREE.BoxGeometry(0.06, 1.4, 0.05),
-      new THREE.MeshBasicMaterial({ color: 0x6ee7b7 })
+      new THREE.MeshBasicMaterial({ color: 0x14a877 })
     );
     sweep.position.set(0.85, 1.55, -2.55);
     g.add(sweep);
@@ -1230,7 +867,7 @@ export class LabSceneComponent implements AfterViewInit, OnDestroy {
       g.add(wing);
     });
 
-    const emeraldMonMat = new THREE.MeshBasicMaterial({ color: 0x10b981 });
+    const emeraldMonMat = new THREE.MeshBasicMaterial({ color: 0x0b7a55 });
     [-0.3, 1.55].forEach((ax) => {
       g.add(this.createSeatedWorker(kit, ax, 0.45, 0));
       [-0.5, 0, 0.5].forEach((mx, idx) => {
@@ -1265,14 +902,14 @@ export class LabSceneComponent implements AfterViewInit, OnDestroy {
 
     const hubRing = new THREE.Mesh(
       new THREE.TorusGeometry(0.92, 0.05, 8, 24),
-      new THREE.MeshBasicMaterial({ color: 0x00f0ff })
+      new THREE.MeshBasicMaterial({ color: 0x00748f })
     );
     hubRing.rotation.x = Math.PI / 2;
     hubRing.position.set(0, 0.88, 0.15);
     g.add(hubRing);
     this.hubRing = hubRing;
 
-    const cyanMonMat = new THREE.MeshBasicMaterial({ color: 0x00f0ff });
+    const cyanMonMat = new THREE.MeshBasicMaterial({ color: 0x00748f });
     [Math.PI * 0.2, Math.PI * 0.8, Math.PI * 1.2, Math.PI * 1.8].forEach((ang) => {
       const dx = Math.cos(ang) * 2.05;
       const dz = Math.sin(ang) * 2.05 * 0.78 + 0.15;
@@ -1314,7 +951,7 @@ export class LabSceneComponent implements AfterViewInit, OnDestroy {
           nodes[0],
           nodes[2],
         ]),
-        new THREE.LineBasicMaterial({ color: 0x00f0ff })
+        new THREE.LineBasicMaterial({ color: 0x00748f })
       )
     );
 
@@ -1325,7 +962,7 @@ export class LabSceneComponent implements AfterViewInit, OnDestroy {
     const g = new THREE.Group();
     g.position.y = floorY;
 
-    const blueMonMat = new THREE.MeshBasicMaterial({ color: 0x3b82f6 });
+    const blueMonMat = new THREE.MeshBasicMaterial({ color: 0x3457d5 });
     const bayDeskGeo = new THREE.BoxGeometry(1.65, 0.09, 0.72);
     const dividerGeo = new THREE.BoxGeometry(1.55, 0.48, 0.05);
 
@@ -1377,21 +1014,21 @@ export class LabSceneComponent implements AfterViewInit, OnDestroy {
     board.position.set(-0.9, 1.7, -2.72);
     g.add(board);
 
-    const greenMat = new THREE.MeshBasicMaterial({ color: 0x10b981 });
+    const greenMat = new THREE.MeshBasicMaterial({ color: 0x0b7a55 });
     [0.4, 0.68, 0.98, 1.32].forEach((bh, i) => {
       const bar = new THREE.Mesh(new THREE.BoxGeometry(0.32, bh, 0.06), greenMat);
       bar.position.set(-2.95 + i * 0.48, 0.9 + bh / 2, -2.64);
       g.add(bar);
     });
 
-    const redMat = new THREE.MeshBasicMaterial({ color: 0xf43f5e });
+    const redMat = new THREE.MeshBasicMaterial({ color: 0xb4232a });
     [1.35, 1.0, 0.72, 0.42].forEach((bh, i) => {
       const bar = new THREE.Mesh(new THREE.BoxGeometry(0.32, bh, 0.06), redMat);
       bar.position.set(-0.4 + i * 0.48, 0.9 + bh / 2, -2.64);
       g.add(bar);
     });
 
-    const amberMonMat = new THREE.MeshBasicMaterial({ color: 0xf59e0b });
+    const amberMonMat = new THREE.MeshBasicMaterial({ color: 0x9a5b00 });
     [
       { z: -0.95, tierY: 0 },
       { z: 0.75, tierY: 0.2 },
@@ -1432,9 +1069,9 @@ export class LabSceneComponent implements AfterViewInit, OnDestroy {
   }
 
   private buildSecurityLockHalves(scene: THREE.Scene): void {
-    const shellMat = new THREE.MeshLambertMaterial({ color: 0x1e293b });
-    const trimMatL = new THREE.MeshBasicMaterial({ color: 0x10b981, transparent: true, opacity: 0.25 });
-    const trimMatR = new THREE.MeshBasicMaterial({ color: 0x10b981, transparent: true, opacity: 0.25 });
+    const shellMat = new THREE.MeshLambertMaterial({ color: 0x26334f });
+    const trimMatL = new THREE.MeshBasicMaterial({ color: 0x0b7a55, transparent: true, opacity: 0.25 });
+    const trimMatR = new THREE.MeshBasicMaterial({ color: 0x0b7a55, transparent: true, opacity: 0.25 });
     this.lockTrimMats.push(trimMatL, trimMatR);
 
     const buildHalf = (side: -1 | 1, trimMat: THREE.MeshBasicMaterial): THREE.Group => {
@@ -1446,7 +1083,7 @@ export class LabSceneComponent implements AfterViewInit, OnDestroy {
 
       const trim = new THREE.LineSegments(
         new THREE.EdgesGeometry(plateGeo),
-        new THREE.LineBasicMaterial({ color: 0x10b981 })
+        new THREE.LineBasicMaterial({ color: 0x0b7a55 })
       );
       trim.position.copy(plate.position);
       half.add(trim);
@@ -1582,7 +1219,7 @@ export class LabSceneComponent implements AfterViewInit, OnDestroy {
     const t = this.clock.getElapsedTime();
 
     this.socLedMats.forEach((mat, i) => {
-      mat.color.setHex(Math.sin(t * 3.1 + i * 0.9) > 0.25 ? 0x10b981 : 0x064e3b);
+      mat.color.setHex(Math.sin(t * 3.1 + i * 0.9) > 0.25 ? 0x0b7a55 : 0x9fd5c2);
     });
     if (this.radarSweep) {
       this.radarSweep.position.x = 0.85 + Math.sin(t * 1.4) * 1.8;

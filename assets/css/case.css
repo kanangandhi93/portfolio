@@ -1,3 +1,5 @@
+@font-face { font-family: 'Archivo Black'; src: url('../fonts/archivo-black.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Source Sans 3'; src: url('../fonts/source-sans-3.ttf') format('truetype'); font-weight: 200 900; font-display: swap; }
 /* Precompiled minimal utility stylesheet for case studies (replaces render-blocking Tailwind CDN) */
 *,*::before,*::after{box-sizing:border-box;border:0 solid #1f293d}
 html{line-height:1.5;-webkit-text-size-adjust:100%;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Inter,sans-serif;scroll-behavior:smooth}
@@ -120,3 +122,31 @@ svg{display:block;vertical-align:middle}
   .sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}
   .sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}
 }
+
+/* Daylight theme: overrides the dark utility colours above */
+body{background:#e8edf0;color:#14213d;font-family:'Source Sans 3',system-ui,sans-serif;font-size:17px}
+h1{font-family:'Archivo Black','Arial Black',sans-serif;font-weight:400}
+.font-sans,.font-mono{font-family:'Source Sans 3',system-ui,sans-serif}
+.font-mono.whitespace-pre-wrap,code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.text-xs{font-size:.875rem;line-height:1.35rem}.text-sm{font-size:1rem;line-height:1.6rem}.text-\[11px\]{font-size:.85rem}
+h1.text-3xl{font-size:clamp(2rem,5vw,3.1rem);line-height:1.08;letter-spacing:-.02em}
+h2.uppercase{font-family:'Source Sans 3',system-ui,sans-serif;font-size:1rem;color:#14213d;letter-spacing:0;border-bottom:2px solid #14213d;padding-bottom:.35rem;margin-bottom:.9rem}
+.rounded-2xl,.rounded-xl{border-radius:4px}
+.bg-\[\#070a12\],.bg-\[\#070a12\]\/90{background-color:#e8edf0}
+header.sticky{background:#fff;border-bottom:2px solid #14213d}
+.bg-\[\#0f1423\]{background-color:#fff}
+.bg-red-950\/20{background-color:#fdecec}.bg-emerald-950\/20{background-color:#e6f4ee}
+.bg-emerald-500,.hover\:bg-emerald-400:hover{background-color:#1f45d6}
+.text-\[\#070a12\]{color:#fff}
+.hover\:bg-\[\#161c30\]:hover,.hover\:bg-slate-800\/20:hover{background-color:#dfe5ea}
+.border-\[\#1f293d\],.border-red-900\/40,.border-emerald-900\/40{border-color:#c3ccd6}
+.text-white,.text-slate-200,.text-slate-300,.hover\:text-white:hover{color:#14213d}
+a.text-\[\#070a12\]{color:#fff}
+.text-slate-400,.text-slate-500{color:#46546f}
+.text-emerald-200\/90,.text-emerald-300,.text-emerald-300\/90,.text-emerald-400,.hover\:text-emerald-300:hover{color:#075c40}
+.text-amber-300,.text-amber-400{color:#8a4b00}
+.text-cyan-400,.text-sky-400,.hover\:text-cyan-300:hover{color:#005f75}
+.text-purple-400{color:#6b2fa8}
+.text-red-300\/90,.text-red-400{color:#8f1a20}
+footer{background:#fff}
+:focus-visible{outline:3px solid #1f45d6;outline-offset:3px}

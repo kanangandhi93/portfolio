@@ -59,10 +59,10 @@ export const ZONES: ZoneCard[] = [
     index: '04',
     hudLabel: 'SOC',
     id: 'zone-vault',
-    eyebrow: 'FLOOR 04 // EMERALD SOC',
+    eyebrow: 'Floor 04, security operations',
     title: 'Security & VAPT Vault',
     subtitle: 'Offensive Web & API penetration testing, CVE discovery, and automated threat monitoring.',
-    accent: '#10b981',
+    accent: '#0b7a55',
     accentName: 'emerald',
     highlights: [
       'Web & API Penetration Testing / VAPT (10+ sanitized advisories, up to CVSS 9.3)',
@@ -84,10 +84,10 @@ export const ZONES: ZoneCard[] = [
     index: '03',
     hudLabel: 'AI Hub',
     id: 'zone-ai-core',
-    eyebrow: 'FLOOR 03 // CYAN AI HUB',
+    eyebrow: 'Floor 03, AI hub',
     title: 'Agentic AI & MCP Neural Core',
     subtitle: 'Zero-trust autonomous agents, cryptographic tool verification, and Model Context Protocol servers.',
-    accent: '#00f0ff',
+    accent: '#00748f',
     accentName: 'cyan',
     highlights: [
       'VeriChain Agent — ECDSA P-256 signed tool execution',
@@ -104,10 +104,10 @@ export const ZONES: ZoneCard[] = [
     index: '02',
     hudLabel: 'Dev',
     id: 'zone-bridge',
-    eyebrow: 'FLOOR 02 // DEV WAR ROOM',
+    eyebrow: 'Floor 02, dev war room',
     title: 'Full-Stack & DevOps Engineering',
     subtitle: 'Resilient frontend architecture, API engineering, CI/CD pipelines, and shift-left QA discipline.',
-    accent: '#3b82f6',
+    accent: '#3457d5',
     accentName: 'blue',
     highlights: [
       'Angular, .NET, PostgreSQL & Azure DevOps delivery',
@@ -124,10 +124,10 @@ export const ZONES: ZoneCard[] = [
     index: '01',
     hudLabel: 'Quant',
     id: 'zone-quant',
-    eyebrow: 'FLOOR 01 // AMBER ANALYTICS',
+    eyebrow: 'Floor 01, analytics',
     title: 'FinTech & Quant Deck',
     subtitle: 'Automated daily ML forecasting pipelines engineered for low-cost serverless execution.',
-    accent: '#f59e0b',
+    accent: '#9a5b00',
     accentName: 'amber',
     highlights: [
       'Daily AI/ML Stock Price Forecaster',
@@ -142,10 +142,10 @@ export const ZONES: ZoneCard[] = [
     index: 'LOCK',
     hudLabel: 'Secured',
     id: 'zone-finale',
-    eyebrow: 'FINALE // SECURITY LOCK ENGAGED',
+    eyebrow: 'Security lock engaged',
     title: 'Ready to build & secure your next system.',
     subtitle: 'Available globally for VAPT engagements, AI/MCP architecture, QA automation, and Angular/.NET consulting.',
-    accent: '#00f0ff',
+    accent: '#00748f',
     accentName: 'sunrise',
     highlights: [
       '10+ verified security advisories across API, Cloud, PKI & Auth',
@@ -165,7 +165,7 @@ export const VAULT_DOORS: VaultDoor[] = [
     code: '04',
     title: 'VAPT & Security Audit',
     subtitle: 'Offensive Web, API & Cloud penetration testing with CVSS-rated remediation reports.',
-    accent: '#10b981',
+    accent: '#0b7a55',
     capabilities: [
       'OWASP Top 10 & API Security (BOLA/IDOR)',
       'OAuth2, JWT & Session Integrity Audits',
@@ -179,7 +179,7 @@ export const VAULT_DOORS: VaultDoor[] = [
     code: '03',
     title: 'AI & MCP Agents',
     subtitle: 'Guardrailed autonomous agents, cryptographic tool signing, and MCP integrations.',
-    accent: '#00f0ff',
+    accent: '#00748f',
     capabilities: [
       'Zero-Trust MCP Server Architecture',
       'Prompt-Injection Defenses & SSE HITL',
@@ -194,7 +194,7 @@ export const VAULT_DOORS: VaultDoor[] = [
     code: '02',
     title: 'Angular / .NET / DevOps',
     subtitle: 'Production debugging, scalable architecture, and automated delivery pipelines.',
-    accent: '#3b82f6',
+    accent: '#3457d5',
     capabilities: [
       'Angular, TypeScript, RxJS & NgRx Fixes',
       '.NET Web APIs & PostgreSQL Tuning',
@@ -208,7 +208,7 @@ export const VAULT_DOORS: VaultDoor[] = [
     code: '01',
     title: 'QA & Test Automation',
     subtitle: 'Deterministic E2E suites, regression shields, and negative business-logic verification.',
-    accent: '#f59e0b',
+    accent: '#9a5b00',
     capabilities: [
       'Playwright & TypeScript E2E Suites',
       'Negative API & Schema Contract Testing',
@@ -227,7 +227,7 @@ export const BENTO_PROJECTS: BentoProject[] = [
     title: 'PromptPay Guard',
     description:
       'Two-Tier Zero-Trust Security Firewall for autonomous AI payments. Blocks ~38% of malicious payloads via <0.5ms heuristics, backed by Gemini 1.5 semantic reconciliation, 3-zone SSE triaging, and 60 automated test suites.',
-    accent: '#00f0ff',
+    accent: '#00748f',
     span: 'wide',
     tags: ['AI Security', 'SSE', 'Gemini 1.5', '60 Test Suites'],
     links: [
@@ -242,7 +242,7 @@ export const BENTO_PROJECTS: BentoProject[] = [
     title: 'ClauseGuard AI',
     description:
       'Dark-Pattern & Subscription Assassin. Autonomous auditing agent that crawls hidden /terms, /refund, and /cancellation pages via Olostep, scores risk 0–100 with Gemini 2.5 Flash (XML-fenced prompt-injection defense), and drafts one-click cancellation emails.',
-    accent: '#10b981',
+    accent: '#0b7a55',
     span: 'wide',
     tags: ['n8n Cloud', 'Olostep API', 'Gemini 2.5 Flash', 'Prompt Defense'],
     links: [
@@ -257,7 +257,7 @@ export const BENTO_PROJECTS: BentoProject[] = [
     title: 'Web & API Security Assessment Portfolio',
     description:
       '10 sanitized, reproducible vulnerability advisories across PKI Trust Chain exposure (CVSS 9.3), Cloud Storage IDOR + CORS (CVSS 9.1), BOLA (CVSS 8.5), OAuth2 secrets, GraphQL open registration, WAF bypass, and Session Integrity.',
-    accent: '#f43f5e',
+    accent: '#b4232a',
     span: 'normal',
     tags: ['VAPT', 'OWASP API', 'Burp Suite', 'PDF Report'],
     links: [
@@ -275,7 +275,7 @@ export const BENTO_PROJECTS: BentoProject[] = [
     title: 'GHSA-jr3p-8j9x-v449 • angular/angular-cli',
     description:
       'Security research & coordinated disclosure in angular/angular-cli alongside HackerOne vulnerability hunting (@kanangandhi93), SecretHunter AI, and automated cve_watcher.py intelligence.',
-    accent: '#10b981',
+    accent: '#0b7a55',
     span: 'normal',
     tags: ['GHSA', 'HackerOne', 'SecretHunter AI', 'cve_watcher.py'],
     links: [
@@ -290,7 +290,7 @@ export const BENTO_PROJECTS: BentoProject[] = [
     title: 'VeriChain Agent & SentinelMCP',
     description:
       'Cryptographically signed agentic workflows using ECDSA P-256 verification (VeriChain Agent) and security-hardened Model Context Protocol tooling built for Codegeist 2026 (SentinelMCP).',
-    accent: '#00f0ff',
+    accent: '#00748f',
     span: 'normal',
     tags: ['MCP', 'ECDSA P-256', 'Codegeist 2026', 'Zero-Trust'],
     links: [
@@ -303,7 +303,7 @@ export const BENTO_PROJECTS: BentoProject[] = [
     title: 'RxJS Race Condition & Reactive Forms',
     description:
       'Live technical sandboxes comparing switchMap cancellation vs mergeMap race conditions, plus cross-field FormGroup validation and regression-safe negative QA cases.',
-    accent: '#3b82f6',
+    accent: '#3457d5',
     span: 'normal',
     tags: ['Angular', 'RxJS', 'Reactive Forms', 'Playwright'],
     links: [
@@ -317,7 +317,7 @@ export const BENTO_PROJECTS: BentoProject[] = [
     title: 'Daily AI/ML Stock Price Forecaster',
     description:
       'Automated serverless forecasting pipeline powered by Cloudflare Workers, GitHub Actions, LightGBM, and Polars for fast daily feature engineering and inference.',
-    accent: '#f59e0b',
+    accent: '#9a5b00',
     span: 'normal',
     tags: ['LightGBM', 'Polars', 'Cloudflare Workers', 'GitHub Actions'],
     links: [
@@ -330,7 +330,7 @@ export const BENTO_PROJECTS: BentoProject[] = [
     title: 'Featured Security Case Studies',
     description:
       'Direct links to key sanitized vulnerability writeups covering cloud exfiltration, OAuth2 client secrets, session hijacking, and WAF bypass techniques.',
-    accent: '#f43f5e',
+    accent: '#b4232a',
     span: 'normal',
     tags: ['IDOR + CORS', 'OAuth2', 'Session Replay', 'WAF Bypass'],
     links: [
