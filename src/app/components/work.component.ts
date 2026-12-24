@@ -3,7 +3,7 @@ import {
   ChangeDetectionStrategy, Component, DestroyRef, ElementRef, NgZone, afterNextRender, inject, viewChild,
 } from '@angular/core';
 import gsap from 'gsap';
-import { PROJECTS } from '../data/portfolio.data';
+import { HACKATHON_BUILDS, OTHER_WORK, Project } from '../data/portfolio.data';
 import { clamp01, follow, prefersReducedMotion } from '../scene/scroll';
 
 interface Dot {
@@ -40,46 +40,131 @@ const DOTS: Dot[] = (() => {
       <div class="window">
         <div #rail class="rail">
           <header class="opener">
-            <h2 id="work-title">Things I’ve built and taken apart</h2>
-            <p>Two hackathon builds, a signed agent, an open-source advisory, two sandboxes and a forecaster.</p>
+            <h2 id="work-title">Four hackathon builds</h2>
+            <p>Each one stands between software that acts on its own and something you’d hate to lose.</p>
+            <ol>
+              @for (project of builds; track project.id) {
+                <li>
+                  <a [href]="'#' + project.id" (click)="jump($event, project.id)">
+                    <strong>{{ project.title }}</strong>
+                    <span>{{ project.context }}</span>
+                  </a>
+                </li>
+              }
+            </ol>
           </header>
 
-          @for (project of projects; track project.id) {
-            <article class="panel" [id]="project.id" [attr.data-visual]="project.visual" [style.background-color]="project.ground">
-              <svg viewBox="0 0 720 330" role="img" [attr.aria-label]="project.visualLabel">
-                @switch (project.visual) {
-                  @case ('gates') { <ng-container [ngTemplateOutlet]="gates" /> }
-                  @case ('clauses') { <ng-container [ngTemplateOutlet]="clauses" /> }
-                  @case ('chain') { <ng-container [ngTemplateOutlet]="chain" /> }
-                  @case ('tag') { <ng-container [ngTemplateOutlet]="tag" /> }
-                  @case ('race') { <ng-container [ngTemplateOutlet]="race" /> }
-                  @case ('forecast') { <ng-container [ngTemplateOutlet]="forecast" /> }
-                }
-              </svg>
-              <div class="text">
-                <div>
-                  <h3>{{ project.title }}</h3>
-                  <p class="context">{{ project.context }}</p>
-                </div>
-                <div>
-                  <p>{{ project.description }}</p>
-                  <p class="links">
-                    @for (link of project.links; track link.href) {
-                      <a
-                        [href]="link.href"
-                        [attr.target]="link.external ? '_blank' : null"
-                        [attr.rel]="link.external ? 'noopener noreferrer' : null"
-                        >{{ link.label }}</a
-                      >
-                    }
-                  </p>
-                </div>
-              </div>
-            </article>
+          @for (project of builds; track project.id) {
+            <ng-container [ngTemplateOutlet]="panel" [ngTemplateOutletContext]="{ $implicit: project }" />
+          }
+
+          <header class="opener second">
+            <h2>Also on the bench</h2>
+            <p>An open-source advisory, two sandboxes and a forecaster.</p>
+          </header>
+
+          @for (project of others; track project.id) {
+            <ng-container [ngTemplateOutlet]="panel" [ngTemplateOutletContext]="{ $implicit: project }" />
           }
         </div>
       </div>
     </section>
+
+    <ng-template #panel let-project>
+      <article
+        class="panel"
+        [class.lead]="project.facts"
+        [id]="project.id"
+        [attr.data-visual]="project.visual"
+        [style.background-color]="project.ground"
+      >
+        <svg viewBox="0 0 720 330" role="img" [attr.aria-label]="project.visualLabel">
+          @switch (project.visual) {
+            @case ('signoff') { <ng-container [ngTemplateOutlet]="signoff" /> }
+            @case ('limits') { <ng-container [ngTemplateOutlet]="limits" /> }
+            @case ('clauses') { <ng-container [ngTemplateOutlet]="clauses" /> }
+            @case ('gates') { <ng-container [ngTemplateOutlet]="gates" /> }
+            @case ('tag') { <ng-container [ngTemplateOutlet]="tag" /> }
+            @case ('race') { <ng-container [ngTemplateOutlet]="race" /> }
+            @case ('forecast') { <ng-container [ngTemplateOutlet]="forecast" /> }
+          }
+        </svg>
+        <div class="text">
+          <div>
+            <h3>{{ project.title }}</h3>
+            <p class="context">{{ project.context }}</p>
+          </div>
+          <div>
+            <p>{{ project.description }}</p>
+            <p class="links">
+              @for (link of project.links; track link.href) {
+                <a
+                  [href]="link.href"
+                  [attr.target]="link.external ? '_blank' : null"
+                  [attr.rel]="link.external ? 'noopener noreferrer' : null"
+                  >{{ link.label }}</a
+                >
+              }
+            </p>
+          </div>
+          @if (project.facts) {
+            <ul>
+              @for (fact of project.facts; track fact) {
+                <li>{{ fact }}</li>
+              }
+            </ul>
+          }
+        </div>
+      </article>
+    </ng-template>
+
+    <ng-template #signoff>
+      <svg:rect class="paper" x="6" y="24" width="196" height="222" rx="8" />
+      <svg:text class="big" x="26" y="62">Jira ticket</svg:text>
+      @for (w of [150, 128, 156, 96]; track $index) {
+        <svg:rect class="line" x="26" [attr.y]="84 + $index * 22" [attr.width]="w" height="8" rx="4" />
+      }
+      <svg:rect class="flag mark" x="18" y="182" width="172" height="42" rx="6" />
+      <svg:text class="flagtext" x="104" y="209" text-anchor="middle">BOLA risk</svg:text>
+      <svg:path class="flow one" pathLength="1" d="M208 135 H252" />
+
+      <svg:g class="spec">
+        <svg:rect class="ink" x="258" y="24" width="212" height="222" rx="8" />
+        <svg:text class="code" x="278" y="66">as tenant beta</svg:text>
+        <svg:text class="code" x="278" y="98">GET alpha’s report</svg:text>
+        <svg:text class="code" x="278" y="146">expect</svg:text>
+        <svg:text class="big answer" x="278" y="212">403</svg:text>
+      </svg:g>
+      <svg:path class="flow two" pathLength="1" d="M476 135 H520" />
+
+      <svg:g class="seal">
+        <svg:circle class="rim" cx="618" cy="135" r="88" />
+        <svg:circle class="rim thin" cx="618" cy="135" r="72" />
+        <svg:text class="big" x="618" y="138" text-anchor="middle">Verified</svg:text>
+        <svg:text x="618" y="163" text-anchor="middle">SHA-256</svg:text>
+      </svg:g>
+      <svg:text x="104" y="284" text-anchor="middle">Reads the ticket</svg:text>
+      <svg:text x="364" y="284" text-anchor="middle">Writes the test</svg:text>
+      <svg:text x="618" y="284" text-anchor="middle">Signs it off</svg:text>
+    </ng-template>
+
+    <ng-template #limits>
+      <!-- Heights are the real demo limits at a quarter of a unit per dollar. -->
+      @for (hop of hops; track hop.who; let i = $index) {
+        <svg:g class="hop">
+          <svg:rect class="ink" [attr.x]="4 + i * 146" [attr.y]="160 - hop.limit / 8" width="136" [attr.height]="hop.limit / 4" rx="6" />
+          <svg:text class="big onink" [attr.x]="72 + i * 146" y="169" text-anchor="middle">{{ '$' + hop.limit }}</svg:text>
+          <svg:text [attr.x]="72 + i * 146" y="256" text-anchor="middle">{{ hop.who }}</svg:text>
+        </svg:g>
+      }
+      <svg:g class="attack">
+        <svg:rect class="red" x="500" y="10" width="190" height="300" rx="6" />
+        <svg:text class="big onink" x="595" y="140" text-anchor="middle">$1,200</svg:text>
+        <svg:text class="onink" x="595" y="170" text-anchor="middle">hidden in a page</svg:text>
+        <svg:text class="big onink verdict" x="595" y="232" text-anchor="middle">Blocked</svg:text>
+      </svg:g>
+      <svg:rect class="wall" x="462" y="0" width="12" height="320" rx="6" />
+    </ng-template>
 
     <ng-template #gates>
       <svg:g>
@@ -98,27 +183,17 @@ const DOTS: Dot[] = (() => {
     <ng-template #clauses>
       @for (page of pages; track page.name) {
         <svg:g class="page" [attr.transform]="'translate(' + page.x + ' 20)'">
-          <svg:rect class="paper" width="190" height="250" rx="6" />
+          <svg:rect class="paper" width="156" height="250" rx="6" />
           @for (line of page.lines; track $index) {
-            <svg:rect class="line" x="20" [attr.y]="26 + $index * 24" [attr.width]="line" height="8" rx="4" />
+            <svg:rect class="line" x="16" [attr.y]="26 + $index * 24" [attr.width]="line" height="8" rx="4" />
           }
           @for (row of page.risky; track row) {
-            <svg:rect class="mark" x="14" [attr.y]="19 + row * 24" [attr.width]="page.lines[row] + 12" height="22" rx="4" />
+            <svg:rect class="mark" x="10" [attr.y]="19 + row * 24" [attr.width]="page.lines[row] + 12" height="22" rx="4" />
           }
-          <svg:text x="95" y="288" text-anchor="middle">{{ page.name }}</svg:text>
+          <svg:text x="78" y="288" text-anchor="middle">{{ page.name }}</svg:text>
         </svg:g>
       }
       <svg:rect class="scanner" x="0" y="8" width="8" height="274" rx="4" />
-    </ng-template>
-
-    <ng-template #chain>
-      @for (link of chainLinks; track link.label; let i = $index) {
-        <svg:g class="link" [attr.data-i]="i">
-          <svg:rect class="ring" [attr.x]="26 + i * 158" y="92" width="194" height="104" rx="52" />
-          <svg:text class="big" [attr.x]="123 + i * 158" y="244" text-anchor="middle">{{ link.label }}</svg:text>
-          <svg:text [attr.x]="123 + i * 158" y="270" text-anchor="middle">{{ link.note }}</svg:text>
-        </svg:g>
-      }
     </ng-template>
 
     <ng-template #tag>
@@ -165,8 +240,21 @@ const DOTS: Dot[] = (() => {
     .opener h2 { font-size: clamp(2.6rem, 6.2vw, 6.4rem); line-height: 0.95; font-stretch: 112%; margin: 0 0 1.5rem; }
     .opener p { font-size: clamp(1.1rem, 1.45vw, 1.35rem); max-width: 30rem; margin: 0; }
 
-    .panel { width: 76vw; padding: 5.5rem 4vw 3rem; display: flex; flex-direction: column; gap: 2rem; }
+    .opener ol { list-style: none; margin: 2.4rem 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 2.5rem; }
+    .opener li { border-top: 3px solid var(--ink); }
+    .opener li a { display: block; padding: 0.8rem 0 1.1rem; text-decoration: none; }
+    .opener li strong { display: block; font-family: var(--display); font-weight: 800; font-size: clamp(1.2rem, 1.9vw, 1.8rem); line-height: 1.1; font-stretch: 100%; transition: font-stretch 0.25s ease; }
+    .opener li a:hover strong { font-stretch: 122%; }
+    .opener li span { font-size: 0.95rem; }
+    .opener.second { width: 44vw; }
+    .opener.second h2 { font-size: clamp(2.2rem, 4.6vw, 4.6rem); }
+
+    .panel { width: 64vw; padding: 5.5rem 4vw 3rem; display: flex; flex-direction: column; gap: 2rem; }
     .panel svg { flex: 1; min-height: 0; width: 100%; overflow: visible; }
+    .panel.lead { width: 88vw; }
+    .panel.lead .text { grid-template-columns: 4fr 5fr 4fr; gap: 2rem 3rem; }
+    .text ul { list-style: none; margin: 0; padding: 0; }
+    .text li { padding: 0.5rem 0; border-top: 2px solid var(--ink); font-weight: 600; line-height: 1.35; }
     .text { display: grid; grid-template-columns: 5fr 6fr; gap: 2rem 3.5rem; align-items: start; }
     h3 { font-size: clamp(1.9rem, 3.3vw, 3.3rem); line-height: 0.98; font-stretch: 104%; margin: 0 0 0.6rem; }
     .text p { margin: 0; max-width: 36rem; }
@@ -176,6 +264,7 @@ const DOTS: Dot[] = (() => {
     .links a:hover { text-decoration-thickness: 5px; }
 
     text { font-family: var(--body); font-size: 17px; font-weight: 600; fill: var(--ink); }
+    .onink { fill: #fff; }
     text.big { font-family: var(--display); font-size: 25px; font-weight: 800; }
     .ink, .dot { fill: var(--ink); }
     .dot.stopped { fill: #c4201a; }
@@ -183,15 +272,20 @@ const DOTS: Dot[] = (() => {
     .line { fill: #b9b5d6; }
     .mark { fill: #ff7a5f; mix-blend-mode: multiply; }
     .scanner { fill: var(--ink); }
-    .ring { fill: none; stroke: var(--ink); stroke-width: 22; }
-    .link:nth-of-type(even) .ring { stroke: #fff; }
+    .flow { fill: none; stroke: var(--ink); stroke-width: 7; stroke-linecap: round; }
+    .code { fill: #cdc9ee; font-size: 18px; }
+    text.answer { fill: #fff; font-size: 62px; }
+    .rim { fill: none; stroke: #0a5233; stroke-width: 9; }
+    .rim.thin { stroke-width: 3; }
+    .seal text { fill: #0a5233; }
+    .red { fill: #c4201a; }
+    .wall { fill: #fff; }
     .wire { fill: none; stroke: var(--ink); stroke-width: 7; }
     text.id { font-size: 34px; font-stretch: 90%; }
     .lane { fill: none; stroke: var(--ink); stroke-width: 3; stroke-dasharray: 2 9; stroke-linecap: round; }
     .req { fill: var(--ink); }
     .req.one { fill: #fff; stroke: var(--ink); stroke-width: 3; }
     .cut { stroke: #b3170f; stroke-width: 9; stroke-linecap: round; }
-    .onink { fill: #fff; }
     .bar { fill: #fff; }
     .price { fill: none; stroke: var(--ink); stroke-width: 7; stroke-linejoin: round; stroke-linecap: round; }
     .cone { fill: #fff; opacity: 0.55; }
@@ -203,32 +297,43 @@ const DOTS: Dot[] = (() => {
       .opener { width: auto; min-height: 60vh; }
       .panel { width: auto; padding: 5.5rem var(--gutter) 3.5rem; }
       .panel svg { flex: none; }
-      .text { grid-template-columns: 1fr; gap: 1.2rem; }
+      .text, .panel.lead .text { grid-template-columns: 1fr; gap: 1.2rem; }
+      .opener.second, .panel.lead { width: auto; }
+      .opener.second { min-height: 0; padding-top: 7rem; }
+      .opener ol { grid-template-columns: 1fr; }
       text { font-size: 27px; }
       text.big { font-size: 33px; }
       text.id { font-size: 40px; }
-      .link text:not(.big) { display: none; }
+      text.code { font-size: 22px; }
+      text.answer { font-size: 66px; }
+      .seal text { font-size: 24px; }
+      .seal text.big { font-size: 28px; }
+      .page text { font-size: 28px; }
+      [data-visual='limits'] text:not(.big) { font-size: 22px; }
+      [data-visual='signoff'] .paper + text.big { font-size: 26px; }
     }
     @media (min-aspect-ratio: 9/10) and (max-height: 640px) {
       .panel { padding: 4.5rem 4vw 1.5rem; gap: 1rem; }
-      .text { font-size: 0.92rem; }
+      .text { font-size: 0.92rem; gap: 1rem 2rem; }
+      .opener ol { margin-top: 1.2rem; }
     }
   `,
 })
 export class WorkComponent {
-  readonly projects = PROJECTS;
+  readonly builds: Project[] = HACKATHON_BUILDS;
+  readonly others: Project[] = OTHER_WORK;
   readonly dots = DOTS;
   readonly bars = [44, 66, 52, 80, 60, 92, 74, 104, 70, 96, 112, 84, 118, 100];
   readonly pages = [
-    { name: '/terms', x: 10, lines: [150, 132, 146, 90, 150, 138, 118, 150, 70], risky: [4, 5] },
-    { name: '/refund', x: 265, lines: [140, 150, 84, 148, 136, 150, 110, 142, 96], risky: [1, 6] },
-    { name: '/cancellation', x: 520, lines: [150, 120, 150, 142, 78, 150, 134, 126, 150], risky: [2, 3, 7] },
+    { name: '/terms', x: 4, lines: [122, 108, 118, 74, 124, 112, 96, 122, 58], risky: [4, 5] },
+    { name: '/pricing', x: 189, lines: [116, 124, 90, 120, 66, 124, 104, 118, 84], risky: [3] },
+    { name: '/refund', x: 374, lines: [114, 122, 70, 120, 110, 124, 90, 116, 78], risky: [1, 6] },
+    { name: '/cancel', x: 559, lines: [122, 98, 124, 116, 64, 122, 110, 102, 124], risky: [2, 3, 7] },
   ];
-  readonly chainLinks = [
-    { label: 'Ask', note: 'agent wants a tool' },
-    { label: 'Sign', note: 'ECDSA P-256' },
-    { label: 'Verify', note: 'or refuse' },
-    { label: 'Run', note: 'tool executes' },
+  readonly hops = [
+    { who: 'You sign for', limit: 500 },
+    { who: 'Orchestrator', limit: 400 },
+    { who: 'Helper', limit: 250 },
   ];
 
   private readonly section = viewChild.required<ElementRef<HTMLElement>>('section');
@@ -239,6 +344,17 @@ export class WorkComponent {
   constructor() {
     afterNextRender(() => this.zone.runOutsideAngular(() => this.start()));
   }
+
+  /** Panels sit side by side, so in-page links have to be turned into a scroll distance. */
+  jump(event: Event, id: string): void {
+    const panel = document.getElementById(id);
+    if (!panel) return;
+    event.preventDefault();
+    this.goTo(panel);
+    panel.querySelector('a')?.focus({ preventScroll: true });
+  }
+
+  private goTo: (panel: HTMLElement) => void = (panel) => panel.scrollIntoView();
 
   private start(): void {
     const section = this.section().nativeElement;
@@ -268,9 +384,9 @@ export class WorkComponent {
       if (calm) return;
       panels.forEach((panel, i) => {
         const r = panel.getBoundingClientRect();
-        // Sideways: play while the panel crosses from the right edge to the middle. Stacked: while it rises.
+        // Sideways: play while the panel crosses from the right edge to the centre. Stacked: while it rises.
         const t = travel
-          ? (window.innerWidth * 0.8 - r.left) / (window.innerWidth * 0.72)
+          ? (window.innerWidth * 0.8 - r.left) / (window.innerWidth * 0.78 - (window.innerWidth - r.width) / 2)
           : (window.innerHeight * 0.75 - r.top) / (window.innerHeight * 0.62);
         timelines[i].progress(clamp01(t));
       });
@@ -289,6 +405,10 @@ export class WorkComponent {
       (rail.parentElement as HTMLElement).scrollLeft = 0;
       const r = panel.getBoundingClientRect();
       if (r.left >= 0 && r.right <= window.innerWidth) return;
+      this.goTo(panel);
+    };
+    this.goTo = (panel) => {
+      if (!travel) return panel.scrollIntoView();
       const left = panel.offsetLeft - (window.innerWidth - panel.offsetWidth) / 2;
       window.scrollTo({ top: section.offsetTop + Math.min(travel, Math.max(0, left)) });
     };
@@ -326,11 +446,29 @@ export class WorkComponent {
       case 'clauses':
         tl.fromTo($('.scanner'), { x: 0 }, { x: 712, duration: 1 }, 0);
         $('.page').forEach((page, i) => {
-          tl.from(gsap.utils.selector(page)('.mark'), { scaleX: 0, transformOrigin: 'left center', duration: 0.24 }, 0.04 + i * 0.35);
+          tl.from(gsap.utils.selector(page)('.mark'), { scaleX: 0, transformOrigin: 'left center', duration: 0.18 }, 0.03 + i * 0.26);
         });
         break;
-      case 'chain':
-        tl.from($('.link'), { x: (i: number) => 60 + i * 130, duration: 1, ease: 'power2.out' }, 0);
+      case 'signoff':
+        tl.from($('.flag'), { scaleX: 0, transformOrigin: 'left center', duration: 0.16 }, 0.05)
+          .from($('.flagtext'), { opacity: 0, duration: 0.05 }, 0.16)
+          .fromTo($('.one'), { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.1 }, 0.24)
+          .from($('.spec'), { y: 26, opacity: 0, duration: 0.16, ease: 'power2.out' }, 0.32)
+          .from($('.answer'), { opacity: 0, duration: 0.06 }, 0.54)
+          .fromTo($('.two'), { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.1 }, 0.62)
+          .fromTo(
+            $('.seal'),
+            { scale: 1.7, rotation: 14, opacity: 0, svgOrigin: '618 135' },
+            { scale: 1, rotation: -11, opacity: 1, duration: 0.2, ease: 'power3.in' },
+            0.76,
+          );
+        break;
+      case 'limits':
+        $('.hop').forEach((hop, i) => tl.from(hop, { x: i === 0 ? 0 : -146, opacity: i === 0 ? 1 : 0, duration: 0.2, ease: 'power2.out' }, 0.04 + i * 0.18));
+        tl.fromTo($('.attack'), { x: 330 }, { x: -18, duration: 0.26, ease: 'power2.in' }, 0.52)
+          .from($('.wall'), { scaleY: 0, svgOrigin: '468 160', duration: 0.1 }, 0.62)
+          .to($('.attack'), { x: 26, duration: 0.18, ease: 'power2.out' }, 0.78)
+          .from($('.verdict'), { opacity: 0, duration: 0.06 }, 0.8);
         break;
       case 'tag':
         tl.fromTo($('.swing'), { rotation: 24, svgOrigin: '360 -60' }, { rotation: -9, duration: 0.5, ease: 'sine.inOut' })

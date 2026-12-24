@@ -169,29 +169,54 @@ window.PORTFOLIO_DATA = {
   </div>
 </section>
 
-<section style="margin-top:2.5rem;">
-  <h2>Featured Hackathon Projects</h2>
+<section id="hackathons">
+  <h2>Four hackathon builds</h2>
   <div class="grid-2">
-    <article class="card">
-      <p class="context">PayPal AI Agent Hackathon 2026</p>
-      <h3>PromptPay Guard</h3>
-      <p class="muted">Two-Tier Zero-Trust Security Firewall for Autonomous AI Payments. Drops ~38% of malicious payloads via &lt;0.5ms heuristics, backed by Gemini 1.5 semantic reconciliation, 3-zone SSE triaging, and 60 automated test suites.</p>
-      <div class="btn-row">
-        <a class="btn primary" href="https://youtu.be/2_1kc6dqQbE" target="_blank" rel="noopener noreferrer">Video Demo</a>
-        <a class="btn" href="https://devpost.com/software/promptpay-guard" target="_blank" rel="noopener noreferrer">Devpost</a>
-        <a class="btn" href="https://github.com/kanangandhi93/promptpay-guard" target="_blank" rel="noopener noreferrer">GitHub</a>
-      </div>
-    </article>
-    <article class="card">
-      <p class="context">Homingo Hack Days 2026</p>
-      <h3>ClauseGuard AI — Dark-Pattern &amp; Subscription Assassin</h3>
-      <p class="muted">Autonomous consumer-protection and security auditing agent that crawls hidden /terms, /refund, and /cancellation pages via Olostep, detects dark patterns with Gemini 2.5 Flash (XML-fenced prompt-injection defense), calculates a 0–100 Risk Score, and generates one-click cancellation emails.</p>
-      <div class="btn-row">
-        <a class="btn primary" href="https://kanangandhi93.github.io/clauseguard-ai/" target="_blank" rel="noopener noreferrer">Live Demo</a>
-        <a class="btn" href="https://github.com/kanangandhi93/clauseguard-ai" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
-        <a class="btn" href="https://youtu.be/8vtmiZuTv-A" target="_blank" rel="noopener noreferrer">Video Demo</a>
-      </div>
-    </article>
+  <article class="card" id="sentinelmcp">
+    <p class="context">Codegeist 2026, Atlassian</p>
+    <h3>SentinelMCP</h3>
+    <p class="muted">An MCP server on Atlassian Forge that brings Jira and Confluence security context into Cursor, Claude Desktop and Antigravity. It flags BOLA/IDOR risks in a ticket, writes Jest or Pytest tests that expect a 403, and records SHA-256 hashed sign-offs.</p>
+    <div class="btn-row">
+      <a class="btn primary" href="https://www.youtube.com/watch?v=X1t-GPEkQaM" target="_blank" rel="noopener noreferrer">Video demo</a>
+      <a class="btn" href="https://devpost.com/software/sentinelmcp-z2weyo" target="_blank" rel="noopener noreferrer">Devpost</a>
+      <a class="btn" href="https://github.com/kanangandhi93/SentinelMCP" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </article>
+
+  <article class="card" id="verichain-agent">
+    <p class="context">Open Agentic Web Challenge, Cognizant</p>
+    <h3>VeriChain Agent</h3>
+    <p class="muted">A security seatbelt for AI agents in the browser. You sign the allowed sites, actions and spending limit with ECDSA P-256, and helper agents can only ever be given less. Includes a kill switch and receipts you can verify offline.</p>
+    <div class="btn-row">
+      <a class="btn primary" href="https://kanangandhi93.github.io/verichain-agent/" target="_blank" rel="noopener noreferrer">Live demo</a>
+      <a class="btn" href="https://youtu.be/6OAwMOxQUIY" target="_blank" rel="noopener noreferrer">Video demo</a>
+      <a class="btn" href="https://devpost.com/software/verichain-agent" target="_blank" rel="noopener noreferrer">Devpost</a>
+      <a class="btn" href="https://github.com/kanangandhi93/verichain-agent" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </article>
+
+  <article class="card" id="clauseguard-ai">
+    <p class="context">Homingo Hack Days 2026</p>
+    <h3>ClauseGuard AI</h3>
+    <p class="muted">Paste a link before you subscribe. It checks up to four legal and pricing pages with Olostep and Gemini 2.5 Flash, quotes renewal and cancellation traps word for word, scores the risk from 0 to 100 and drafts the cancellation email.</p>
+    <div class="btn-row">
+      <a class="btn primary" href="https://kanangandhi93.github.io/clauseguard-ai/" target="_blank" rel="noopener noreferrer">Live demo</a>
+      <a class="btn" href="https://youtu.be/8vtmiZuTv-A" target="_blank" rel="noopener noreferrer">Video demo</a>
+      <a class="btn" href="https://dev.to/kanan_gandhi_9fc2fd434713/building-clauseguard-ai-a-zero-local-footprint-dark-pattern-subscription-auditor-with-n8n-28mk" target="_blank" rel="noopener noreferrer">Write-up</a>
+      <a class="btn" href="https://github.com/kanangandhi93/clauseguard-ai" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </article>
+
+  <article class="card" id="promptpay-guard">
+    <p class="context">PayPal AI Hackathon 2026</p>
+    <h3>PromptPay Guard</h3>
+    <p class="muted">A firewall between AI agents and the PayPal Orders API. Fast rules stop about 38% of malicious payloads in under 0.5 ms, Gemini 1.5 checks the rest against what the user asked for, and medium-risk payments wait for a person. Backed by 60 automated test suites.</p>
+    <div class="btn-row">
+      <a class="btn primary" href="https://youtu.be/2_1kc6dqQbE" target="_blank" rel="noopener noreferrer">Video demo</a>
+      <a class="btn" href="https://devpost.com/software/promptpay-guard" target="_blank" rel="noopener noreferrer">Devpost</a>
+      <a class="btn" href="https://github.com/kanangandhi93/promptpay-guard" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </article>
   </div>
 </section>
 
@@ -421,36 +446,67 @@ window.PORTFOLIO_DATA = {
       id: "projects",
       route: "projects/index.html",
       title: "Projects & Case Studies | Kanan Gandhi",
-      description: "Unified project index: PromptPay Guard, ClauseGuard AI, 10 VAPT findings, QA evidence, and Angular technical demonstrations.",
+      description: "Four hackathon builds (SentinelMCP, VeriChain Agent, ClauseGuard AI and PromptPay Guard), 10 security findings and Angular demos by Kanan Gandhi.",
       bodyHtml: `
 <section class="hero">
   <h1>Projects, Audits &amp; Demonstrations</h1>
-  <p class="muted">Verified projects, sanitized security assessments, and independent technical demonstrations organized by discipline.</p>
+  <p class="muted">Four hackathon builds, ten sanitized security findings and two Angular demos you can play with.</p>
 </section>
 
-<section class="grid-2">
-  <article class="card">
-    <p class="context">Security, PayPal AI Agent Hackathon 2026</p>
-    <h3>PromptPay Guard</h3>
-    <p class="muted">Two-Tier Zero-Trust Security Firewall for Autonomous AI Payments with &lt;0.5ms heuristic blocking, Gemini 1.5 intent reconciliation, SSE HITL triaging, and 60 automated test suites.</p>
+<section id="hackathons">
+  <h2>Four hackathon builds</h2>
+  <div class="grid-2">
+  <article class="card" id="sentinelmcp">
+    <p class="context">Codegeist 2026, Atlassian</p>
+    <h3>SentinelMCP</h3>
+    <p class="muted">An MCP server on Atlassian Forge that brings Jira and Confluence security context into Cursor, Claude Desktop and Antigravity. It flags BOLA/IDOR risks in a ticket, writes Jest or Pytest tests that expect a 403, and records SHA-256 hashed sign-offs.</p>
     <div class="btn-row">
-      <a class="btn primary" href="https://youtu.be/2_1kc6dqQbE" target="_blank" rel="noopener noreferrer">Video Demo</a>
+      <a class="btn primary" href="https://www.youtube.com/watch?v=X1t-GPEkQaM" target="_blank" rel="noopener noreferrer">Video demo</a>
+      <a class="btn" href="https://devpost.com/software/sentinelmcp-z2weyo" target="_blank" rel="noopener noreferrer">Devpost</a>
+      <a class="btn" href="https://github.com/kanangandhi93/SentinelMCP" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </article>
+
+  <article class="card" id="verichain-agent">
+    <p class="context">Open Agentic Web Challenge, Cognizant</p>
+    <h3>VeriChain Agent</h3>
+    <p class="muted">A security seatbelt for AI agents in the browser. You sign the allowed sites, actions and spending limit with ECDSA P-256, and helper agents can only ever be given less. Includes a kill switch and receipts you can verify offline.</p>
+    <div class="btn-row">
+      <a class="btn primary" href="https://kanangandhi93.github.io/verichain-agent/" target="_blank" rel="noopener noreferrer">Live demo</a>
+      <a class="btn" href="https://youtu.be/6OAwMOxQUIY" target="_blank" rel="noopener noreferrer">Video demo</a>
+      <a class="btn" href="https://devpost.com/software/verichain-agent" target="_blank" rel="noopener noreferrer">Devpost</a>
+      <a class="btn" href="https://github.com/kanangandhi93/verichain-agent" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </article>
+
+  <article class="card" id="clauseguard-ai">
+    <p class="context">Homingo Hack Days 2026</p>
+    <h3>ClauseGuard AI</h3>
+    <p class="muted">Paste a link before you subscribe. It checks up to four legal and pricing pages with Olostep and Gemini 2.5 Flash, quotes renewal and cancellation traps word for word, scores the risk from 0 to 100 and drafts the cancellation email.</p>
+    <div class="btn-row">
+      <a class="btn primary" href="https://kanangandhi93.github.io/clauseguard-ai/" target="_blank" rel="noopener noreferrer">Live demo</a>
+      <a class="btn" href="https://youtu.be/8vtmiZuTv-A" target="_blank" rel="noopener noreferrer">Video demo</a>
+      <a class="btn" href="https://dev.to/kanan_gandhi_9fc2fd434713/building-clauseguard-ai-a-zero-local-footprint-dark-pattern-subscription-auditor-with-n8n-28mk" target="_blank" rel="noopener noreferrer">Write-up</a>
+      <a class="btn" href="https://github.com/kanangandhi93/clauseguard-ai" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </article>
+
+  <article class="card" id="promptpay-guard">
+    <p class="context">PayPal AI Hackathon 2026</p>
+    <h3>PromptPay Guard</h3>
+    <p class="muted">A firewall between AI agents and the PayPal Orders API. Fast rules stop about 38% of malicious payloads in under 0.5 ms, Gemini 1.5 checks the rest against what the user asked for, and medium-risk payments wait for a person. Backed by 60 automated test suites.</p>
+    <div class="btn-row">
+      <a class="btn primary" href="https://youtu.be/2_1kc6dqQbE" target="_blank" rel="noopener noreferrer">Video demo</a>
       <a class="btn" href="https://devpost.com/software/promptpay-guard" target="_blank" rel="noopener noreferrer">Devpost</a>
       <a class="btn" href="https://github.com/kanangandhi93/promptpay-guard" target="_blank" rel="noopener noreferrer">GitHub</a>
     </div>
   </article>
+  </div>
+</section>
 
-  <article class="card">
-    <p class="context">AI Security, Homingo Hack Days 2026</p>
-    <h3>ClauseGuard AI — Dark-Pattern &amp; Subscription Assassin</h3>
-    <p class="muted">Autonomous consumer-protection and security auditing agent using n8n Cloud, Olostep API, and Gemini 2.5 Flash (XML-fenced prompt-injection defense) to score dark patterns (0–100) and generate cancellation emails.</p>
-    <div class="btn-row">
-      <a class="btn primary" href="https://kanangandhi93.github.io/clauseguard-ai/" target="_blank" rel="noopener noreferrer">Live Demo</a>
-      <a class="btn" href="https://github.com/kanangandhi93/clauseguard-ai" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
-      <a class="btn" href="https://youtu.be/8vtmiZuTv-A" target="_blank" rel="noopener noreferrer">Video Demo</a>
-    </div>
-  </article>
-
+<section>
+  <h2>Security and Angular work</h2>
+  <div class="grid-2">
   <article class="card">
     <p class="context">VAPT Portfolio, 10 Findings</p>
     <h3>Web &amp; API Security Assessment Portfolio</h3>
@@ -470,6 +526,7 @@ window.PORTFOLIO_DATA = {
       <a class="btn" href="{{PREFIX}}angular/demos/reactive-forms-validation.html">Forms Demo</a>
     </div>
   </article>
+  </div>
 </section>`
     },
 

@@ -15,13 +15,15 @@ export interface PinStep {
   ground: string;
 }
 
-export type ProjectVisual = 'gates' | 'clauses' | 'chain' | 'tag' | 'race' | 'forecast';
+export type ProjectVisual = 'signoff' | 'limits' | 'clauses' | 'gates' | 'tag' | 'race' | 'forecast';
 
 export interface Project {
   id: string;
   title: string;
   context: string;
   description: string;
+  /** Three short specifics, shown beside the hackathon builds. */
+  facts?: string[];
   visual: ProjectVisual;
   visualLabel: string;
   ground: string;
@@ -75,15 +77,16 @@ export const PIN_STEPS: PinStep[] = [
   {
     id: 'ai-agents',
     title: 'AI agents',
-    summary: 'Agents and MCP servers that have to prove an action is allowed before they take it.',
+    summary: 'Four hackathon builds on one theme: software that acts for you should have to prove it’s allowed to.',
     points: [
-      'Zero-trust MCP server architecture',
-      'Tool calls signed and verified with ECDSA P-256',
-      'Prompt-injection defences with a human in the loop',
+      'SentinelMCP guards the code review',
+      'VeriChain Agent guards the browser',
+      'ClauseGuard AI guards the subscription',
+      'PromptPay Guard guards the payment',
     ],
     links: [
-      { label: 'PromptPay Guard on GitHub', href: 'https://github.com/kanangandhi93/promptpay-guard', external: true },
-      { label: 'Try ClauseGuard', href: 'https://kanangandhi93.github.io/clauseguard-ai/', external: true },
+      { label: 'See the four builds', href: '#work' },
+      { label: 'All code on GitHub', href: 'https://github.com/kanangandhi93', external: true },
     ],
     ground: '#9ed3ff',
   },
@@ -129,20 +132,47 @@ export const PIN_STEPS: PinStep[] = [
   },
 ];
 
-export const PROJECTS: Project[] = [
+/** The four hackathon builds. They lead the projects section. */
+export const HACKATHON_BUILDS: Project[] = [
   {
-    id: 'promptpay-guard',
-    title: 'PromptPay Guard',
-    context: 'PayPal AI Agent Hackathon 2026',
+    id: 'sentinelmcp',
+    title: 'SentinelMCP',
+    context: 'Codegeist 2026, Atlassian',
     description:
-      'A firewall for payments made by AI agents. Fast rules stop about 38% of malicious payloads, Gemini 1.5 checks what the rest really mean, and anything unclear waits for a person. Backed by 60 automated test suites.',
-    visual: 'gates',
-    visualLabel: 'One hundred malicious payloads arrive. Thirty-eight are stopped by the first gate and the rest move on to the second.',
+      'An MCP server that gives your AI coding tool the security context it’s missing. It reads the Jira ticket, spots where one customer could reach another’s data, and writes the test that proves they can’t.',
+    facts: [
+      'Works from Cursor, Claude Desktop and Antigravity',
+      'Generates Jest or Pytest tests that expect a 403',
+      'Runs on Atlassian Forge, with sign-offs hashed in SHA-256',
+    ],
+    visual: 'signoff',
+    visualLabel: 'A Jira ticket is flagged for a data access risk, a test is written that expects a 403 response, and the ticket is stamped as verified.',
     ground: '#9ed3ff',
     links: [
-      { label: 'Watch the demo', href: 'https://youtu.be/2_1kc6dqQbE', external: true },
-      { label: 'Devpost', href: 'https://devpost.com/software/promptpay-guard', external: true },
-      { label: 'GitHub', href: 'https://github.com/kanangandhi93/promptpay-guard', external: true },
+      { label: 'Watch the demo', href: 'https://www.youtube.com/watch?v=X1t-GPEkQaM', external: true },
+      { label: 'Devpost', href: 'https://devpost.com/software/sentinelmcp-z2weyo', external: true },
+      { label: 'GitHub', href: 'https://github.com/kanangandhi93/SentinelMCP', external: true },
+    ],
+  },
+  {
+    id: 'verichain-agent',
+    title: 'VeriChain Agent',
+    context: 'Open Agentic Web Challenge, Cognizant',
+    description:
+      'A seatbelt for AI agents in the browser. You sign the limits first: which sites, which actions, how much money. Every helper agent can only be given less, so a hijacked one still can’t overspend.',
+    facts: [
+      'Limits signed with ECDSA P-256, checked in under 15 ms',
+      'One click stops every running agent',
+      'Receipts can be verified offline, with no server',
+    ],
+    visual: 'limits',
+    visualLabel: 'Spending limits drawn to scale. You sign for 500 dollars, the orchestrator gets 400 and the helper gets 250. A hidden instruction asking for 1,200 dollars is blocked.',
+    ground: '#ffb8dc',
+    links: [
+      { label: 'Open the live demo', href: 'https://kanangandhi93.github.io/verichain-agent/', external: true },
+      { label: 'Watch the demo', href: 'https://youtu.be/6OAwMOxQUIY', external: true },
+      { label: 'Devpost', href: 'https://devpost.com/software/verichain-agent', external: true },
+      { label: 'GitHub', href: 'https://github.com/kanangandhi93/verichain-agent', external: true },
     ],
   },
   {
@@ -150,27 +180,45 @@ export const PROJECTS: Project[] = [
     title: 'ClauseGuard AI',
     context: 'Homingo Hack Days 2026',
     description:
-      'Finds the terms, refund and cancellation pages a subscription would rather you missed, scores the risk from 0 to 100 with Gemini 2.5 Flash, and drafts the cancellation email for you.',
+      'Paste a link before you subscribe. It finds the legal pages you were never going to read, quotes the renewal and cancellation traps word for word, and drafts the email that gets you out.',
+    facts: [
+      'Checks up to four pages from a single link',
+      'Scores the risk from 0 to 100',
+      'Keeps scraped text fenced off from its own instructions',
+    ],
     visual: 'clauses',
-    visualLabel: 'Three policy pages are scanned and the risky clauses in each are highlighted.',
+    visualLabel: 'Four policy pages are scanned and the risky clauses in each are highlighted.',
     ground: '#ffd566',
     links: [
       { label: 'Open the live demo', href: 'https://kanangandhi93.github.io/clauseguard-ai/', external: true },
-      { label: 'GitHub', href: 'https://github.com/kanangandhi93/clauseguard-ai', external: true },
       { label: 'Watch the demo', href: 'https://youtu.be/8vtmiZuTv-A', external: true },
+      { label: 'Read the write-up', href: 'https://dev.to/kanan_gandhi_9fc2fd434713/building-clauseguard-ai-a-zero-local-footprint-dark-pattern-subscription-auditor-with-n8n-28mk', external: true },
+      { label: 'GitHub', href: 'https://github.com/kanangandhi93/clauseguard-ai', external: true },
     ],
   },
   {
-    id: 'verichain-sentinel',
-    title: 'VeriChain and SentinelMCP',
-    context: 'SentinelMCP was built for Codegeist 2026',
+    id: 'promptpay-guard',
+    title: 'PromptPay Guard',
+    context: 'PayPal AI Hackathon 2026',
     description:
-      'VeriChain Agent signs every tool call with ECDSA P-256, so nothing runs unless the signature checks out. SentinelMCP applies the same suspicion to a Model Context Protocol server.',
-    visual: 'chain',
-    visualLabel: 'Four links join into a chain: ask, sign, verify, run.',
-    ground: '#ffb8dc',
-    links: [{ label: 'GitHub profile', href: 'https://github.com/kanangandhi93', external: true }],
+      'A firewall between AI agents and PayPal. Fast rules stop about 38% of malicious payloads before any AI is involved. Gemini 1.5 then checks whether each remaining payment matches what the user asked for.',
+    facts: [
+      'Low risk pays, medium waits for a person, high is dropped',
+      'If the AI check goes down, payments stop rather than slip through',
+      '60 automated test suites',
+    ],
+    visual: 'gates',
+    visualLabel: 'One hundred malicious payloads arrive. Thirty-eight are stopped by the first gate and the rest move on to the second.',
+    ground: '#a5e3bd',
+    links: [
+      { label: 'Watch the demo', href: 'https://youtu.be/2_1kc6dqQbE', external: true },
+      { label: 'Devpost', href: 'https://devpost.com/software/promptpay-guard', external: true },
+      { label: 'GitHub', href: 'https://github.com/kanangandhi93/promptpay-guard', external: true },
+    ],
   },
+];
+
+export const OTHER_WORK: Project[] = [
   {
     id: 'ghsa-advisory',
     title: 'Angular CLI advisory',
@@ -190,7 +238,7 @@ export const PROJECTS: Project[] = [
       'Type fast and watch switchMap cancel a stale request that mergeMap would have let through. Then try to get past a Reactive Forms validator that checks fields against each other.',
     visual: 'race',
     visualLabel: 'A slow first request is cancelled as soon as a second one starts, so only the newest answer is shown.',
-    ground: '#a5e3bd',
+    ground: '#c3c6ff',
     links: [
       { label: 'RxJS race demo', href: 'angular/demos/rxjs-race-condition.html' },
       { label: 'Forms demo', href: 'angular/demos/reactive-forms-validation.html' },
@@ -204,7 +252,7 @@ export const PROJECTS: Project[] = [
       'A serverless pipeline that wakes up once a day, builds its features in Polars, forecasts with LightGBM and goes back to sleep.',
     visual: 'forecast',
     visualLabel: 'An illustrative price line that continues into a dashed forecast. Not real market data.',
-    ground: '#c3c6ff',
+    ground: '#ffb8dc',
     links: [{ label: 'GitHub profile', href: 'https://github.com/kanangandhi93', external: true }],
   },
 ];
