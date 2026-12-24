@@ -19,22 +19,14 @@
 </head>
 <body class="bg-[#070a12] text-slate-300 font-sans antialiased selection:bg-emerald-500/30 selection:text-emerald-300 min-h-screen">
 
-  <!-- Sticky Header -->
-  <header class="sticky top-0 z-40 bg-[#070a12]/90 backdrop-blur-md border-b border-[#1f293d]">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <a href="../" class="inline-flex items-center gap-2 text-xs font-mono text-emerald-400 hover:text-emerald-300 transition-colors">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
-        <span>Back to Portfolio Home</span>
-      </a>
-      <div class="flex items-center space-x-3 text-xs font-mono">
-        <span class="text-slate-400">Auditor:</span>
-        <span class="text-white font-bold">Kanan Gandhi</span>
-      </div>
-    </div>
+  <header class="site-header">
+    <a class="brand" href="../">Kanan Gandhi</a>
+    <nav class="primary-nav case-nav" aria-label="Main"><a href="../security/">All findings</a></nav>
   </header>
 
   <!-- Advisory Content Container -->
   <main class="max-w-4xl mx-auto px-4 sm:px-6 py-10">
+    <div class="case-hero" data-sev="low">
 
     <!-- Metadata Pill Bar -->
     <div class="flex flex-wrap items-center gap-2.5 mb-4">
@@ -64,12 +56,12 @@
         <span class="text-cyan-400 ml-1">VRT: Known Vulnerabilities &gt; Outdated Software</span>
       </div>
     </div>
+    </div>
 
     <!-- Section 1: Executive Overview -->
     <section class="mb-8 bg-[#0f1423] rounded-2xl border border-[#1f293d] p-6">
       <h2 class="text-lg font-bold text-white mb-3 flex items-center gap-2">
-        <span class="text-emerald-400 font-mono">//</span> 1. Executive Summary
-      </h2>
+        Executive Summary</h2>
       <p class="text-sm text-slate-300 leading-relaxed mb-4">
         During external perimeter reconnaissance across enterprise telecommunications management systems, two production facility portal clusters (<code class="text-slate-200">eFRAMS3</code>) were discovered running a legacy, end-of-life framework: <strong class="text-amber-400">Apache Cocoon 2.0.4</strong> deployed on an unversioned <code class="text-slate-200">Apache-Coyote/1.1</code> Tomcat backend.
       </p>
@@ -81,8 +73,7 @@
     <!-- Section 2: Known Unpatched CVEs -->
     <section class="mb-8 bg-[#0f1423] rounded-2xl border border-[#1f293d] p-6">
       <h2 class="text-lg font-bold text-white mb-3 flex items-center gap-2">
-        <span class="text-emerald-400 font-mono">//</span> 2. Unpatched CVE Exposure in Apache Cocoon 2.0.4
-      </h2>
+        Unpatched CVE Exposure in Apache Cocoon 2.0.4</h2>
       <p class="text-sm text-slate-300 mb-4">
         The identified software version (<code class="text-slate-200">X-Cocoon-Version: 2.0.4</code>) is vulnerable to multiple public CVE advisories:
       </p>
@@ -136,8 +127,7 @@
     <!-- Section 3: Evidence & Header Leakage -->
     <section class="mb-8 bg-[#0f1423] rounded-2xl border border-[#1f293d] p-6">
       <h2 class="text-lg font-bold text-white mb-3 flex items-center gap-2">
-        <span class="text-emerald-400 font-mono">//</span> 3. Technical Evidence & Information Disclosure
-      </h2>
+        Technical Evidence & Information Disclosure</h2>
 
       <div class="mb-5">
         <h3 class="text-sm font-semibold text-slate-200 mb-2 font-mono">// HTTP Header Fingerprint (FM1 & FM2)</h3>
@@ -168,8 +158,7 @@ Accept-Ranges: bytes</code></pre>
     <!-- Section 4: Comparative WAF Analysis -->
     <section class="mb-8 bg-[#0f1423] rounded-2xl border border-[#1f293d] p-6">
       <h2 class="text-lg font-bold text-white mb-3 flex items-center gap-2">
-        <span class="text-emerald-400 font-mono">//</span> 4. Comparative Edge WAF Analysis (FM1 vs FM2)
-      </h2>
+        Comparative Edge WAF Analysis (FM1 vs FM2)</h2>
       <p class="text-sm text-slate-300 mb-4">
         A comparative matrix across cluster nodes demonstrated significant rule divergence at the Akamai edge layer:
       </p>
@@ -223,8 +212,7 @@ Accept-Ranges: bytes</code></pre>
     <!-- Section 5: Remediation Recommendations -->
     <section class="mb-10 bg-[#0f1423] rounded-2xl border border-[#1f293d] p-6">
       <h2 class="text-lg font-bold text-white mb-3 flex items-center gap-2">
-        <span class="text-emerald-400 font-mono">//</span> 5. Security & QA Remediation Plan
-      </h2>
+        Security & QA Remediation Plan</h2>
       <ul class="space-y-3 text-sm text-slate-300">
         <li class="flex items-start gap-2.5">
           <span class="text-emerald-400 font-bold">1.</span>

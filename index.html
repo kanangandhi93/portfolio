@@ -23,30 +23,20 @@
 <body data-page="home" data-prefix="./">
   
   <header class="site-header">
-    <div class="container nav-wrap">
-      <a class="brand" href="./">Kanan Gandhi<span class="dot">.</span></a>
-      <span class="status-pill"><span class="pulse"></span>Open for VAPT &amp; Angular Audits</span>
-      <button id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle Menu">☰</button>
-      <nav id="primary-nav" class="primary-nav">
-        <a href="./" aria-current="page" class="active">Home</a>
-        <div class="dropdown">
-          <button id="services-btn" class="drop-btn" aria-expanded="false" aria-haspopup="true">Services ▾</button>
-          <div id="services-menu" class="drop-menu" role="menu">
-            <a href="./security/">Web Security & VAPT</a>
-            <a href="./qa/">QA Automation</a>
-            <a href="./angular/">Angular Bug Fixing</a>
-          </div>
-        </div>
-        <a href="./projects/">Projects</a>
-        <a href="./about/">About</a>
-        <a href="./contact/">Contact</a>
-      </nav>
-    </div>
+    <a class="brand" href="./">Kanan Gandhi</a>
+    <button id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    <nav id="primary-nav" class="primary-nav" aria-label="Main">
+      <a href="./security/">Security</a>
+      <a href="./qa/">QA</a>
+      <a href="./angular/">Angular</a>
+      <a href="./projects/">Projects</a>
+      <a href="./about/">About</a>
+      <a href="./contact/">Contact</a>
+    </nav>
   </header>
   <main id="main-content" class="container page-main">
 <section class="hero">
-  <span class="badge sev-low">Security • QA • Angular</span>
-  <h1>Building, Testing &amp; Securing Web Applications.</h1>
+  <h1>I break into web apps, then lock the door behind me.</h1>
   <p class="muted">I help teams solve software problems through application security, QA automation and Angular development.</p>
   <div class="btn-row">
     <a class="btn primary" href="#services">Explore Services</a>
@@ -59,22 +49,19 @@
   <h2>Three Focused Services</h2>
   <div class="grid-3">
     <article class="card">
-      <span class="badge sev-critical">01. Security</span>
       <h3>Security &amp; VAPT</h3>
       <p class="muted">Web application security assessments, vulnerability research and security testing.</p>
-      <a class="btn" href="./security/">Explore Security Services →</a>
+      <a class="btn" href="./security/">Explore Security Services</a>
     </article>
     <article class="card">
-      <span class="badge sev-low">02. QA</span>
       <h3>QA Automation</h3>
       <p class="muted">Test automation, functional testing, regression testing and Playwright-based solutions.</p>
-      <a class="btn" href="./qa/">Explore QA Services →</a>
+      <a class="btn" href="./qa/">Explore QA Services</a>
     </article>
     <article class="card">
-      <span class="badge sev-medium">03. Angular</span>
       <h3>Angular Bug Fixing</h3>
       <p class="muted">Angular debugging, TypeScript, RxJS, NgRx, API integration and Reactive Forms problem solving.</p>
-      <a class="btn" href="./angular/">Explore Angular Services →</a>
+      <a class="btn" href="./angular/">Explore Angular Services</a>
     </article>
   </div>
 </section>
@@ -83,7 +70,7 @@
   <h2>Featured Hackathon Projects</h2>
   <div class="grid-2">
     <article class="card">
-      <span class="badge sev-low">PayPal AI Agent Hackathon 2026</span>
+      <p class="context">PayPal AI Agent Hackathon 2026</p>
       <h3>PromptPay Guard</h3>
       <p class="muted">Two-Tier Zero-Trust Security Firewall for Autonomous AI Payments. Drops ~38% of malicious payloads via &lt;0.5ms heuristics, backed by Gemini 1.5 semantic reconciliation, 3-zone SSE triaging, and 60 automated test suites.</p>
       <div class="btn-row">
@@ -93,7 +80,7 @@
       </div>
     </article>
     <article class="card">
-      <span class="badge sev-high">Homingo Hack Days 2026</span>
+      <p class="context">Homingo Hack Days 2026</p>
       <h3>ClauseGuard AI — Dark-Pattern &amp; Subscription Assassin</h3>
       <p class="muted">Autonomous consumer-protection and security auditing agent that crawls hidden /terms, /refund, and /cancellation pages via Olostep, detects dark patterns with Gemini 2.5 Flash (XML-fenced prompt-injection defense), calculates a 0–100 Risk Score, and generates one-click cancellation emails.</p>
       <div class="btn-row">
@@ -109,22 +96,22 @@
   <h2>Featured Security Advisories</h2>
   <div class="grid-3">
     <article class="card">
-      <span class="badge sev-critical">Critical • CVSS 9.3</span>
+      <span class="badge sev-critical">Critical, CVSS 9.3</span>
       <h3>Internal PKI Trust Chain Exposure</h3>
       <p class="muted">Exposed internal Certificate Authority topology and trust chain metadata enabling targeted spoofing analysis.</p>
-      <a class="btn" href="./cases/pki-infrastructure-exposure.html">Read Advisory →</a>
+      <a class="btn" href="./cases/pki-infrastructure-exposure.html">Read Advisory</a>
     </article>
     <article class="card">
-      <span class="badge sev-critical">Critical • CVSS 9.1</span>
+      <span class="badge sev-critical">Critical, CVSS 9.1</span>
       <h3>Cloud Storage API IDOR &amp; CORS</h3>
       <p class="muted">Unauthenticated object enumeration combined with permissive CORS allowing cross-origin file exfiltration.</p>
-      <a class="btn" href="./cases/cloud-storage-exfiltration.html">Read Advisory →</a>
+      <a class="btn" href="./cases/cloud-storage-exfiltration.html">Read Advisory</a>
     </article>
     <article class="card">
-      <span class="badge sev-high">High • CVSS 8.5</span>
+      <span class="badge sev-high">High, CVSS 8.5</span>
       <h3>Broken Access Control (BOLA)</h3>
       <p class="muted">Multi-tenant isolation bypass in an e-commerce supplier insights API via client-controlled headers.</p>
-      <a class="btn" href="./cases/broken-access-control.html">Read Advisory →</a>
+      <a class="btn" href="./cases/broken-access-control.html">Read Advisory</a>
     </article>
   </div>
 </section>
@@ -140,7 +127,7 @@
   
   <footer class="site-footer">
     <div class="container footer-grid">
-      <div><strong>Kanan Gandhi</strong><p class="muted">Web Application Security &amp; VAPT • QA Automation • Angular Bug Fixing</p></div>
+      <div><strong>Kanan Gandhi</strong><p class="muted">Security testing, QA automation and Angular bug fixing</p></div>
       <div class="footer-links">
         <a href="./security/">Security</a>
         <a href="./qa/">QA</a>

@@ -3,26 +3,15 @@
   const prefix = document.body.dataset.prefix || './';
   const page = document.body.dataset.page || '';
 
-  // Navigation & Dropdown
+  // Navigation
   const navToggle = document.getElementById('nav-toggle');
   const primaryNav = document.getElementById('primary-nav');
-  const servicesBtn = document.getElementById('services-btn');
-  const servicesMenu = document.getElementById('services-menu');
 
   navToggle?.addEventListener('click', () => {
     const open = primaryNav.classList.toggle('open');
     navToggle.setAttribute('aria-expanded', String(open));
+    navToggle.textContent = open ? 'Close' : 'Menu';
   });
-  servicesBtn?.addEventListener('click', (e) => {
-    e.stopPropagation();
-    const open = servicesMenu.classList.toggle('open');
-    servicesBtn.setAttribute('aria-expanded', String(open));
-  });
-  document.addEventListener('click', () => {
-    servicesMenu?.classList.remove('open');
-    servicesBtn?.setAttribute('aria-expanded', 'false');
-  });
-
   // Copy Email + Toast
   function showToast(msg) {
     const t = document.getElementById('toast');
@@ -54,10 +43,10 @@
       lastFocus = document.activeElement;
       modalBody.replaceChildren();
       const h = document.createElement('h2');
-      h.textContent = `${item.id}: ${item.title}`;
+      h.textContent = item.title;
       const meta = document.createElement('p');
       meta.className = 'muted';
-      meta.textContent = `${item.sev} • ${item.cat} • ${item.owasp}`;
+      meta.textContent = `${item.cat}. ${item.owasp}`;
       const makeSec = (label, val) => {
         const p = document.createElement('p');
         const b = document.createElement('strong');
@@ -103,15 +92,15 @@
         card.className = 'card';
         const badge = document.createElement('span');
         badge.className = `badge sev-${f.sev.toLowerCase()}`;
-        badge.textContent = f.sev;
+        badge.textContent = `${f.sev[0]}${f.sev.slice(1).toLowerCase()}`;
         const h3 = document.createElement('h3');
-        h3.textContent = `${f.id} — ${f.title}`;
+        h3.textContent = f.title;
         const p = document.createElement('p');
         p.className = 'muted';
         p.textContent = f.summary;
         const btn = document.createElement('button');
         btn.className = 'btn';
-        btn.textContent = 'Inspect Finding';
+        btn.textContent = 'Read summary';
         btn.addEventListener('click', () => openModal(f));
         card.append(badge, h3, p, btn);
         listEl.append(card);
@@ -175,14 +164,13 @@
       const p1 = form.password.value;
       const p2 = form.confirm.value;
       const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && p1.length >= 8 && p1 === p2;
-      if (status) status.textContent = valid ? 'VALID — Ready to submit' : 'INVALID — Check email format, 8+ char password, and matching confirmation';
+      if (status) status.textContent = valid ? 'Valid. Ready to submit.' : 'Not valid yet. Check email format, 8+ char password, and matching confirmation.';
     });
   }
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      servicesMenu?.classList.remove('open');
-      primaryNav?.classList.remove('open');
+      if (primaryNav?.classList.contains('open')) navToggle.click();
       const modal = document.getElementById('case-modal');
       if (modal?.classList.contains('open')) document.getElementById('modal-close')?.click();
     }

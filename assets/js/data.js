@@ -2,7 +2,7 @@ window.PORTFOLIO_DATA = {
   SITE: {
     name: "Kanan Gandhi",
     availability: "Open for VAPT & Angular Audits",
-    tagline: "Web Application Security & VAPT • QA Automation • Angular Bug Fixing",
+    tagline: "Security testing, QA automation and Angular bug fixing",
     email: "kanangandhi62@gmail.com",
     github: "https://github.com/kanangandhi93",
     linkedin: "https://www.linkedin.com/in/kanan-gandhi-159449a2/"
@@ -139,8 +139,7 @@ window.PORTFOLIO_DATA = {
       description: "Portfolio of Kanan Gandhi — Web Application Security & VAPT, Playwright QA Automation, and Angular Bug Fixing for global remote teams.",
       bodyHtml: `
 <section class="hero">
-  <span class="badge sev-low">Security • QA • Angular</span>
-  <h1>Building, Testing &amp; Securing Web Applications.</h1>
+  <h1>I break into web apps, then lock the door behind me.</h1>
   <p class="muted">I help teams solve software problems through application security, QA automation and Angular development.</p>
   <div class="btn-row">
     <a class="btn primary" href="#services">Explore Services</a>
@@ -153,22 +152,19 @@ window.PORTFOLIO_DATA = {
   <h2>Three Focused Services</h2>
   <div class="grid-3">
     <article class="card">
-      <span class="badge sev-critical">01. Security</span>
       <h3>Security &amp; VAPT</h3>
       <p class="muted">Web application security assessments, vulnerability research and security testing.</p>
-      <a class="btn" href="{{PREFIX}}security/index.html">Explore Security Services →</a>
+      <a class="btn" href="{{PREFIX}}security/index.html">Explore Security Services</a>
     </article>
     <article class="card">
-      <span class="badge sev-low">02. QA</span>
       <h3>QA Automation</h3>
       <p class="muted">Test automation, functional testing, regression testing and Playwright-based solutions.</p>
-      <a class="btn" href="{{PREFIX}}qa/index.html">Explore QA Services →</a>
+      <a class="btn" href="{{PREFIX}}qa/index.html">Explore QA Services</a>
     </article>
     <article class="card">
-      <span class="badge sev-medium">03. Angular</span>
       <h3>Angular Bug Fixing</h3>
       <p class="muted">Angular debugging, TypeScript, RxJS, NgRx, API integration and Reactive Forms problem solving.</p>
-      <a class="btn" href="{{PREFIX}}angular/index.html">Explore Angular Services →</a>
+      <a class="btn" href="{{PREFIX}}angular/index.html">Explore Angular Services</a>
     </article>
   </div>
 </section>
@@ -177,7 +173,7 @@ window.PORTFOLIO_DATA = {
   <h2>Featured Hackathon Projects</h2>
   <div class="grid-2">
     <article class="card">
-      <span class="badge sev-low">PayPal AI Agent Hackathon 2026</span>
+      <p class="context">PayPal AI Agent Hackathon 2026</p>
       <h3>PromptPay Guard</h3>
       <p class="muted">Two-Tier Zero-Trust Security Firewall for Autonomous AI Payments. Drops ~38% of malicious payloads via &lt;0.5ms heuristics, backed by Gemini 1.5 semantic reconciliation, 3-zone SSE triaging, and 60 automated test suites.</p>
       <div class="btn-row">
@@ -187,7 +183,7 @@ window.PORTFOLIO_DATA = {
       </div>
     </article>
     <article class="card">
-      <span class="badge sev-high">Homingo Hack Days 2026</span>
+      <p class="context">Homingo Hack Days 2026</p>
       <h3>ClauseGuard AI — Dark-Pattern &amp; Subscription Assassin</h3>
       <p class="muted">Autonomous consumer-protection and security auditing agent that crawls hidden /terms, /refund, and /cancellation pages via Olostep, detects dark patterns with Gemini 2.5 Flash (XML-fenced prompt-injection defense), calculates a 0–100 Risk Score, and generates one-click cancellation emails.</p>
       <div class="btn-row">
@@ -203,22 +199,22 @@ window.PORTFOLIO_DATA = {
   <h2>Featured Security Advisories</h2>
   <div class="grid-3">
     <article class="card">
-      <span class="badge sev-critical">Critical • CVSS 9.3</span>
+      <span class="badge sev-critical">Critical, CVSS 9.3</span>
       <h3>Internal PKI Trust Chain Exposure</h3>
       <p class="muted">Exposed internal Certificate Authority topology and trust chain metadata enabling targeted spoofing analysis.</p>
-      <a class="btn" href="{{PREFIX}}cases/pki-infrastructure-exposure.html">Read Advisory →</a>
+      <a class="btn" href="{{PREFIX}}cases/pki-infrastructure-exposure.html">Read Advisory</a>
     </article>
     <article class="card">
-      <span class="badge sev-critical">Critical • CVSS 9.1</span>
+      <span class="badge sev-critical">Critical, CVSS 9.1</span>
       <h3>Cloud Storage API IDOR &amp; CORS</h3>
       <p class="muted">Unauthenticated object enumeration combined with permissive CORS allowing cross-origin file exfiltration.</p>
-      <a class="btn" href="{{PREFIX}}cases/cloud-storage-exfiltration.html">Read Advisory →</a>
+      <a class="btn" href="{{PREFIX}}cases/cloud-storage-exfiltration.html">Read Advisory</a>
     </article>
     <article class="card">
-      <span class="badge sev-high">High • CVSS 8.5</span>
+      <span class="badge sev-high">High, CVSS 8.5</span>
       <h3>Broken Access Control (BOLA)</h3>
       <p class="muted">Multi-tenant isolation bypass in an e-commerce supplier insights API via client-controlled headers.</p>
-      <a class="btn" href="{{PREFIX}}cases/broken-access-control.html">Read Advisory →</a>
+      <a class="btn" href="{{PREFIX}}cases/broken-access-control.html">Read Advisory</a>
     </article>
   </div>
 </section>
@@ -240,7 +236,6 @@ window.PORTFOLIO_DATA = {
       description: "Interactive Security Audit Dashboard, 10 verified VAPT findings, severity filters, case studies, and sanitized PDF report.",
       bodyHtml: `
 <section class="hero">
-  <span class="badge sev-critical">Service 01 // Security &amp; VAPT</span>
   <h1>Web Application Security &amp; VAPT</h1>
   <p class="muted">Offensive penetration testing and systematic QA to eliminate broken access controls, OAuth/session flaws, and API vulnerabilities.</p>
   <div class="btn-row">
@@ -251,14 +246,14 @@ window.PORTFOLIO_DATA = {
 
 <section class="grid-3" aria-label="Audit Summary Metrics">
   <div class="card"><strong>10+ Verified Findings</strong><p class="muted">Sanitized &amp; reproducible advisories across APIs, Cloud, PKI, Auth, and Logic.</p></div>
-  <div class="card"><strong>2 Critical • 5 High</strong><p class="muted">Includes CVSS 9.3 PKI trust chain exposure and CVSS 9.1 IDOR + CORS exfiltration.</p></div>
+  <div class="card"><strong>2 critical, 5 high</strong><p class="muted">Includes CVSS 9.3 PKI trust chain exposure and CVSS 9.1 IDOR + CORS exfiltration.</p></div>
   <div class="card">
     <strong>Severity Breakdown</strong>
     <svg viewBox="0 0 220 14" width="100%" height="14" role="img" aria-label="2 Critical, 5 High, 1 Medium, 2 Low">
-      <rect x="0" y="2" width="44" height="10" rx="2" fill="#ef4444"/>
-      <rect x="46" y="2" width="110" height="10" rx="2" fill="#f97316"/>
-      <rect x="158" y="2" width="22" height="10" rx="2" fill="#eab308"/>
-      <rect x="182" y="2" width="38" height="10" rx="2" fill="#3b82f6"/>
+      <rect x="0" y="2" width="44" height="10" rx="2" fill="#b3170f"/>
+      <rect x="46" y="2" width="110" height="10" rx="2" fill="#e2611a"/>
+      <rect x="158" y="2" width="22" height="10" rx="2" fill="#e9b949"/>
+      <rect x="182" y="2" width="38" height="10" rx="2" fill="#2459ff"/>
     </svg>
     <p class="muted">Showing <strong id="visible-count">10</strong> of 10 findings</p>
   </div>
@@ -279,7 +274,7 @@ window.PORTFOLIO_DATA = {
 <div id="case-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Finding Details">
   <div class="modal-box">
     <div style="display:flex;justify-content:flex-end;">
-      <button id="modal-close" class="btn" aria-label="Close modal">Close ✕</button>
+      <button id="modal-close" class="btn" aria-label="Close modal">Close</button>
     </div>
     <div id="modal-body"></div>
   </div>
@@ -293,7 +288,6 @@ window.PORTFOLIO_DATA = {
       description: "Playwright, TypeScript, functional testing, regression testing, and API negative testing by Kanan Gandhi.",
       bodyHtml: `
 <section class="hero">
-  <span class="badge sev-low">Service 02 // QA Automation</span>
   <h1>QA Automation &amp; Testing</h1>
   <p class="muted">End-to-end Playwright and TypeScript automation, regression coverage, and negative API testing to catch functional and business-logic defects before release.</p>
   <div class="btn-row">
@@ -312,7 +306,7 @@ window.PORTFOLIO_DATA = {
   <article class="card">
     <h3>PromptPay Guard — 60 Automated Test Suites</h3>
     <p class="muted">Engineered 60 automated test suites covering heuristic payload blocking, PayPal webhook signature verification, and idempotency key caching.</p>
-    <a class="btn" href="https://github.com/kanangandhi93/promptpay-guard" target="_blank" rel="noopener noreferrer">View GitHub Repo →</a>
+    <a class="btn" href="https://github.com/kanangandhi93/promptpay-guard" target="_blank" rel="noopener noreferrer">View GitHub Repo</a>
   </article>
   <article class="card">
     <h3>Verified Negative QA Case Studies</h3>
@@ -332,7 +326,6 @@ window.PORTFOLIO_DATA = {
       description: "Angular debugging, TypeScript errors, RxJS race conditions, NgRx state, Reactive Forms validation, and Playwright support.",
       bodyHtml: `
 <section class="hero">
-  <span class="badge sev-medium">Service 03 // Angular Bug Fixing</span>
   <h1>Angular Bug Fixing &amp; Problem Solving</h1>
   <p class="muted">I help developers, startups and software teams identify, debug and resolve Angular application issues through focused problem-solving and reliable implementation.</p>
   <div class="btn-row">
@@ -359,7 +352,7 @@ window.PORTFOLIO_DATA = {
   </article>
   <article class="card">
     <h3>Technical Stack</h3>
-    <p class="muted">Angular • TypeScript • JavaScript ES6+ • RxJS • NgRx • HTML5 • CSS3 • REST APIs • Git • Playwright</p>
+    <p class="muted">Angular, TypeScript, JavaScript ES6+, RxJS, NgRx, HTML5, CSS3, REST APIs, Git, Playwright</p>
     <h3>Independent Technical Demonstrations</h3>
     <div class="btn-row">
       <a class="btn primary" href="{{PREFIX}}angular/demos/rxjs-race-condition.html">Interactive RxJS Race Condition Demo</a>
@@ -378,7 +371,6 @@ window.PORTFOLIO_DATA = {
       description: "Interactive demonstration comparing switchMap vs mergeMap to prevent stale API responses from overwriting newer Angular search results.",
       bodyHtml: `
 <section class="hero">
-  <span class="badge sev-low">Independent Technical Demonstration</span>
   <h1>RxJS Request Race Condition Simulator</h1>
   <p class="muted">Compare <code>switchMap</code> (cancels stale in-flight requests) against <code>mergeMap</code> (allows out-of-order responses to overwrite newer results).</p>
 </section>
@@ -395,7 +387,7 @@ window.PORTFOLIO_DATA = {
   <pre id="rxjs-log" class="card" style="min-height:140px;overflow:auto;"></pre>
   <div class="btn-row">
     <a class="btn" href="{{PREFIX}}angular/rxjs-race-condition.html">Read Full Case Study</a>
-    <a class="btn" href="{{PREFIX}}angular/index.html">← Back to Angular Services</a>
+    <a class="btn" href="{{PREFIX}}angular/index.html">Back to Angular Services</a>
   </div>
 </section>`
     },
@@ -407,7 +399,6 @@ window.PORTFOLIO_DATA = {
       description: "Interactive demonstration of cross-field password matching and email validation in Angular Reactive Forms.",
       bodyHtml: `
 <section class="hero">
-  <span class="badge sev-low">Independent Technical Demonstration</span>
   <h1>Reactive Forms Cross-Field Validator Sandbox</h1>
   <p class="muted">Live validation evaluating email format, minimum 8-character password, and group-level password match.</p>
 </section>
@@ -421,7 +412,7 @@ window.PORTFOLIO_DATA = {
   <p style="margin-top:1rem;"><strong id="rf-status">Enter fields above to evaluate group validity.</strong></p>
   <div class="btn-row">
     <a class="btn" href="{{PREFIX}}angular/reactive-forms-validation.html">Read Full Case Study</a>
-    <a class="btn" href="{{PREFIX}}angular/index.html">← Back to Angular Services</a>
+    <a class="btn" href="{{PREFIX}}angular/index.html">Back to Angular Services</a>
   </div>
 </section>`
     },
@@ -433,14 +424,13 @@ window.PORTFOLIO_DATA = {
       description: "Unified project index: PromptPay Guard, ClauseGuard AI, 10 VAPT findings, QA evidence, and Angular technical demonstrations.",
       bodyHtml: `
 <section class="hero">
-  <span class="badge sev-low">Unified Project Index</span>
   <h1>Projects, Audits &amp; Demonstrations</h1>
   <p class="muted">Verified projects, sanitized security assessments, and independent technical demonstrations organized by discipline.</p>
 </section>
 
 <section class="grid-2">
   <article class="card">
-    <span class="badge sev-low">Security • PayPal AI Agent Hackathon 2026</span>
+    <p class="context">Security, PayPal AI Agent Hackathon 2026</p>
     <h3>PromptPay Guard</h3>
     <p class="muted">Two-Tier Zero-Trust Security Firewall for Autonomous AI Payments with &lt;0.5ms heuristic blocking, Gemini 1.5 intent reconciliation, SSE HITL triaging, and 60 automated test suites.</p>
     <div class="btn-row">
@@ -451,7 +441,7 @@ window.PORTFOLIO_DATA = {
   </article>
 
   <article class="card">
-    <span class="badge sev-high">AI Security • Homingo Hack Days 2026</span>
+    <p class="context">AI Security, Homingo Hack Days 2026</p>
     <h3>ClauseGuard AI — Dark-Pattern &amp; Subscription Assassin</h3>
     <p class="muted">Autonomous consumer-protection and security auditing agent using n8n Cloud, Olostep API, and Gemini 2.5 Flash (XML-fenced prompt-injection defense) to score dark patterns (0–100) and generate cancellation emails.</p>
     <div class="btn-row">
@@ -462,7 +452,7 @@ window.PORTFOLIO_DATA = {
   </article>
 
   <article class="card">
-    <span class="badge sev-critical">VAPT Portfolio • 10 Findings</span>
+    <p class="context">VAPT Portfolio, 10 Findings</p>
     <h3>Web &amp; API Security Assessment Portfolio</h3>
     <p class="muted">Interactive audit dashboard and 10 sanitized vulnerability case studies across API/BOLA, Cloud/CORS, PKI, OAuth2, WAF Bypass, and Session Integrity.</p>
     <div class="btn-row">
@@ -472,7 +462,7 @@ window.PORTFOLIO_DATA = {
   </article>
 
   <article class="card">
-    <span class="badge sev-medium">Angular • Independent Technical Demonstrations</span>
+    <p class="context">Angular, Independent Technical Demonstrations</p>
     <h3>RxJS Race Condition &amp; Reactive Forms</h3>
     <p class="muted">Interactive sandboxes and documented case studies covering switchMap request cancellation and cross-field/conditional FormGroup validation.</p>
     <div class="btn-row">
@@ -490,7 +480,6 @@ window.PORTFOLIO_DATA = {
       description: "About Kanan Gandhi — Build, Break, Verify workflow across Application Security, QA Automation, and Angular Development.",
       bodyHtml: `
 <section class="hero">
-  <span class="badge sev-low">Profile</span>
   <h1>About Kanan Gandhi</h1>
   <p class="muted">Web Application Security &amp; QA Consultant and Angular problem solver focused on eliminating vulnerabilities, business-logic flaws, and frontend defects.</p>
 </section>
@@ -532,7 +521,6 @@ window.PORTFOLIO_DATA = {
       description: "Contact Kanan Gandhi for Web Application Security Assessments, QA Automation, or Angular Bug Fixing.",
       bodyHtml: `
 <section class="hero">
-  <span class="badge sev-low">Contact</span>
   <h1>Start a Technical Conversation</h1>
   <p class="muted">Choose an engagement scope below or copy my direct email address.</p>
   <div class="btn-row">
@@ -544,17 +532,17 @@ window.PORTFOLIO_DATA = {
 
 <section class="grid-3">
   <article class="card">
-    <h3>01. Security Assessment</h3>
+    <h3>Security Assessment</h3>
     <p class="muted">Web application penetration testing, API authorization (BOLA/IDOR) reviews, and VAPT reporting.</p>
     <a class="btn" href="mailto:kanangandhi62@gmail.com?subject=Security%20Assessment%20Inquiry">Inquire: Security</a>
   </article>
   <article class="card">
-    <h3>02. QA Automation</h3>
+    <h3>QA Automation</h3>
     <p class="muted">Playwright &amp; TypeScript E2E automation, regression suites, and negative API testing.</p>
     <a class="btn" href="mailto:kanangandhi62@gmail.com?subject=QA%20Automation%20Inquiry">Inquire: QA</a>
   </article>
   <article class="card">
-    <h3>03. Angular Bug Fixing</h3>
+    <h3>Angular Bug Fixing</h3>
     <p class="muted">Debugging TypeScript errors, RxJS race conditions, NgRx state, Reactive Forms, and REST APIs.</p>
     <a class="btn" href="mailto:kanangandhi62@gmail.com?subject=Angular%20Bug%20Fixing%20Inquiry">Discuss an Angular Issue</a>
   </article>

@@ -2,342 +2,263 @@ export interface LinkItem {
   label: string;
   href: string;
   external?: boolean;
-  primary?: boolean;
   download?: string;
 }
 
-export interface ZoneCard {
-  index: string;
-  hudLabel: string;
+/** One pin in the lock: a discipline, told while the key passes underneath it. */
+export interface PinStep {
   id: string;
-  eyebrow: string;
   title: string;
-  subtitle: string;
-  accent: string;
-  accentName: 'emerald' | 'cyan' | 'blue' | 'amber' | 'sunrise';
-  highlights: string[];
+  summary: string;
+  points: string[];
   links: LinkItem[];
+  ground: string;
 }
 
-export interface VaultDoor {
-  code: string;
-  title: string;
-  subtitle: string;
-  accent: string;
-  capabilities: string[];
-  ctaLabel: string;
-  ctaHref: string;
-  external?: boolean;
-}
+export type ProjectVisual = 'gates' | 'clauses' | 'chain' | 'tag' | 'race' | 'forecast';
 
-export interface BentoProject {
+export interface Project {
   id: string;
-  badge: string;
   title: string;
+  context: string;
   description: string;
-  accent: string;
-  span: 'wide' | 'tall' | 'normal';
-  tags: string[];
+  visual: ProjectVisual;
+  visualLabel: string;
+  ground: string;
   links: LinkItem[];
 }
+
+export interface Finding {
+  slug: string;
+  /** Short name, used under the key where space is tight. */
+  short: string;
+  title: string;
+  severity: 'Critical' | 'High' | 'Medium' | 'Low';
+  /** null when the advisory is a CWE-only compliance finding with no CVSS score. */
+  score: number | null;
+  summary: string;
+}
+
+const REPORT = 'Kanan_Gandhi_Security_Assessment_Report_2026.pdf';
 
 export const SITE_CONTACT = {
   name: 'Kanan Gandhi',
-  role: 'Team Lead • AppSec Researcher • AI/MCP Builder',
-  headline: 'Secure Code. Scalable Systems.',
-  availability: 'Open for VAPT, AI/MCP & Angular Audits',
   email: 'kanangandhi62@gmail.com',
   github: 'https://github.com/kanangandhi93',
   linkedin: 'https://www.linkedin.com/in/kanan-gandhi-159449a2/',
   hackerone: 'https://hackerone.com/kanangandhi93',
-  siteUrl: 'https://kanangandhi93.github.io/portfolio/',
-  pdfReport: 'Kanan_Gandhi_Security_Assessment_Report_2026.pdf',
+  pdfReport: REPORT,
 };
 
-export const ZONES: ZoneCard[] = [
+export const GROUNDS = {
+  hero: '#c3c6ff',
+  turn: '#eceaff',
+} as const;
+
+export const PIN_STEPS: PinStep[] = [
   {
-    index: '04',
-    hudLabel: 'SOC',
-    id: 'zone-vault',
-    eyebrow: 'Floor 04, security operations',
-    title: 'Security & VAPT Vault',
-    subtitle: 'Offensive Web & API penetration testing, CVE discovery, and automated threat monitoring.',
-    accent: '#0b7a55',
-    accentName: 'emerald',
-    highlights: [
-      'Web & API Penetration Testing / VAPT (10+ sanitized advisories, up to CVSS 9.3)',
+    id: 'security-testing',
+    title: 'Security testing',
+    summary: 'Penetration tests for web apps, APIs and cloud storage, with CVSS-rated reports and fixes you can act on.',
+    points: [
+      '10 sanitized advisories published, up to CVSS 9.3',
       'GHSA-jr3p-8j9x-v449 in angular/angular-cli',
-      'HackerOne researcher (@kanangandhi93)',
-      'SecretHunter AI & automated cve_watcher.py pipeline',
+      'HackerOne researcher, @kanangandhi93',
+      'SecretHunter AI and an automated CVE watcher',
     ],
     links: [
-      { label: 'Audit Dashboard', href: 'security/index.html', primary: true },
-      { label: 'HackerOne', href: 'https://hackerone.com/kanangandhi93', external: true },
-      {
-        label: 'PDF Report',
-        href: 'Kanan_Gandhi_Security_Assessment_Report_2026.pdf',
-        download: 'Kanan_Gandhi_Security_Assessment_Report_2026.pdf',
-      },
+      { label: 'Browse the findings', href: 'security/index.html' },
+      { label: 'Download the report', href: REPORT, download: REPORT },
     ],
+    ground: '#ff9a85',
   },
   {
-    index: '03',
-    hudLabel: 'AI Hub',
-    id: 'zone-ai-core',
-    eyebrow: 'Floor 03, AI hub',
-    title: 'Agentic AI & MCP Neural Core',
-    subtitle: 'Zero-trust autonomous agents, cryptographic tool verification, and Model Context Protocol servers.',
-    accent: '#00748f',
-    accentName: 'cyan',
-    highlights: [
-      'VeriChain Agent — ECDSA P-256 signed tool execution',
-      'SentinelMCP — Codegeist 2026 security-first MCP server',
-      'ClauseGuard AI — Homingo Hack Days 2026 dark-pattern auditor',
-      'PromptPay Guard — PayPal AI Agent Hackathon 2026 payment firewall',
+    id: 'ai-agents',
+    title: 'AI agents',
+    summary: 'Agents and MCP servers that have to prove an action is allowed before they take it.',
+    points: [
+      'Zero-trust MCP server architecture',
+      'Tool calls signed and verified with ECDSA P-256',
+      'Prompt-injection defences with a human in the loop',
     ],
     links: [
-      { label: 'PromptPay Guard', href: 'https://github.com/kanangandhi93/promptpay-guard', external: true, primary: true },
-      { label: 'ClauseGuard Live', href: 'https://kanangandhi93.github.io/clauseguard-ai/', external: true },
+      { label: 'PromptPay Guard on GitHub', href: 'https://github.com/kanangandhi93/promptpay-guard', external: true },
+      { label: 'Try ClauseGuard', href: 'https://kanangandhi93.github.io/clauseguard-ai/', external: true },
     ],
+    ground: '#9ed3ff',
   },
   {
-    index: '02',
-    hudLabel: 'Dev',
-    id: 'zone-bridge',
-    eyebrow: 'Floor 02, dev war room',
-    title: 'Full-Stack & DevOps Engineering',
-    subtitle: 'Resilient frontend architecture, API engineering, CI/CD pipelines, and shift-left QA discipline.',
-    accent: '#3457d5',
-    accentName: 'blue',
-    highlights: [
-      'Angular, .NET, PostgreSQL & Azure DevOps delivery',
-      'Interactive RxJS race-condition & Reactive Forms sandboxes',
-      'Manual QA/QC & Playwright automated regression suites',
+    id: 'angular-dotnet',
+    title: 'Angular and .NET',
+    summary: 'Production debugging, front-end architecture and delivery pipelines that keep releases boring.',
+    points: [
+      'Angular, TypeScript, RxJS and NgRx fixes',
+      '.NET Web APIs and PostgreSQL tuning',
+      'Azure DevOps build and release pipelines',
+      'Reactive Forms and performance audits',
     ],
     links: [
-      { label: 'RxJS Demo', href: 'angular/demos/rxjs-race-condition.html', primary: true },
-      { label: 'Forms Demo', href: 'angular/demos/reactive-forms-validation.html' },
-      { label: 'QA Services', href: 'qa/index.html' },
+      { label: 'See Angular services', href: 'angular/index.html' },
+      { label: 'Play with the RxJS demo', href: 'angular/demos/rxjs-race-condition.html' },
     ],
+    ground: '#ffb8dc',
   },
   {
-    index: '01',
-    hudLabel: 'Quant',
-    id: 'zone-quant',
-    eyebrow: 'Floor 01, analytics',
-    title: 'FinTech & Quant Deck',
-    subtitle: 'Automated daily ML forecasting pipelines engineered for low-cost serverless execution.',
-    accent: '#9a5b00',
-    accentName: 'amber',
-    highlights: [
-      'Daily AI/ML Stock Price Forecaster',
-      'Serverless orchestration with Cloudflare Workers & GitHub Actions',
-      'High-speed feature engineering using LightGBM & Polars',
+    id: 'test-automation',
+    title: 'Test automation',
+    summary: 'Playwright suites that pass for the right reasons, plus the negative tests most teams skip.',
+    points: [
+      'End-to-end suites in Playwright and TypeScript',
+      'Negative API and schema contract testing',
+      'Manual exploratory QA',
+      'CI quality gates and flaky-test clean-up',
     ],
-    links: [
-      { label: 'Explore GitHub', href: 'https://github.com/kanangandhi93', external: true, primary: true },
-    ],
+    links: [{ label: 'See QA services', href: 'qa/index.html' }],
+    ground: '#a5e3bd',
   },
   {
-    index: 'LOCK',
-    hudLabel: 'Secured',
-    id: 'zone-finale',
-    eyebrow: 'Security lock engaged',
-    title: 'Ready to build & secure your next system.',
-    subtitle: 'Available globally for VAPT engagements, AI/MCP architecture, QA automation, and Angular/.NET consulting.',
-    accent: '#00748f',
-    accentName: 'sunrise',
-    highlights: [
-      '10+ verified security advisories across API, Cloud, PKI & Auth',
-      'End-to-end engineering: Build → Break → Verify',
-      'Direct contact: kanangandhi62@gmail.com',
+    id: 'forecasting',
+    title: 'Forecasting',
+    summary: 'A machine-learning pipeline that forecasts stock prices every day and costs very little to run.',
+    points: [
+      'Feature engineering in Polars, models in LightGBM',
+      'Scheduled with Cloudflare Workers and GitHub Actions',
     ],
-    links: [
-      { label: 'Start a Conversation', href: 'mailto:kanangandhi62@gmail.com?subject=Portfolio%20Inquiry', primary: true },
-      { label: 'View Vault Doors', href: '#vault-doors' },
-      { label: 'LinkedIn', href: 'https://www.linkedin.com/in/kanan-gandhi-159449a2/', external: true },
-    ],
+    links: [{ label: 'See the code on GitHub', href: 'https://github.com/kanangandhi93', external: true }],
+    ground: '#ffd566',
   },
 ];
 
-export const VAULT_DOORS: VaultDoor[] = [
-  {
-    code: '04',
-    title: 'VAPT & Security Audit',
-    subtitle: 'Offensive Web, API & Cloud penetration testing with CVSS-rated remediation reports.',
-    accent: '#0b7a55',
-    capabilities: [
-      'OWASP Top 10 & API Security (BOLA/IDOR)',
-      'OAuth2, JWT & Session Integrity Audits',
-      'Cloud Storage, CORS & WAF Bypass Reviews',
-      'Automated SecretHunter & CVE Triage',
-    ],
-    ctaLabel: 'Request Audit',
-    ctaHref: 'security/index.html',
-  },
-  {
-    code: '03',
-    title: 'AI & MCP Agents',
-    subtitle: 'Guardrailed autonomous agents, cryptographic tool signing, and MCP integrations.',
-    accent: '#00748f',
-    capabilities: [
-      'Zero-Trust MCP Server Architecture',
-      'Prompt-Injection Defenses & SSE HITL',
-      'ECDSA P-256 Action Verification',
-      'LightGBM / Polars Serverless Pipelines',
-    ],
-    ctaLabel: 'Explore Builds',
-    ctaHref: 'https://github.com/kanangandhi93',
-    external: true,
-  },
-  {
-    code: '02',
-    title: 'Angular / .NET / DevOps',
-    subtitle: 'Production debugging, scalable architecture, and automated delivery pipelines.',
-    accent: '#3457d5',
-    capabilities: [
-      'Angular, TypeScript, RxJS & NgRx Fixes',
-      '.NET Web APIs & PostgreSQL Tuning',
-      'Azure DevOps CI/CD Pipelines',
-      'Reactive Forms & Performance Audits',
-    ],
-    ctaLabel: 'Hire / Collaborate',
-    ctaHref: 'angular/index.html',
-  },
-  {
-    code: '01',
-    title: 'QA & Test Automation',
-    subtitle: 'Deterministic E2E suites, regression shields, and negative business-logic verification.',
-    accent: '#9a5b00',
-    capabilities: [
-      'Playwright & TypeScript E2E Suites',
-      'Negative API & Schema Contract Testing',
-      'Manual Exploratory QA/QC Workflows',
-      'CI/CD Quality Gates & Flake Elimination',
-    ],
-    ctaLabel: 'View Methodology',
-    ctaHref: 'qa/index.html',
-  },
-];
-
-export const BENTO_PROJECTS: BentoProject[] = [
+export const PROJECTS: Project[] = [
   {
     id: 'promptpay-guard',
-    badge: 'PayPal AI Agent Hackathon 2026',
     title: 'PromptPay Guard',
+    context: 'PayPal AI Agent Hackathon 2026',
     description:
-      'Two-Tier Zero-Trust Security Firewall for autonomous AI payments. Blocks ~38% of malicious payloads via <0.5ms heuristics, backed by Gemini 1.5 semantic reconciliation, 3-zone SSE triaging, and 60 automated test suites.',
-    accent: '#00748f',
-    span: 'wide',
-    tags: ['AI Security', 'SSE', 'Gemini 1.5', '60 Test Suites'],
+      'A firewall for payments made by AI agents. Fast rules stop about 38% of malicious payloads, Gemini 1.5 checks what the rest really mean, and anything unclear waits for a person. Backed by 60 automated test suites.',
+    visual: 'gates',
+    visualLabel: 'One hundred malicious payloads arrive. Thirty-eight are stopped by the first gate and the rest move on to the second.',
+    ground: '#9ed3ff',
     links: [
-      { label: 'Video Demo', href: 'https://youtu.be/2_1kc6dqQbE', external: true, primary: true },
+      { label: 'Watch the demo', href: 'https://youtu.be/2_1kc6dqQbE', external: true },
       { label: 'Devpost', href: 'https://devpost.com/software/promptpay-guard', external: true },
       { label: 'GitHub', href: 'https://github.com/kanangandhi93/promptpay-guard', external: true },
     ],
   },
   {
     id: 'clauseguard-ai',
-    badge: 'Homingo Hack Days 2026',
     title: 'ClauseGuard AI',
+    context: 'Homingo Hack Days 2026',
     description:
-      'Dark-Pattern & Subscription Assassin. Autonomous auditing agent that crawls hidden /terms, /refund, and /cancellation pages via Olostep, scores risk 0–100 with Gemini 2.5 Flash (XML-fenced prompt-injection defense), and drafts one-click cancellation emails.',
-    accent: '#0b7a55',
-    span: 'wide',
-    tags: ['n8n Cloud', 'Olostep API', 'Gemini 2.5 Flash', 'Prompt Defense'],
+      'Finds the terms, refund and cancellation pages a subscription would rather you missed, scores the risk from 0 to 100 with Gemini 2.5 Flash, and drafts the cancellation email for you.',
+    visual: 'clauses',
+    visualLabel: 'Three policy pages are scanned and the risky clauses in each are highlighted.',
+    ground: '#ffd566',
     links: [
-      { label: 'Live Demo', href: 'https://kanangandhi93.github.io/clauseguard-ai/', external: true, primary: true },
-      { label: 'GitHub Repo', href: 'https://github.com/kanangandhi93/clauseguard-ai', external: true },
-      { label: 'Video Demo', href: 'https://youtu.be/8vtmiZuTv-A', external: true },
-    ],
-  },
-  {
-    id: 'vapt-portfolio',
-    badge: 'Critical • CVSS 9.3 / 9.1 / 8.5',
-    title: 'Web & API Security Assessment Portfolio',
-    description:
-      '10 sanitized, reproducible vulnerability advisories across PKI Trust Chain exposure (CVSS 9.3), Cloud Storage IDOR + CORS (CVSS 9.1), BOLA (CVSS 8.5), OAuth2 secrets, GraphQL open registration, WAF bypass, and Session Integrity.',
-    accent: '#b4232a',
-    span: 'normal',
-    tags: ['VAPT', 'OWASP API', 'Burp Suite', 'PDF Report'],
-    links: [
-      { label: 'Audit Dashboard', href: 'security/index.html', primary: true },
-      {
-        label: 'Download PDF',
-        href: 'Kanan_Gandhi_Security_Assessment_Report_2026.pdf',
-        download: 'Kanan_Gandhi_Security_Assessment_Report_2026.pdf',
-      },
-    ],
-  },
-  {
-    id: 'ghsa-advisory',
-    badge: 'Open-Source Disclosure',
-    title: 'GHSA-jr3p-8j9x-v449 • angular/angular-cli',
-    description:
-      'Security research & coordinated disclosure in angular/angular-cli alongside HackerOne vulnerability hunting (@kanangandhi93), SecretHunter AI, and automated cve_watcher.py intelligence.',
-    accent: '#0b7a55',
-    span: 'normal',
-    tags: ['GHSA', 'HackerOne', 'SecretHunter AI', 'cve_watcher.py'],
-    links: [
-      { label: 'HackerOne', href: 'https://hackerone.com/kanangandhi93', external: true, primary: true },
-      { label: 'PKI Advisory', href: 'cases/pki-infrastructure-exposure.html' },
-      { label: 'BOLA Case', href: 'cases/broken-access-control.html' },
+      { label: 'Open the live demo', href: 'https://kanangandhi93.github.io/clauseguard-ai/', external: true },
+      { label: 'GitHub', href: 'https://github.com/kanangandhi93/clauseguard-ai', external: true },
+      { label: 'Watch the demo', href: 'https://youtu.be/8vtmiZuTv-A', external: true },
     ],
   },
   {
     id: 'verichain-sentinel',
-    badge: 'Agentic AI & MCP',
-    title: 'VeriChain Agent & SentinelMCP',
+    title: 'VeriChain and SentinelMCP',
+    context: 'SentinelMCP was built for Codegeist 2026',
     description:
-      'Cryptographically signed agentic workflows using ECDSA P-256 verification (VeriChain Agent) and security-hardened Model Context Protocol tooling built for Codegeist 2026 (SentinelMCP).',
-    accent: '#00748f',
-    span: 'normal',
-    tags: ['MCP', 'ECDSA P-256', 'Codegeist 2026', 'Zero-Trust'],
-    links: [
-      { label: 'GitHub Profile', href: 'https://github.com/kanangandhi93', external: true, primary: true },
-    ],
+      'VeriChain Agent signs every tool call with ECDSA P-256, so nothing runs unless the signature checks out. SentinelMCP applies the same suspicion to a Model Context Protocol server.',
+    visual: 'chain',
+    visualLabel: 'Four links join into a chain: ask, sign, verify, run.',
+    ground: '#ffb8dc',
+    links: [{ label: 'GitHub profile', href: 'https://github.com/kanangandhi93', external: true }],
+  },
+  {
+    id: 'ghsa-advisory',
+    title: 'Angular CLI advisory',
+    context: 'Open-source disclosure',
+    description:
+      'Security research and coordinated disclosure in angular/angular-cli, alongside bug hunting on HackerOne and an automated pipeline that watches for new CVEs.',
+    visual: 'tag',
+    visualLabel: 'A key tag stamped GHSA-jr3p-8j9x-v449.',
+    ground: '#ff9a85',
+    links: [{ label: 'HackerOne profile', href: 'https://hackerone.com/kanangandhi93', external: true }],
   },
   {
     id: 'angular-demos',
-    badge: 'Angular • Interactive Sandboxes',
-    title: 'RxJS Race Condition & Reactive Forms',
+    title: 'Two Angular sandboxes',
+    context: 'Interactive demos, no sign-up',
     description:
-      'Live technical sandboxes comparing switchMap cancellation vs mergeMap race conditions, plus cross-field FormGroup validation and regression-safe negative QA cases.',
-    accent: '#3457d5',
-    span: 'normal',
-    tags: ['Angular', 'RxJS', 'Reactive Forms', 'Playwright'],
+      'Type fast and watch switchMap cancel a stale request that mergeMap would have let through. Then try to get past a Reactive Forms validator that checks fields against each other.',
+    visual: 'race',
+    visualLabel: 'A slow first request is cancelled as soon as a second one starts, so only the newest answer is shown.',
+    ground: '#a5e3bd',
     links: [
-      { label: 'RxJS Simulator', href: 'angular/demos/rxjs-race-condition.html', primary: true },
-      { label: 'Forms Sandbox', href: 'angular/demos/reactive-forms-validation.html' },
+      { label: 'RxJS race demo', href: 'angular/demos/rxjs-race-condition.html' },
+      { label: 'Forms demo', href: 'angular/demos/reactive-forms-validation.html' },
     ],
   },
   {
     id: 'quant-forecaster',
-    badge: 'FinTech & Quant ML',
-    title: 'Daily AI/ML Stock Price Forecaster',
+    title: 'Daily price forecaster',
+    context: 'Machine learning on a tiny budget',
     description:
-      'Automated serverless forecasting pipeline powered by Cloudflare Workers, GitHub Actions, LightGBM, and Polars for fast daily feature engineering and inference.',
-    accent: '#9a5b00',
-    span: 'normal',
-    tags: ['LightGBM', 'Polars', 'Cloudflare Workers', 'GitHub Actions'],
-    links: [
-      { label: 'GitHub', href: 'https://github.com/kanangandhi93', external: true, primary: true },
-    ],
+      'A serverless pipeline that wakes up once a day, builds its features in Polars, forecasts with LightGBM and goes back to sleep.',
+    visual: 'forecast',
+    visualLabel: 'An illustrative price line that continues into a dashed forecast. Not real market data.',
+    ground: '#c3c6ff',
+    links: [{ label: 'GitHub profile', href: 'https://github.com/kanangandhi93', external: true }],
+  },
+];
+
+/** Ordered by severity, which is also the order the cuts run along the key. */
+export const FINDINGS: Finding[] = [
+  {
+    slug: 'pki-infrastructure-exposure', short: 'PKI trust chain', severity: 'Critical', score: 9.3,
+    title: 'Public exposure of an internal PKI trust chain',
+    summary: 'A public key endpoint leaked internal certificate authority addresses. The root CA, sub CA and revocation list could all be downloaded by anyone.',
   },
   {
-    id: 'top-cases',
-    badge: 'Deep-Dive Advisories',
-    title: 'Featured Security Case Studies',
-    description:
-      'Direct links to key sanitized vulnerability writeups covering cloud exfiltration, OAuth2 client secrets, session hijacking, and WAF bypass techniques.',
-    accent: '#b4232a',
-    span: 'normal',
-    tags: ['IDOR + CORS', 'OAuth2', 'Session Replay', 'WAF Bypass'],
-    links: [
-      { label: 'Cloud IDOR', href: 'cases/cloud-storage-exfiltration.html' },
-      { label: 'OAuth2 Secrets', href: 'cases/oauth-secrets.html' },
-      { label: 'Session Replay', href: 'cases/session-integrity.html' },
-      { label: 'WAF Bypass', href: 'cases/waf-bypass-origin-disclosure.html' },
-    ],
+    slug: 'cloud-storage-exfiltration', short: 'File storage API', severity: 'Critical', score: 9.1,
+    title: 'Complete data exposure in a file storage API',
+    summary: 'Files were served without a login and to any origin, so identity documents could be pulled from another website with no interaction at all.',
+  },
+  {
+    slug: 'broken-access-control', short: 'Supplier insights', severity: 'High', score: 8.5,
+    title: 'Broken access control in a supplier insights API',
+    summary: 'The server trusted a Supplier-Id header sent by the client, so any supplier could read a competitor’s sales figures.',
+  },
+  {
+    slug: 'oauth-secrets', short: 'OAuth secret leak', severity: 'High', score: 8.2,
+    title: 'OAuth2 client credentials hardcoded in a web app',
+    summary: 'The compiled React bundle shipped a production client secret along with the addresses of the single sign-on gateway.',
+  },
+  {
+    slug: 'session-integrity', short: 'Session replay', severity: 'High', score: 8.0,
+    title: 'Session replay and account switching',
+    summary: 'Swapping one cookie made the server switch the browser to another person’s account.',
+  },
+  {
+    slug: 'graphql-open-registration', short: 'Open GraphQL sign-up', severity: 'High', score: 7.5,
+    title: 'Open GraphQL registration on a production CMS',
+    summary: 'A public mutation created confirmed accounts and handed back valid production tokens.',
+  },
+  {
+    slug: 'waf-bypass-origin-disclosure', short: 'WAF bypass', severity: 'High', score: 7.5,
+    title: 'Firewall bypass through a leaked origin address',
+    summary: 'CDN headers gave away the backend IP, which meant the web application firewall could simply be walked around.',
+  },
+  {
+    slug: 'plaintext-login-siteminder-exposure', short: 'Cleartext login', severity: 'Medium', score: 6.5,
+    title: 'Login credentials sent in clear text',
+    summary: 'A secure login page posted its form to a hardcoded http:// address, so credentials crossed the network unencrypted.',
+  },
+  {
+    slug: 'outdated-framework-known-cves', short: 'Retired framework', severity: 'Low', score: 5.3,
+    title: 'Retired Apache Cocoon framework with known CVEs',
+    summary: 'Facility portals still ran a framework long past end of life, with uneven firewall rules across the cluster.',
+  },
+  {
+    slug: 'terms-acceptance-validation', short: 'Terms not enforced', severity: 'Low', score: null,
+    title: 'Terms acceptance never checked on the server',
+    summary: 'Sending “false” for terms acceptance still created the account and issued a token, leaving no proof of consent.',
   },
 ];

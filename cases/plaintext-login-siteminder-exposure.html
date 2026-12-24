@@ -19,22 +19,14 @@
 </head>
 <body class="bg-[#070a12] text-slate-300 font-sans antialiased selection:bg-emerald-500/30 selection:text-emerald-300 min-h-screen">
 
-  <!-- Sticky Header -->
-  <header class="sticky top-0 z-40 bg-[#070a12]/90 backdrop-blur-md border-b border-[#1f293d]">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <a href="../" class="inline-flex items-center gap-2 text-xs font-mono text-emerald-400 hover:text-emerald-300 transition-colors">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
-        <span>Back to Portfolio Home</span>
-      </a>
-      <div class="flex items-center space-x-3 text-xs font-mono">
-        <span class="text-slate-400">Auditor:</span>
-        <span class="text-white font-bold">Kanan Gandhi</span>
-      </div>
-    </div>
+  <header class="site-header">
+    <a class="brand" href="../">Kanan Gandhi</a>
+    <nav class="primary-nav case-nav" aria-label="Main"><a href="../security/">All findings</a></nav>
   </header>
 
   <!-- Advisory Content Container -->
   <main class="max-w-4xl mx-auto px-4 sm:px-6 py-10">
+    <div class="case-hero" data-sev="medium">
 
     <!-- Metadata Pill Bar -->
     <div class="flex flex-wrap items-center gap-2.5 mb-4">
@@ -64,12 +56,12 @@
         <span class="text-amber-400 ml-1">VRT: Broken Authentication &gt; Weak Login Function &gt; Over HTTP</span>
       </div>
     </div>
+    </div>
 
     <!-- Section 1: Executive Overview -->
     <section class="mb-8 bg-[#0f1423] rounded-2xl border border-[#1f293d] p-6">
       <h2 class="text-lg font-bold text-white mb-3 flex items-center gap-2">
-        <span class="text-emerald-400 font-mono">//</span> 1. Executive Summary
-      </h2>
+        Executive Summary</h2>
       <p class="text-sm text-slate-300 leading-relaxed mb-4">
         During an authentication security assessment of customer-facing single sign-on (SSO) portals, a transport security flaw was identified on the primary enterprise login interface. While the initial webpage was served securely over HTTPS, the underlying HTML form was hardcoded with an unencrypted <code class="text-red-400">http://</code> form action targeting the CA SiteMinder authentication handler.
       </p>
@@ -81,8 +73,7 @@
     <!-- Section 2: Technical Flaw & DOM Evidence -->
     <section class="mb-8 bg-[#0f1423] rounded-2xl border border-[#1f293d] p-6">
       <h2 class="text-lg font-bold text-white mb-3 flex items-center gap-2">
-        <span class="text-emerald-400 font-mono">//</span> 2. Vulnerable Form Action & Code Evidence
-      </h2>
+        Vulnerable Form Action & Code Evidence</h2>
       <p class="text-sm text-slate-300 mb-3">
         Direct source inspection of the authentication page at <code class="text-slate-200">/signon/portal/login.fcc</code> confirmed the insecure form configuration:
       </p>
@@ -117,8 +108,7 @@ Location: https://www.[redacted-telecom].com.au/siteminderagent/portal/login.fcc
     <!-- Section 3: Additional SSO Reconnaissance & QA Weaknesses -->
     <section class="mb-8 bg-[#0f1423] rounded-2xl border border-[#1f293d] p-6">
       <h2 class="text-lg font-bold text-white mb-3 flex items-center gap-2">
-        <span class="text-emerald-400 font-mono">//</span> 3. Additional SSO Reconnaissance & Logic Weaknesses
-      </h2>
+        Additional SSO Reconnaissance & Logic Weaknesses</h2>
 
       <div class="space-y-4">
         <div class="bg-[#070a12] p-4 rounded-xl border border-[#1f293d]">
@@ -152,8 +142,7 @@ Location: https://www.[redacted-telecom].com.au/siteminderagent/portal/login.fcc
     <!-- Section 4: Threat & Risk Impact -->
     <section class="mb-8 bg-[#0f1423] rounded-2xl border border-[#1f293d] p-6">
       <h2 class="text-lg font-bold text-white mb-3 flex items-center gap-2">
-        <span class="text-emerald-400 font-mono">//</span> 4. Threat & Business Impact
-      </h2>
+        Threat & Business Impact</h2>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div class="p-3 bg-[#070a12] rounded-xl border border-[#1f293d]">
           <div class="text-xs font-mono text-red-400 font-bold mb-1">Credential Sniffing (MITM)</div>
@@ -173,8 +162,7 @@ Location: https://www.[redacted-telecom].com.au/siteminderagent/portal/login.fcc
     <!-- Section 5: Remediation Recommendations -->
     <section class="mb-10 bg-[#0f1423] rounded-2xl border border-[#1f293d] p-6">
       <h2 class="text-lg font-bold text-white mb-3 flex items-center gap-2">
-        <span class="text-emerald-400 font-mono">//</span> 5. Security Remediation Plan
-      </h2>
+        Security Remediation Plan</h2>
       <ul class="space-y-3 text-sm text-slate-300">
         <li class="flex items-start gap-2.5">
           <span class="text-emerald-400 font-bold">1.</span>

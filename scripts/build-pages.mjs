@@ -22,7 +22,7 @@ function cleanRoute(p) {
 function renderFindingsStatic(prefix) {
   return (FINDINGS || []).map(f => {
     const sevClass = `sev-${(f.sev || 'low').toLowerCase()}`;
-    return `<article class="card"><div class="card-head"><span class="badge ${sevClass}">${esc(f.sev)}</span><span class="muted">${esc(f.id)} • ${esc(f.owasp)}</span></div><h3>${esc(f.title)}</h3><p class="muted">${esc(f.summary)}</p><div class="btn-row"><a class="btn primary" href="${prefix}${esc(f.caseUrl)}">Read Full Case Study</a></div></article>`;
+    return `<article class="card"><div class="card-head"><span class="badge ${sevClass}">${esc(f.sev)}</span><span class="muted">${esc(f.owasp)}</span></div><h3>${esc(f.title)}</h3><p class="muted">${esc(f.summary)}</p><div class="btn-row"><a class="btn primary" href="${prefix}${esc(f.caseUrl)}">Read Full Case Study</a></div></article>`;
   }).join('\n    ');
 }
 
@@ -61,28 +61,19 @@ function renderSchema(page, canonical) {
 }
 
 function renderNav(prefix, route) {
-  const link = (p, label) => `<a href="${prefix}${cleanRoute(p)}"${route === p ? ' aria-current="page" class="active"' : ''}>${label}</a>`;
+  const link = (p, label) => `<a href="${prefix}${cleanRoute(p)}"${route === p ? ' aria-current="page"' : ''}>${label}</a>`;
   return `
   <header class="site-header">
-    <div class="container nav-wrap">
-      <a class="brand" href="${prefix}">Kanan Gandhi<span class="dot">.</span></a>
-      <span class="status-pill"><span class="pulse"></span>${esc(SITE.availability)}</span>
-      <button id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle Menu">☰</button>
-      <nav id="primary-nav" class="primary-nav">
-        ${link('index.html', 'Home')}
-        <div class="dropdown">
-          <button id="services-btn" class="drop-btn" aria-expanded="false" aria-haspopup="true">Services ▾</button>
-          <div id="services-menu" class="drop-menu" role="menu">
-            ${link('security/index.html', 'Web Security & VAPT')}
-            ${link('qa/index.html', 'QA Automation')}
-            ${link('angular/index.html', 'Angular Bug Fixing')}
-          </div>
-        </div>
-        ${link('projects/index.html', 'Projects')}
-        ${link('about/index.html', 'About')}
-        ${link('contact/index.html', 'Contact')}
-      </nav>
-    </div>
+    <a class="brand" href="${prefix}">Kanan Gandhi</a>
+    <button id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    <nav id="primary-nav" class="primary-nav" aria-label="Main">
+      ${link('security/index.html', 'Security')}
+      ${link('qa/index.html', 'QA')}
+      ${link('angular/index.html', 'Angular')}
+      ${link('projects/index.html', 'Projects')}
+      ${link('about/index.html', 'About')}
+      ${link('contact/index.html', 'Contact')}
+    </nav>
   </header>`;
 }
 
@@ -159,7 +150,7 @@ const extraRoutes = [
 const allSitemapRoutes = [...generatedRoutes, ...extraRoutes];
 
 fs.writeFileSync('.nojekyll', '', 'utf8');
-fs.writeFileSync('404.html', `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="${CSP}"><meta name="referrer" content="strict-origin-when-cross-origin"><title>404 — Page Not Found</title><link rel="stylesheet" href="/portfolio/assets/css/theme.css"></head><body class="center-404"><main class="card"><h1>404</h1><p>Requested route does not exist.</p><a class="btn primary" href="/portfolio/">Back to Portfolio</a></main></body></html>`, 'utf8');
+fs.writeFileSync('404.html', `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="${CSP}"><meta name="referrer" content="strict-origin-when-cross-origin"><title>Page not found | Kanan Gandhi</title><link rel="stylesheet" href="/portfolio/assets/css/theme.css"></head><body class="center-404"><main class="card"><h1>No key fits this door</h1><p>That page doesn’t exist, or it has moved.</p><a class="btn primary" href="/portfolio/">Go to the home page</a></main></body></html>`, 'utf8');
 fs.writeFileSync('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${BASE_URL}/sitemap.xml\n`, 'utf8');
 fs.writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${allSitemapRoutes.map(r => `  <url><loc>${BASE_URL}/${cleanRoute(r)}</loc></url>`).join('\n')}\n</urlset>\n`, 'utf8');
 

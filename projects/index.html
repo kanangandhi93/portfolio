@@ -22,36 +22,26 @@
 <body data-page="projects" data-prefix="../">
   
   <header class="site-header">
-    <div class="container nav-wrap">
-      <a class="brand" href="../">Kanan Gandhi<span class="dot">.</span></a>
-      <span class="status-pill"><span class="pulse"></span>Open for VAPT &amp; Angular Audits</span>
-      <button id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle Menu">☰</button>
-      <nav id="primary-nav" class="primary-nav">
-        <a href="../">Home</a>
-        <div class="dropdown">
-          <button id="services-btn" class="drop-btn" aria-expanded="false" aria-haspopup="true">Services ▾</button>
-          <div id="services-menu" class="drop-menu" role="menu">
-            <a href="../security/">Web Security & VAPT</a>
-            <a href="../qa/">QA Automation</a>
-            <a href="../angular/">Angular Bug Fixing</a>
-          </div>
-        </div>
-        <a href="../projects/" aria-current="page" class="active">Projects</a>
-        <a href="../about/">About</a>
-        <a href="../contact/">Contact</a>
-      </nav>
-    </div>
+    <a class="brand" href="../">Kanan Gandhi</a>
+    <button id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    <nav id="primary-nav" class="primary-nav" aria-label="Main">
+      <a href="../security/">Security</a>
+      <a href="../qa/">QA</a>
+      <a href="../angular/">Angular</a>
+      <a href="../projects/" aria-current="page">Projects</a>
+      <a href="../about/">About</a>
+      <a href="../contact/">Contact</a>
+    </nav>
   </header>
   <main id="main-content" class="container page-main">
 <section class="hero">
-  <span class="badge sev-low">Unified Project Index</span>
   <h1>Projects, Audits &amp; Demonstrations</h1>
   <p class="muted">Verified projects, sanitized security assessments, and independent technical demonstrations organized by discipline.</p>
 </section>
 
 <section class="grid-2">
   <article class="card">
-    <span class="badge sev-low">Security • PayPal AI Agent Hackathon 2026</span>
+    <p class="context">Security, PayPal AI Agent Hackathon 2026</p>
     <h3>PromptPay Guard</h3>
     <p class="muted">Two-Tier Zero-Trust Security Firewall for Autonomous AI Payments with &lt;0.5ms heuristic blocking, Gemini 1.5 intent reconciliation, SSE HITL triaging, and 60 automated test suites.</p>
     <div class="btn-row">
@@ -62,7 +52,7 @@
   </article>
 
   <article class="card">
-    <span class="badge sev-high">AI Security • Homingo Hack Days 2026</span>
+    <p class="context">AI Security, Homingo Hack Days 2026</p>
     <h3>ClauseGuard AI — Dark-Pattern &amp; Subscription Assassin</h3>
     <p class="muted">Autonomous consumer-protection and security auditing agent using n8n Cloud, Olostep API, and Gemini 2.5 Flash (XML-fenced prompt-injection defense) to score dark patterns (0–100) and generate cancellation emails.</p>
     <div class="btn-row">
@@ -73,7 +63,7 @@
   </article>
 
   <article class="card">
-    <span class="badge sev-critical">VAPT Portfolio • 10 Findings</span>
+    <p class="context">VAPT Portfolio, 10 Findings</p>
     <h3>Web &amp; API Security Assessment Portfolio</h3>
     <p class="muted">Interactive audit dashboard and 10 sanitized vulnerability case studies across API/BOLA, Cloud/CORS, PKI, OAuth2, WAF Bypass, and Session Integrity.</p>
     <div class="btn-row">
@@ -83,7 +73,7 @@
   </article>
 
   <article class="card">
-    <span class="badge sev-medium">Angular • Independent Technical Demonstrations</span>
+    <p class="context">Angular, Independent Technical Demonstrations</p>
     <h3>RxJS Race Condition &amp; Reactive Forms</h3>
     <p class="muted">Interactive sandboxes and documented case studies covering switchMap request cancellation and cross-field/conditional FormGroup validation.</p>
     <div class="btn-row">
@@ -95,7 +85,7 @@
   
   <footer class="site-footer">
     <div class="container footer-grid">
-      <div><strong>Kanan Gandhi</strong><p class="muted">Web Application Security &amp; VAPT • QA Automation • Angular Bug Fixing</p></div>
+      <div><strong>Kanan Gandhi</strong><p class="muted">Security testing, QA automation and Angular bug fixing</p></div>
       <div class="footer-links">
         <a href="../security/">Security</a>
         <a href="../qa/">QA</a>

@@ -1,31 +1,27 @@
-@font-face { font-family: 'Archivo Black'; src: url('../assets/fonts/archivo-black.ttf') format('truetype'); font-display: swap; }
-@font-face { font-family: 'Source Sans 3'; src: url('../assets/fonts/source-sans-3.ttf') format('truetype'); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: 'Anybody'; src: url('../assets/fonts/anybody.woff') format('woff'); font-weight: 100 900; font-stretch: 50% 150%; font-display: swap; }
+@font-face { font-family: 'Hanken Grotesk'; src: url('../assets/fonts/hanken-grotesk.woff') format('woff'); font-weight: 100 900; font-display: swap; }
 :root {
   color-scheme: light;
-  --paper: #e8edf0;
-  --card: #ffffff;
-  --ink: #14213d;
-  --ink-soft: #46546f;
-  --line: #c3ccd6;
-  --blue: #1f45d6;
-  --font-display: 'Archivo Black', 'Arial Black', sans-serif;
-  --font-sans: 'Source Sans 3', 'Segoe UI', Roboto, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --ink: #1b1440;
+  --paper: #eceaff;
+  --lilac: #c3c6ff;
+  --brass: #e9b949;
+  --gutter: clamp(1.25rem, 5vw, 5.5rem);
+  --display: 'Anybody', 'Arial Black', sans-serif;
+  --body: 'Hanken Grotesk', 'Segoe UI', Roboto, sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; background: var(--paper); color: var(--ink); font-family: var(--font-sans); font-size: 17px; -webkit-font-smoothing: antialiased; }
-body { margin: 0; background: var(--paper); overflow-x: hidden; line-height: 1.55; }
-h1, h2, h3 { font-family: var(--font-display); font-weight: 400; text-wrap: balance; }
-a { color: inherit; text-decoration: none; }
-button { font-family: inherit; }
-:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
-.mono { font-family: var(--font-sans); font-variant-numeric: tabular-nums; }
-.glass-panel { background: var(--card); border: 2px solid var(--ink); border-radius: 4px; }
-.pill-btn { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.6rem; padding: 0.45rem 1.1rem; border: 2px solid var(--ink); border-radius: 4px; background: var(--card); color: var(--ink); font-size: 0.95rem; font-weight: 700; cursor: pointer; transition: background 0.15s ease, color 0.15s ease; }
-.pill-btn:hover { background: var(--ink); color: #fff; }
-.pill-btn.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
-.pill-btn.primary:hover { background: var(--ink); border-color: var(--ink); }
-.container-wide { width: min(1240px, 100% - 2.5rem); margin: 0 auto; }
-@media (max-width: 767px) { .container-wide { width: min(100% - 1.5rem, 680px); } }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
+html { background: var(--lilac); color: var(--ink); font-family: var(--body); font-size: 17px; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; }
+body { margin: 0; line-height: 1.5; overflow-x: clip; }
+h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -0.015em; text-wrap: balance; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+::selection { background: var(--ink); color: #fff; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+
+.btn { display: inline-flex; align-items: center; min-height: 3rem; padding: 0.5rem 1.4rem; border: 2px solid var(--ink); border-radius: 99px; background: var(--ink); color: #fff; font-weight: 700; text-decoration: none; cursor: pointer; transition: background-color 0.15s, color 0.15s; }
+.btn:hover { background: transparent; color: var(--ink); }
+.btn.quiet { min-height: 2.75rem; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.btn.quiet:hover { text-decoration-thickness: 5px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }

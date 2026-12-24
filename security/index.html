@@ -22,29 +22,19 @@
 <body data-page="security" data-prefix="../">
   
   <header class="site-header">
-    <div class="container nav-wrap">
-      <a class="brand" href="../">Kanan Gandhi<span class="dot">.</span></a>
-      <span class="status-pill"><span class="pulse"></span>Open for VAPT &amp; Angular Audits</span>
-      <button id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle Menu">☰</button>
-      <nav id="primary-nav" class="primary-nav">
-        <a href="../">Home</a>
-        <div class="dropdown">
-          <button id="services-btn" class="drop-btn" aria-expanded="false" aria-haspopup="true">Services ▾</button>
-          <div id="services-menu" class="drop-menu" role="menu">
-            <a href="../security/" aria-current="page" class="active">Web Security & VAPT</a>
-            <a href="../qa/">QA Automation</a>
-            <a href="../angular/">Angular Bug Fixing</a>
-          </div>
-        </div>
-        <a href="../projects/">Projects</a>
-        <a href="../about/">About</a>
-        <a href="../contact/">Contact</a>
-      </nav>
-    </div>
+    <a class="brand" href="../">Kanan Gandhi</a>
+    <button id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    <nav id="primary-nav" class="primary-nav" aria-label="Main">
+      <a href="../security/" aria-current="page">Security</a>
+      <a href="../qa/">QA</a>
+      <a href="../angular/">Angular</a>
+      <a href="../projects/">Projects</a>
+      <a href="../about/">About</a>
+      <a href="../contact/">Contact</a>
+    </nav>
   </header>
   <main id="main-content" class="container page-main">
 <section class="hero">
-  <span class="badge sev-critical">Service 01 // Security &amp; VAPT</span>
   <h1>Web Application Security &amp; VAPT</h1>
   <p class="muted">Offensive penetration testing and systematic QA to eliminate broken access controls, OAuth/session flaws, and API vulnerabilities.</p>
   <div class="btn-row">
@@ -55,14 +45,14 @@
 
 <section class="grid-3" aria-label="Audit Summary Metrics">
   <div class="card"><strong>10+ Verified Findings</strong><p class="muted">Sanitized &amp; reproducible advisories across APIs, Cloud, PKI, Auth, and Logic.</p></div>
-  <div class="card"><strong>2 Critical • 5 High</strong><p class="muted">Includes CVSS 9.3 PKI trust chain exposure and CVSS 9.1 IDOR + CORS exfiltration.</p></div>
+  <div class="card"><strong>2 critical, 5 high</strong><p class="muted">Includes CVSS 9.3 PKI trust chain exposure and CVSS 9.1 IDOR + CORS exfiltration.</p></div>
   <div class="card">
     <strong>Severity Breakdown</strong>
     <svg viewBox="0 0 220 14" width="100%" height="14" role="img" aria-label="2 Critical, 5 High, 1 Medium, 2 Low">
-      <rect x="0" y="2" width="44" height="10" rx="2" fill="#ef4444"/>
-      <rect x="46" y="2" width="110" height="10" rx="2" fill="#f97316"/>
-      <rect x="158" y="2" width="22" height="10" rx="2" fill="#eab308"/>
-      <rect x="182" y="2" width="38" height="10" rx="2" fill="#3b82f6"/>
+      <rect x="0" y="2" width="44" height="10" rx="2" fill="#b3170f"/>
+      <rect x="46" y="2" width="110" height="10" rx="2" fill="#e2611a"/>
+      <rect x="158" y="2" width="22" height="10" rx="2" fill="#e9b949"/>
+      <rect x="182" y="2" width="38" height="10" rx="2" fill="#2459ff"/>
     </svg>
     <p class="muted">Showing <strong id="visible-count">10</strong> of 10 findings</p>
   </div>
@@ -78,23 +68,23 @@
     <input id="finding-search" class="search-input" type="search" placeholder="Search BOLA, PKI, OAuth, GraphQL..." aria-label="Search findings">
   </div>
   <div id="findings-list" class="grid-2">
-    <article class="card"><div class="card-head"><span class="badge sev-high">HIGH</span><span class="muted">F-01 • OWASP API1:2023 (CVSS 8.5)</span></div><h3>Broken Access Control in Supplier Insights API</h3><p class="muted">Authorization relied on a client-controlled Supplier-Id HTTP header, allowing authenticated suppliers to read competing suppliers&#39; sales metrics.</p><div class="btn-row"><a class="btn primary" href="../cases/broken-access-control.html">Read Full Case Study</a></div></article>
-    <article class="card"><div class="card-head"><span class="badge sev-critical">CRITICAL</span><span class="muted">F-02 • OWASP A01:2021 / IDOR + CORS (CVSS 9.1)</span></div><h3>File Storage API Complete Data Exposure</h3><p class="muted">Unauthenticated /api/v1/files/{uuid} endpoint combined with Access-Control-Allow-Origin: * enabled zero-interaction exfiltration of KYC documents.</p><div class="btn-row"><a class="btn primary" href="../cases/cloud-storage-exfiltration.html">Read Full Case Study</a></div></article>
-    <article class="card"><div class="card-head"><span class="badge sev-critical">CRITICAL</span><span class="muted">F-03 • OWASP A02:2021 / Recon (CVSS 9.3)</span></div><h3>Public Exposure of Internal PKI Trust Chain</h3><p class="muted">Public JWKS x5c parameter leaked internal CA URLs; Root CA, Sub CA, 15KB CRL, and OCSP responder were publicly downloadable.</p><div class="btn-row"><a class="btn primary" href="../cases/pki-infrastructure-exposure.html">Read Full Case Study</a></div></article>
-    <article class="card"><div class="card-head"><span class="badge sev-high">HIGH</span><span class="muted">F-04 • OWASP A07:2021 (CVSS 8.2)</span></div><h3>Hardcoded OAuth2 Client Credentials in SPA</h3><p class="muted">Compiled React frontend bundle exposed a production OAuth2 client_secret, client_id, and PingFederate SSO gateway endpoints.</p><div class="btn-row"><a class="btn primary" href="../cases/oauth-secrets.html">Read Full Case Study</a></div></article>
-    <article class="card"><div class="card-head"><span class="badge sev-high">HIGH</span><span class="muted">F-05 • OWASP A07:2021 (CVSS 8.0)</span></div><h3>Session Replay &amp; Dynamic Account Switching</h3><p class="muted">Session cookies lacked client context binding; swapping sessionid caused the server to overwrite the active browser cookie and switch accounts.</p><div class="btn-row"><a class="btn primary" href="../cases/session-integrity.html">Read Full Case Study</a></div></article>
-    <article class="card"><div class="card-head"><span class="badge sev-high">HIGH</span><span class="muted">F-06 • OWASP API5:2023 (CVSS 7.5)</span></div><h3>Open GraphQL User Registration &amp; JWT Minting</h3><p class="muted">Unrestricted Strapi GraphQL register mutation created auto-confirmed accounts and minted valid production JWT bearer tokens.</p><div class="btn-row"><a class="btn primary" href="../cases/graphql-open-registration.html">Read Full Case Study</a></div></article>
-    <article class="card"><div class="card-head"><span class="badge sev-low">LOW</span><span class="muted">F-07 • CWE-20 / CWE-840</span></div><h3>Missing Server-Side Enforcement of Terms Acceptance</h3><p class="muted">Submitting has_accepted_terms_and_condition: false to POST /api/users/register/ still created the user and issued valid JWTs.</p><div class="btn-row"><a class="btn primary" href="../cases/terms-acceptance-validation.html">Read Full Case Study</a></div></article>
-    <article class="card"><div class="card-head"><span class="badge sev-high">HIGH</span><span class="muted">F-08 • OWASP A05:2021 (CVSS 7.5)</span></div><h3>Direct Origin Access &amp; WAF Bypass via Header IP Disclosure</h3><p class="muted">CDN latency headers leaked backend origin IPs, allowing direct connections that bypassed Akamai WAF and triggered HTTP 500 DoS via Client-IP.</p><div class="btn-row"><a class="btn primary" href="../cases/waf-bypass-origin-disclosure.html">Read Full Case Study</a></div></article>
-    <article class="card"><div class="card-head"><span class="badge sev-low">LOW</span><span class="muted">F-09 • OWASP A06:2021 (CVSS 5.3 / P5)</span></div><h3>Exposure of EOL Apache Cocoon Framework &amp; Unpatched CVEs</h3><p class="muted">Facility portals exposed retired Apache Cocoon 2.0.4 headers with unpatched XXE/SQLi CVEs and inconsistent cluster WAF enforcement.</p><div class="btn-row"><a class="btn primary" href="../cases/outdated-framework-known-cves.html">Read Full Case Study</a></div></article>
-    <article class="card"><div class="card-head"><span class="badge sev-medium">MEDIUM</span><span class="muted">F-10 • OWASP A02:2021 (CVSS 6.5 / P4)</span></div><h3>Cleartext Credential Transmission via Hardcoded HTTP Form Action</h3><p class="muted">HTTPS login page submitted credentials to a hardcoded http:// CA SiteMinder action URL over port 80 prior to edge 302 redirect.</p><div class="btn-row"><a class="btn primary" href="../cases/plaintext-login-siteminder-exposure.html">Read Full Case Study</a></div></article>
+    <article class="card"><div class="card-head"><span class="badge sev-high">HIGH</span><span class="muted">OWASP API1:2023 (CVSS 8.5)</span></div><h3>Broken Access Control in Supplier Insights API</h3><p class="muted">Authorization relied on a client-controlled Supplier-Id HTTP header, allowing authenticated suppliers to read competing suppliers&#39; sales metrics.</p><div class="btn-row"><a class="btn primary" href="../cases/broken-access-control.html">Read Full Case Study</a></div></article>
+    <article class="card"><div class="card-head"><span class="badge sev-critical">CRITICAL</span><span class="muted">OWASP A01:2021 / IDOR + CORS (CVSS 9.1)</span></div><h3>File Storage API Complete Data Exposure</h3><p class="muted">Unauthenticated /api/v1/files/{uuid} endpoint combined with Access-Control-Allow-Origin: * enabled zero-interaction exfiltration of KYC documents.</p><div class="btn-row"><a class="btn primary" href="../cases/cloud-storage-exfiltration.html">Read Full Case Study</a></div></article>
+    <article class="card"><div class="card-head"><span class="badge sev-critical">CRITICAL</span><span class="muted">OWASP A02:2021 / Recon (CVSS 9.3)</span></div><h3>Public Exposure of Internal PKI Trust Chain</h3><p class="muted">Public JWKS x5c parameter leaked internal CA URLs; Root CA, Sub CA, 15KB CRL, and OCSP responder were publicly downloadable.</p><div class="btn-row"><a class="btn primary" href="../cases/pki-infrastructure-exposure.html">Read Full Case Study</a></div></article>
+    <article class="card"><div class="card-head"><span class="badge sev-high">HIGH</span><span class="muted">OWASP A07:2021 (CVSS 8.2)</span></div><h3>Hardcoded OAuth2 Client Credentials in SPA</h3><p class="muted">Compiled React frontend bundle exposed a production OAuth2 client_secret, client_id, and PingFederate SSO gateway endpoints.</p><div class="btn-row"><a class="btn primary" href="../cases/oauth-secrets.html">Read Full Case Study</a></div></article>
+    <article class="card"><div class="card-head"><span class="badge sev-high">HIGH</span><span class="muted">OWASP A07:2021 (CVSS 8.0)</span></div><h3>Session Replay &amp; Dynamic Account Switching</h3><p class="muted">Session cookies lacked client context binding; swapping sessionid caused the server to overwrite the active browser cookie and switch accounts.</p><div class="btn-row"><a class="btn primary" href="../cases/session-integrity.html">Read Full Case Study</a></div></article>
+    <article class="card"><div class="card-head"><span class="badge sev-high">HIGH</span><span class="muted">OWASP API5:2023 (CVSS 7.5)</span></div><h3>Open GraphQL User Registration &amp; JWT Minting</h3><p class="muted">Unrestricted Strapi GraphQL register mutation created auto-confirmed accounts and minted valid production JWT bearer tokens.</p><div class="btn-row"><a class="btn primary" href="../cases/graphql-open-registration.html">Read Full Case Study</a></div></article>
+    <article class="card"><div class="card-head"><span class="badge sev-low">LOW</span><span class="muted">CWE-20 / CWE-840</span></div><h3>Missing Server-Side Enforcement of Terms Acceptance</h3><p class="muted">Submitting has_accepted_terms_and_condition: false to POST /api/users/register/ still created the user and issued valid JWTs.</p><div class="btn-row"><a class="btn primary" href="../cases/terms-acceptance-validation.html">Read Full Case Study</a></div></article>
+    <article class="card"><div class="card-head"><span class="badge sev-high">HIGH</span><span class="muted">OWASP A05:2021 (CVSS 7.5)</span></div><h3>Direct Origin Access &amp; WAF Bypass via Header IP Disclosure</h3><p class="muted">CDN latency headers leaked backend origin IPs, allowing direct connections that bypassed Akamai WAF and triggered HTTP 500 DoS via Client-IP.</p><div class="btn-row"><a class="btn primary" href="../cases/waf-bypass-origin-disclosure.html">Read Full Case Study</a></div></article>
+    <article class="card"><div class="card-head"><span class="badge sev-low">LOW</span><span class="muted">OWASP A06:2021 (CVSS 5.3 / P5)</span></div><h3>Exposure of EOL Apache Cocoon Framework &amp; Unpatched CVEs</h3><p class="muted">Facility portals exposed retired Apache Cocoon 2.0.4 headers with unpatched XXE/SQLi CVEs and inconsistent cluster WAF enforcement.</p><div class="btn-row"><a class="btn primary" href="../cases/outdated-framework-known-cves.html">Read Full Case Study</a></div></article>
+    <article class="card"><div class="card-head"><span class="badge sev-medium">MEDIUM</span><span class="muted">OWASP A02:2021 (CVSS 6.5 / P4)</span></div><h3>Cleartext Credential Transmission via Hardcoded HTTP Form Action</h3><p class="muted">HTTPS login page submitted credentials to a hardcoded http:// CA SiteMinder action URL over port 80 prior to edge 302 redirect.</p><div class="btn-row"><a class="btn primary" href="../cases/plaintext-login-siteminder-exposure.html">Read Full Case Study</a></div></article>
   </div>
 </section>
 
 <div id="case-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Finding Details">
   <div class="modal-box">
     <div style="display:flex;justify-content:flex-end;">
-      <button id="modal-close" class="btn" aria-label="Close modal">Close ✕</button>
+      <button id="modal-close" class="btn" aria-label="Close modal">Close</button>
     </div>
     <div id="modal-body"></div>
   </div>
@@ -102,7 +92,7 @@
   
   <footer class="site-footer">
     <div class="container footer-grid">
-      <div><strong>Kanan Gandhi</strong><p class="muted">Web Application Security &amp; VAPT • QA Automation • Angular Bug Fixing</p></div>
+      <div><strong>Kanan Gandhi</strong><p class="muted">Security testing, QA automation and Angular bug fixing</p></div>
       <div class="footer-links">
         <a href="../security/">Security</a>
         <a href="../qa/">QA</a>
