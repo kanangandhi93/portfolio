@@ -1,6 +1,5 @@
 (() => {
-  const data = window.PORTFOLIO_DATA || { SITE: {}, FINDINGS: [] };
-  const prefix = document.body.dataset.prefix || './';
+  const data = window.PORTFOLIO_DATA || { SITE: {} };
   const page = document.body.dataset.page || '';
 
   // Navigation
@@ -27,103 +26,6 @@
       showToast(`Copied: ${email}`);
     });
   });
-
-  // Security Findings Explorer & Modal
-  if (page === 'security') {
-    const listEl = document.getElementById('findings-list');
-    const countEl = document.getElementById('visible-count');
-    const searchEl = document.getElementById('finding-search');
-    const modal = document.getElementById('case-modal');
-    const modalBody = document.getElementById('modal-body');
-    let activeSev = 'ALL';
-    let lastFocus = null;
-
-    function openModal(item) {
-      if (!modal || !modalBody || !item) return;
-      lastFocus = document.activeElement;
-      modalBody.replaceChildren();
-      const h = document.createElement('h2');
-      h.textContent = item.title;
-      const meta = document.createElement('p');
-      meta.className = 'muted';
-      meta.textContent = `${item.cat}. ${item.owasp}`;
-      const makeSec = (label, val) => {
-        const p = document.createElement('p');
-        const b = document.createElement('strong');
-        b.textContent = `${label}: `;
-        p.append(b, document.createTextNode(val));
-        return p;
-      };
-      modalBody.append(h, meta, makeSec('Summary', item.summary), makeSec('Impact', item.impact), makeSec('Remediation', item.fix));
-      if (item.caseUrl) {
-        const a = document.createElement('a');
-        a.href = `${prefix}${item.caseUrl}`;
-        a.className = 'btn primary';
-        a.textContent = 'Open Full Case Study';
-        modalBody.append(a);
-      }
-      modal.classList.add('open');
-      document.body.style.overflow = 'hidden';
-      history.replaceState(null, '', `#finding-${item.slug}`);
-    }
-
-    function closeModal() {
-      if (!modal) return;
-      modal.classList.remove('open');
-      document.body.style.overflow = '';
-      if (location.hash.startsWith('#finding-')) history.replaceState(null, '', location.pathname);
-      lastFocus?.focus?.();
-    }
-
-    document.getElementById('modal-close')?.addEventListener('click', closeModal);
-    modal?.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
-
-    function renderFindings() {
-      if (!listEl) return;
-      const q = (searchEl?.value || '').trim().toLowerCase();
-      const filtered = (data.FINDINGS || []).filter(f =>
-        (activeSev === 'ALL' || f.sev === activeSev) &&
-        (!q || `${f.id} ${f.title} ${f.cat} ${f.owasp} ${f.summary}`.toLowerCase().includes(q))
-      );
-      if (countEl) countEl.textContent = String(filtered.length);
-      listEl.replaceChildren();
-      filtered.forEach(f => {
-        const card = document.createElement('article');
-        card.className = 'card';
-        const badge = document.createElement('span');
-        badge.className = `badge sev-${f.sev.toLowerCase()}`;
-        badge.textContent = `${f.sev[0]}${f.sev.slice(1).toLowerCase()}`;
-        const h3 = document.createElement('h3');
-        h3.textContent = f.title;
-        const p = document.createElement('p');
-        p.className = 'muted';
-        p.textContent = f.summary;
-        const btn = document.createElement('button');
-        btn.className = 'btn';
-        btn.textContent = 'Read summary';
-        btn.addEventListener('click', () => openModal(f));
-        card.append(badge, h3, p, btn);
-        listEl.append(card);
-      });
-    }
-
-    document.querySelectorAll('[data-sev]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('[data-sev]').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        activeSev = btn.dataset.sev;
-        renderFindings();
-      });
-    });
-    searchEl?.addEventListener('input', renderFindings);
-    renderFindings();
-
-    if (location.hash.startsWith('#finding-')) {
-      const slug = location.hash.replace('#finding-', '');
-      const found = (data.FINDINGS || []).find(f => f.slug === slug);
-      if (found) openModal(found);
-    }
-  }
 
   // Demo 1: RxJS Race Condition Simulator
   if (page === 'demo-rxjs') {
@@ -171,8 +73,6 @@
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       if (primaryNav?.classList.contains('open')) navToggle.click();
-      const modal = document.getElementById('case-modal');
-      if (modal?.classList.contains('open')) document.getElementById('modal-close')?.click();
     }
   });
 })();

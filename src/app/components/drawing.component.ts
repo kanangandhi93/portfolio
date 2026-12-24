@@ -1,10 +1,8 @@
 import { NgTemplateOutlet } from '@angular/common';
-import {
-  ChangeDetectionStrategy, Component, DestroyRef, ElementRef, NgZone, afterNextRender, inject, viewChild,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, NgZone, afterNextRender, inject, input } from '@angular/core';
 import gsap from 'gsap';
-import { HACKATHON_BUILDS, OTHER_WORK, Project } from '../data/portfolio.data';
-import { clamp01, follow, prefersReducedMotion } from '../scene/scroll';
+import { ProjectVisual } from '../data/portfolio.data';
+import { clamp01, prefersReducedMotion } from '../scene/scroll';
 
 interface Dot {
   x: number;
@@ -31,92 +29,23 @@ const DOTS: Dot[] = (() => {
   });
 })();
 
+/** A small diagram of how a project works. It plays forwards and backwards as it crosses the screen. */
 @Component({
-  selector: 'app-work',
+  selector: 'app-drawing',
   imports: [NgTemplateOutlet],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section #section class="work" id="work" aria-labelledby="work-title">
-      <div class="window">
-        <div #rail class="rail">
-          <header class="opener">
-            <h2 id="work-title">Four hackathon builds</h2>
-            <p>Each one stands between software that acts on its own and something you’d hate to lose.</p>
-            <ol>
-              @for (project of builds; track project.id) {
-                <li>
-                  <a [href]="'#' + project.id" (click)="jump($event, project.id)">
-                    <strong>{{ project.title }}</strong>
-                    <span>{{ project.context }}</span>
-                  </a>
-                </li>
-              }
-            </ol>
-          </header>
-
-          @for (project of builds; track project.id) {
-            <ng-container [ngTemplateOutlet]="panel" [ngTemplateOutletContext]="{ $implicit: project }" />
-          }
-
-          <header class="opener second">
-            <h2>Also on the bench</h2>
-            <p>An open-source advisory, two sandboxes and a forecaster.</p>
-          </header>
-
-          @for (project of others; track project.id) {
-            <ng-container [ngTemplateOutlet]="panel" [ngTemplateOutletContext]="{ $implicit: project }" />
-          }
-        </div>
-      </div>
-    </section>
-
-    <ng-template #panel let-project>
-      <article
-        class="panel"
-        [class.lead]="project.facts"
-        [id]="project.id"
-        [attr.data-visual]="project.visual"
-        [style.background-color]="project.ground"
-      >
-        <svg viewBox="0 0 720 330" role="img" [attr.aria-label]="project.visualLabel">
-          @switch (project.visual) {
-            @case ('signoff') { <ng-container [ngTemplateOutlet]="signoff" /> }
-            @case ('limits') { <ng-container [ngTemplateOutlet]="limits" /> }
-            @case ('clauses') { <ng-container [ngTemplateOutlet]="clauses" /> }
-            @case ('gates') { <ng-container [ngTemplateOutlet]="gates" /> }
-            @case ('tag') { <ng-container [ngTemplateOutlet]="tag" /> }
-            @case ('race') { <ng-container [ngTemplateOutlet]="race" /> }
-            @case ('forecast') { <ng-container [ngTemplateOutlet]="forecast" /> }
-          }
-        </svg>
-        <div class="text">
-          <div>
-            <h3>{{ project.title }}</h3>
-            <p class="context">{{ project.context }}</p>
-          </div>
-          <div>
-            <p>{{ project.description }}</p>
-            <p class="links">
-              @for (link of project.links; track link.href) {
-                <a
-                  [href]="link.href"
-                  [attr.target]="link.external ? '_blank' : null"
-                  [attr.rel]="link.external ? 'noopener noreferrer' : null"
-                  >{{ link.label }}</a
-                >
-              }
-            </p>
-          </div>
-          @if (project.facts) {
-            <ul>
-              @for (fact of project.facts; track fact) {
-                <li>{{ fact }}</li>
-              }
-            </ul>
-          }
-        </div>
-      </article>
-    </ng-template>
+    <svg viewBox="0 0 720 330" role="img" [attr.aria-label]="label()">
+      @switch (visual()) {
+        @case ('signoff') { <ng-container [ngTemplateOutlet]="signoff" /> }
+        @case ('limits') { <ng-container [ngTemplateOutlet]="limits" /> }
+        @case ('clauses') { <ng-container [ngTemplateOutlet]="clauses" /> }
+        @case ('gates') { <ng-container [ngTemplateOutlet]="gates" /> }
+        @case ('tag') { <ng-container [ngTemplateOutlet]="tag" /> }
+        @case ('race') { <ng-container [ngTemplateOutlet]="race" /> }
+        @case ('forecast') { <ng-container [ngTemplateOutlet]="forecast" /> }
+      }
+    </svg>
 
     <ng-template #signoff>
       <svg:rect class="paper" x="6" y="24" width="196" height="222" rx="8" />
@@ -233,37 +162,9 @@ const DOTS: Dot[] = (() => {
     </ng-template>
   `,
   styles: `
-    :host { display: block; background: #eceaff; }
-    .window { position: sticky; top: 0; height: 100vh; overflow: hidden; }
-    .rail { display: flex; height: 100%; width: max-content; will-change: transform; }
-    .opener { width: 62vw; padding: 5rem var(--gutter) 3rem; display: flex; flex-direction: column; justify-content: flex-end; }
-    .opener h2 { font-size: clamp(2.6rem, 6.2vw, 6.4rem); line-height: 0.95; font-stretch: 112%; margin: 0 0 1.5rem; }
-    .opener p { font-size: clamp(1.1rem, 1.45vw, 1.35rem); max-width: 30rem; margin: 0; }
-
-    .opener ol { list-style: none; margin: 2.4rem 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 2.5rem; }
-    .opener li { border-top: 3px solid var(--ink); }
-    .opener li a { display: block; padding: 0.8rem 0 1.1rem; text-decoration: none; }
-    .opener li strong { display: block; font-family: var(--display); font-weight: 800; font-size: clamp(1.2rem, 1.9vw, 1.8rem); line-height: 1.1; font-stretch: 100%; transition: font-stretch 0.25s ease; }
-    .opener li a:hover strong { font-stretch: 122%; }
-    .opener li span { font-size: 0.95rem; }
-    .opener.second { width: 44vw; }
-    .opener.second h2 { font-size: clamp(2.2rem, 4.6vw, 4.6rem); }
-
-    .panel { width: 64vw; padding: 5.5rem 4vw 3rem; display: flex; flex-direction: column; gap: 2rem; }
-    .panel svg { flex: 1; min-height: 0; width: 100%; overflow: visible; }
-    .panel.lead { width: 88vw; }
-    .panel.lead .text { grid-template-columns: 4fr 5fr 4fr; gap: 2rem 3rem; }
-    .text ul { list-style: none; margin: 0; padding: 0; }
-    .text li { padding: 0.5rem 0; border-top: 2px solid var(--ink); font-weight: 600; line-height: 1.35; }
-    .text { display: grid; grid-template-columns: 5fr 6fr; gap: 2rem 3.5rem; align-items: start; }
-    h3 { font-size: clamp(1.9rem, 3.3vw, 3.3rem); line-height: 0.98; font-stretch: 104%; margin: 0 0 0.6rem; }
-    .text p { margin: 0; max-width: 36rem; }
-    .context { font-weight: 600; }
-    .links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; padding-top: 1rem; }
-    .links a { font-weight: 700; padding: 0.35rem 0; text-decoration-thickness: 2px; text-underline-offset: 5px; }
-    .links a:hover { text-decoration-thickness: 5px; }
-
-    text { font-family: var(--body); font-size: 17px; font-weight: 600; fill: var(--ink); }
+    :host { display: block; overflow-x: clip; }
+    svg { display: block; width: 100%; overflow: visible; }
+    text { font-family: var(--body); font-size: 19px; font-weight: 600; fill: var(--ink); }
     .onink { fill: #fff; }
     text.big { font-family: var(--display); font-size: 25px; font-weight: 800; }
     .ink, .dot { fill: var(--ink); }
@@ -291,16 +192,7 @@ const DOTS: Dot[] = (() => {
     .cone { fill: #fff; opacity: 0.55; }
     .next { fill: none; stroke: var(--ink); stroke-width: 7; stroke-dasharray: 1 16; stroke-linecap: round; }
 
-    @media (max-aspect-ratio: 9/10), (max-width: 760px) {
-      .window { position: static; height: auto; overflow: visible; }
-      .rail { flex-direction: column; width: auto; height: auto; }
-      .opener { width: auto; min-height: 60vh; }
-      .panel { width: auto; padding: 5.5rem var(--gutter) 3.5rem; }
-      .panel svg { flex: none; }
-      .text, .panel.lead .text { grid-template-columns: 1fr; gap: 1.2rem; }
-      .opener.second, .panel.lead { width: auto; }
-      .opener.second { min-height: 0; padding-top: 7rem; }
-      .opener ol { grid-template-columns: 1fr; }
+    @media (max-width: 620px) {
       text { font-size: 27px; }
       text.big { font-size: 33px; }
       text.id { font-size: 40px; }
@@ -309,19 +201,15 @@ const DOTS: Dot[] = (() => {
       .seal text { font-size: 24px; }
       .seal text.big { font-size: 28px; }
       .page text { font-size: 28px; }
-      [data-visual='limits'] text:not(.big) { font-size: 22px; }
-      [data-visual='signoff'] .paper + text.big { font-size: 26px; }
-    }
-    @media (min-aspect-ratio: 9/10) and (max-height: 640px) {
-      .panel { padding: 4.5rem 4vw 1.5rem; gap: 1rem; }
-      .text { font-size: 0.92rem; gap: 1rem 2rem; }
-      .opener ol { margin-top: 1.2rem; }
+      .hop text:not(.big), .attack text:not(.big) { font-size: 22px; }
+      .paper + text.big { font-size: 26px; }
     }
   `,
 })
-export class WorkComponent {
-  readonly builds: Project[] = HACKATHON_BUILDS;
-  readonly others: Project[] = OTHER_WORK;
+export class DrawingComponent {
+  readonly visual = input.required<ProjectVisual>();
+  readonly label = input.required<string>();
+
   readonly dots = DOTS;
   readonly bars = [44, 66, 52, 80, 60, 92, 74, 104, 70, 96, 112, 84, 118, 100];
   readonly pages = [
@@ -336,8 +224,7 @@ export class WorkComponent {
     { who: 'Helper', limit: 250 },
   ];
 
-  private readonly section = viewChild.required<ElementRef<HTMLElement>>('section');
-  private readonly rail = viewChild.required<ElementRef<HTMLElement>>('rail');
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly zone = inject(NgZone);
   private readonly destroyRef = inject(DestroyRef);
 
@@ -345,96 +232,33 @@ export class WorkComponent {
     afterNextRender(() => this.zone.runOutsideAngular(() => this.start()));
   }
 
-  /** Panels sit side by side, so in-page links have to be turned into a scroll distance. */
-  jump(event: Event, id: string): void {
-    const panel = document.getElementById(id);
-    if (!panel) return;
-    event.preventDefault();
-    this.goTo(panel);
-    panel.querySelector('a')?.focus({ preventScroll: true });
-  }
-
-  private goTo: (panel: HTMLElement) => void = (panel) => panel.scrollIntoView();
-
   private start(): void {
-    const section = this.section().nativeElement;
-    const rail = this.rail().nativeElement;
-    const panels = Array.from(rail.querySelectorAll<HTMLElement>('.panel'));
-    const timelines = panels.map((p) => this.timeline(p));
-    const calm = prefersReducedMotion();
-    const sideways = matchMedia('(min-aspect-ratio: 9/10) and (min-width: 761px)');
-    if (calm) timelines.forEach((t) => t.progress(1));
-
-    let travel = 0;
-    let x = 0;
-    let target = 0;
-    let dirty = true;
-
-    const layout = () => {
-      travel = sideways.matches ? Math.max(0, rail.scrollWidth - window.innerWidth) : 0;
-      section.style.height = travel ? `${travel + window.innerHeight}px` : '';
-      read();
+    const tl = this.timeline(this.host);
+    this.destroyRef.onDestroy(() => tl.kill());
+    if (prefersReducedMotion()) {
+      tl.progress(1);
+      return;
+    }
+    const scrub = () => {
+      const r = this.host.getBoundingClientRect();
+      const vh = window.innerHeight;
+      if (r.bottom < -vh || r.top > vh * 2) return;
+      tl.progress(clamp01((vh * 0.88 - r.top) / (vh * 0.6)));
     };
-    const read = () => {
-      target = travel ? clamp01(-section.getBoundingClientRect().top / travel) * travel : 0;
-      dirty = true;
-    };
-    const paint = () => {
-      rail.style.transform = travel ? `translate3d(${-x}px, 0, 0)` : '';
-      if (calm) return;
-      panels.forEach((panel, i) => {
-        const r = panel.getBoundingClientRect();
-        // Sideways: play while the panel crosses from the right edge to the centre. Stacked: while it rises.
-        const t = travel
-          ? (window.innerWidth * 0.8 - r.left) / (window.innerWidth * 0.78 - (window.innerWidth - r.width) / 2)
-          : (window.innerHeight * 0.75 - r.top) / (window.innerHeight * 0.62);
-        timelines[i].progress(clamp01(t));
-      });
-    };
-    const tick = () => {
-      const gap = target - x;
-      if (Math.abs(gap) < 0.2 && !dirty) return;
-      x = calm || Math.abs(gap) < 0.2 ? target : x + gap * follow(0.16, gsap.ticker.deltaRatio());
-      dirty = false;
-      paint();
-    };
-    // Tabbing to a link in an off-screen panel scrolls the page to where that panel is in view.
-    const reveal = (e: FocusEvent) => {
-      const panel = (e.target as HTMLElement).closest<HTMLElement>('.panel');
-      if (!panel || !travel) return;
-      (rail.parentElement as HTMLElement).scrollLeft = 0;
-      const r = panel.getBoundingClientRect();
-      if (r.left >= 0 && r.right <= window.innerWidth) return;
-      this.goTo(panel);
-    };
-    this.goTo = (panel) => {
-      if (!travel) return panel.scrollIntoView();
-      const left = panel.offsetLeft - (window.innerWidth - panel.offsetWidth) / 2;
-      window.scrollTo({ top: section.offsetTop + Math.min(travel, Math.max(0, left)) });
-    };
-
-    const observer = new ResizeObserver(layout);
-    observer.observe(rail);
-    window.addEventListener('resize', layout);
-    window.addEventListener('scroll', read, { passive: true });
-    rail.addEventListener('focusin', reveal);
-    gsap.ticker.add(tick);
-    layout();
+    window.addEventListener('scroll', scrub, { passive: true });
+    window.addEventListener('resize', scrub);
+    scrub();
     this.destroyRef.onDestroy(() => {
-      observer.disconnect();
-      window.removeEventListener('resize', layout);
-      window.removeEventListener('scroll', read);
-      rail.removeEventListener('focusin', reveal);
-      gsap.ticker.remove(tick);
-      timelines.forEach((t) => t.kill());
+      window.removeEventListener('scroll', scrub);
+      window.removeEventListener('resize', scrub);
     });
   }
 
   /** Each drawing is one paused timeline, scrubbed by where its panel sits on screen. */
-  private timeline(panel: HTMLElement): gsap.core.Timeline {
-    const $ = gsap.utils.selector(panel);
+  private timeline(host: HTMLElement): gsap.core.Timeline {
+    const $ = gsap.utils.selector(host);
     const tl = gsap.timeline({ paused: true, defaults: { ease: 'none' } });
-    switch (panel.dataset['visual']) {
+    switch (this.visual()) {
       case 'gates':
         tl.to($('.dot'), {
           attr: { cx: (i: number) => DOTS[i].tx, cy: (i: number) => DOTS[i].ty },

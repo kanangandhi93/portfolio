@@ -1,0 +1,188 @@
+<a class="skip" href="#lobby">Skip to content</a>
+<app-world-stage (stop)="stop.set($event)" (failed)="flat.set(true)" />
+
+<header class="bar" [class.inside]="stop() >= 0">
+  <a class="name" href="#gate">{{ contact.name }}</a>
+  <button type="button" class="menu" aria-controls="lift" [attr.aria-expanded]="menuOpen()" (click)="menuOpen.set(!menuOpen())">
+    {{ menuOpen() ? 'Close' : 'Floors' }}
+  </button>
+</header>
+
+<nav id="lift" class="lift" aria-label="Floors" [class.open]="menuOpen()">
+  @for (s of liftOrder; track s.id; let i = $index) {
+    <a [href]="'#' + s.id" [class.on]="stop() === 6 - i" [attr.aria-current]="stop() === 6 - i ? 'true' : null" (click)="menuOpen.set(false)">
+      <span class="label">{{ s.name }}</span>
+      <span class="button" aria-hidden="true">{{ s.button }}</span>
+    </a>
+  }
+</nav>
+
+<main>
+  <section id="gate" class="gate">
+    <div class="street">
+      <h1><span class="given">Kanan Gandhi. </span>I break into web apps, then lock the door behind me.</h1>
+      <div>
+        <p>Team lead, application security researcher and AI agent builder. Open for security testing, AI/MCP work and Angular audits.</p>
+        <p class="actions">
+          <a class="btn" href="#lobby">Come in</a>
+          <a class="btn quiet" href="#contact">Contact me</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="lobby" class="floor lobby" data-stop>
+    <div class="board">
+      <ng-container [ngTemplateOutlet]="plate" [ngTemplateOutletContext]="{ $implicit: 'G' }" />
+      <h2>Welcome in</h2>
+      <p class="lead">Five floors and a terrace. Scroll to climb, or press a button and take the lift.</p>
+      <ul class="directory">
+        @for (s of liftOrder; track s.id) {
+          @if (s.id !== 'lobby') {
+            <li>
+              <a [href]="'#' + s.id"><span class="num">{{ s.button }}</span> {{ s.name }}</a>
+            </li>
+          }
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section id="security" class="floor security" data-stop>
+    <div class="board">
+      <ng-container [ngTemplateOutlet]="plate" [ngTemplateOutletContext]="{ $implicit: '1' }" />
+      <h2>Security testing</h2>
+      <p class="lead">Penetration tests for web apps, APIs and cloud storage, with CVSS-rated reports and fixes you can act on.</p>
+      <ul class="ruled">
+        @for (point of securityPoints; track point) {
+          <li>{{ point }}</li>
+        }
+      </ul>
+      <p class="actions">
+        <a class="btn" [href]="contact.pdfReport" [attr.download]="contact.pdfReport">Download the report</a>
+        <a class="btn quiet" [href]="contact.hackerone" target="_blank" rel="noopener noreferrer">HackerOne profile</a>
+      </p>
+
+      <h3 class="section">Ten ways in, cut into one key</h3>
+      <p>Each cut is a real vulnerability I reported, sanitized for publication. The deeper the cut, the higher its CVSS score.</p>
+      <app-findings />
+    </div>
+  </section>
+
+  <section id="qa" class="floor qa" data-stop>
+    <div class="board">
+      <ng-container [ngTemplateOutlet]="plate" [ngTemplateOutletContext]="{ $implicit: '2' }" />
+      <h2>QA and test automation</h2>
+      <p class="lead">Playwright suites that pass for the right reasons, plus the negative tests most teams skip.</p>
+      <dl>
+        @for (s of qaServices; track s.title) {
+          <div>
+            <dt>{{ s.title }}</dt>
+            <dd>{{ s.text }}</dd>
+          </div>
+        }
+      </dl>
+      <h3 class="section">Defects caught this way</h3>
+      <ul class="ruled links">
+        <li><a href="cases/terms-acceptance-validation.html">Terms acceptance that was never checked on the server</a></li>
+        <li><a href="cases/session-integrity.html">One swapped cookie that opened someone else’s account</a></li>
+        <li><a href="https://github.com/kanangandhi93/promptpay-guard" target="_blank" rel="noopener noreferrer">60 automated test suites behind PromptPay Guard</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="hackathons" class="floor hackathons" data-stop>
+    <div class="board">
+      <ng-container [ngTemplateOutlet]="plate" [ngTemplateOutletContext]="{ $implicit: '3' }" />
+      <h2>Four hackathon builds</h2>
+      <p class="lead">Each one stands between software that acts on its own and something you’d hate to lose.</p>
+      @for (project of builds; track project.id) {
+        <ng-container [ngTemplateOutlet]="card" [ngTemplateOutletContext]="{ $implicit: project }" />
+      }
+    </div>
+  </section>
+
+  <section id="work" class="floor work" data-stop>
+    <div class="board">
+      <ng-container [ngTemplateOutlet]="plate" [ngTemplateOutletContext]="{ $implicit: '4' }" />
+      <h2>Other work</h2>
+      <p class="lead">Angular rescue jobs, an open-source advisory, two sandboxes to play with and a forecaster.</p>
+      <h3 class="section">Angular problems I fix</h3>
+      <ul class="columns">
+        @for (s of angularServices; track s) {
+          <li>{{ s }}</li>
+        }
+      </ul>
+      @for (project of others; track project.id) {
+        <ng-container [ngTemplateOutlet]="card" [ngTemplateOutletContext]="{ $implicit: project }" />
+      }
+    </div>
+  </section>
+
+  <section id="about" class="floor about" data-stop>
+    <div class="board">
+      <ng-container [ngTemplateOutlet]="plate" [ngTemplateOutletContext]="{ $implicit: '5' }" />
+      <h2>About me</h2>
+      <p class="lead">
+        I’m Kanan Gandhi, a team lead who works on both sides of the lock. I build the app, try to break it, then automate the test that keeps it
+        fixed.
+      </p>
+      <dl>
+        @for (s of steps; track s.title) {
+          <div>
+            <dt>{{ s.title }}</dt>
+            <dd>{{ s.text }}</dd>
+          </div>
+        }
+      </dl>
+      <p>
+        I’m open to remote consulting anywhere in the world, security and QA audits, and full-time roles in application security, test automation or
+        Angular development.
+      </p>
+      <p class="actions">
+        <a class="btn" [href]="contact.linkedin" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a class="btn quiet" [href]="contact.github" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </p>
+    </div>
+  </section>
+
+  <section id="contact" class="terrace" data-stop>
+    <div class="ledge">
+      <h2><span class="given">What should I try to open first? </span>Tell me about the app, the API or the bug</h2>
+      <p class="mail">
+        <a [href]="'mailto:' + contact.email + '?subject=Portfolio%20Inquiry'">{{ contact.email }}</a>
+      </p>
+      <p class="actions">
+        <button type="button" class="btn" (click)="copyEmail()">{{ copied() ? 'Email copied' : 'Copy email' }}</button>
+        <a class="btn quiet" [href]="contact.linkedin" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a class="btn quiet" [href]="contact.github" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="btn quiet" [href]="contact.hackerone" target="_blank" rel="noopener noreferrer">HackerOne</a>
+      </p>
+    </div>
+  </section>
+</main>
+
+<ng-template #plate let-n>
+  <span class="plate" aria-hidden="true">{{ n }}</span>
+</ng-template>
+
+<ng-template #card let-project>
+  <article [id]="project.id">
+    <app-drawing [visual]="project.visual" [label]="project.visualLabel" />
+    <h3>{{ project.title }}</h3>
+    <p class="context">{{ project.context }}</p>
+    <p>{{ project.description }}</p>
+    @if (project.facts) {
+      <ul class="ruled">
+        @for (fact of project.facts; track fact) {
+          <li>{{ fact }}</li>
+        }
+      </ul>
+    }
+    <p class="more">
+      @for (link of project.links; track link.href) {
+        <a [href]="link.href" [attr.target]="link.external ? '_blank' : null" [attr.rel]="link.external ? 'noopener noreferrer' : null">{{ link.label }}</a>
+      }
+    </p>
+  </article>
+</ng-template>

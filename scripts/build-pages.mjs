@@ -8,7 +8,7 @@ const ctx = { window: {} };
 vm.createContext(ctx);
 vm.runInContext(dataCode, ctx);
 
-const { SITE, FINDINGS, PAGES } = ctx.window.PORTFOLIO_DATA;
+const { SITE, PAGES } = ctx.window.PORTFOLIO_DATA;
 const CSP = "default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self';";
 
 function esc(s = '') {
@@ -17,13 +17,6 @@ function esc(s = '') {
 
 function cleanRoute(p) {
   return p === 'index.html' ? '' : p.replace(/index\.html$/, '');
-}
-
-function renderFindingsStatic(prefix) {
-  return (FINDINGS || []).map(f => {
-    const sevClass = `sev-${(f.sev || 'low').toLowerCase()}`;
-    return `<article class="card"><div class="card-head"><span class="badge ${sevClass}">${esc(f.sev)}</span><span class="muted">${esc(f.owasp)}</span></div><h3>${esc(f.title)}</h3><p class="muted">${esc(f.summary)}</p><div class="btn-row"><a class="btn primary" href="${prefix}${esc(f.caseUrl)}">Read Full Case Study</a></div></article>`;
-  }).join('\n    ');
 }
 
 function renderSchema(page, canonical) {
@@ -60,19 +53,15 @@ function renderSchema(page, canonical) {
   return schemas.map(s => `  <script type="application/ld+json">${JSON.stringify(s)}</script>`).join('\n');
 }
 
-function renderNav(prefix, route) {
-  const link = (p, label) => `<a href="${prefix}${cleanRoute(p)}"${route === p ? ' aria-current="page"' : ''}>${label}</a>`;
+const STOPS = [['security', 'Security'], ['qa', 'QA'], ['hackathons', 'Hackathons'], ['work', 'Other work'], ['about', 'About'], ['contact', 'Contact']];
+
+function renderNav(prefix) {
   return `
   <header class="site-header">
     <a class="brand" href="${prefix}">Kanan Gandhi</a>
     <button id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
     <nav id="primary-nav" class="primary-nav" aria-label="Main">
-      ${link('security/index.html', 'Security')}
-      ${link('qa/index.html', 'QA')}
-      ${link('angular/index.html', 'Angular')}
-      ${link('projects/index.html', 'Projects')}
-      ${link('about/index.html', 'About')}
-      ${link('contact/index.html', 'Contact')}
+      ${STOPS.map(([id, name]) => `<a href="${prefix}#${id}">${name}</a>`).join('\n      ')}
     </nav>
   </header>`;
 }
@@ -83,10 +72,7 @@ function renderFooter(prefix) {
     <div class="container footer-grid">
       <div><strong>${esc(SITE.name)}</strong><p class="muted">${esc(SITE.tagline)}</p></div>
       <div class="footer-links">
-        <a href="${prefix}security/">Security</a>
-        <a href="${prefix}qa/">QA</a>
-        <a href="${prefix}angular/">Angular</a>
-        <a href="${prefix}projects/">Projects</a>
+        <a href="${prefix}#contact">Contact</a>
         <a href="${esc(SITE.github)}" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="${esc(SITE.linkedin)}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       </div>
@@ -103,9 +89,6 @@ for (const page of PAGES) {
   let body = page.bodyHtml
     .replace(/\{\{PREFIX\}\}/g, prefix)
     .replace(/(href="[^"]*?)\/index\.html"/g, '$1/"');
-  if (page.id === 'security') {
-    body = body.replace('<div id="findings-list" class="grid-2"></div>', `<div id="findings-list" class="grid-2">\n    ${renderFindingsStatic(prefix)}\n  </div>`);
-  }
 
   const html = `<!DOCTYPE html>
 <html lang="en">
@@ -129,7 +112,7 @@ for (const page of PAGES) {
 ${renderSchema(page, canonical)}
 </head>
 <body data-page="${esc(page.id)}" data-prefix="${prefix}">
-  ${renderNav(prefix, page.route)}
+  ${renderNav(prefix)}
   <main id="main-content" class="container page-main">${body}</main>
   ${renderFooter(prefix)}
   <script src="${prefix}assets/js/data.js" defer></script>
@@ -142,12 +125,32 @@ ${renderSchema(page, canonical)}
   generatedRoutes.push(page.route);
 }
 
+// These used to be pages of their own. They are floors of the home page now, so old links forward there.
+const MOVED = { security: 'security', qa: 'qa', angular: 'work', projects: 'hackathons', about: 'about', contact: 'contact' };
+for (const [dir, floor] of Object.entries(MOVED)) {
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(`${dir}/index.html`, `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Moved | Kanan Gandhi</title>
+  <meta http-equiv="refresh" content="0; url=../#${floor}">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="${BASE_URL}/">
+  <link rel="stylesheet" href="../assets/css/theme.css">
+</head>
+<body class="center-404"><main class="card"><h1>This moved upstairs</h1><p>It’s now part of the main page.</p><a class="btn primary" href="../#${floor}">Take me there</a></main></body>
+</html>
+`, 'utf8');
+}
+
 const extraRoutes = [
   ...fs.readdirSync('cases').filter(f => f.endsWith('.html')).sort().map(f => `cases/${f}`),
   'angular/reactive-forms-validation.html',
   'angular/rxjs-race-condition.html'
 ].filter(r => fs.existsSync(r));
-const allSitemapRoutes = [...generatedRoutes, ...extraRoutes];
+const allSitemapRoutes = ['index.html', ...generatedRoutes, ...extraRoutes];
 
 fs.writeFileSync('.nojekyll', '', 'utf8');
 fs.writeFileSync('404.html', `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="${CSP}"><meta name="referrer" content="strict-origin-when-cross-origin"><title>Page not found | Kanan Gandhi</title><link rel="stylesheet" href="/portfolio/assets/css/theme.css"></head><body class="center-404"><main class="card"><h1>No key fits this door</h1><p>That page doesn’t exist, or it has moved.</p><a class="btn primary" href="/portfolio/">Go to the home page</a></main></body></html>`, 'utf8');
@@ -156,7 +159,7 @@ fs.writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset
 
 // Built-in Security & SEO Audit
 let errors = 0;
-for (const r of [...allSitemapRoutes, '404.html']) {
+for (const r of [...generatedRoutes, ...extraRoutes, '404.html']) {
   const out = fs.readFileSync(r, 'utf8');
   if (!out.includes('Content-Security-Policy') || (r !== '404.html' && !out.includes('<link rel="canonical"'))) {
     console.error(`FAIL security/meta check: ${r}`);

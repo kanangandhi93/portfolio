@@ -4,7 +4,7 @@
   color-scheme: light;
   --ink: #1b1440;
   --paper: #eceaff;
-  --lilac: #c3c6ff;
+  --lilac: #aeb6ff;
   --brass: #e9b949;
   --gutter: clamp(1.25rem, 5vw, 5.5rem);
   --display: 'Anybody', 'Arial Black', sans-serif;
@@ -25,3 +25,4 @@ button { font: inherit; color: inherit; }
 .btn.quiet { min-height: 2.75rem; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 .btn.quiet:hover { text-decoration-thickness: 5px; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }

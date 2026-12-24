@@ -5,16 +5,6 @@ export interface LinkItem {
   download?: string;
 }
 
-/** One pin in the lock: a discipline, told while the key passes underneath it. */
-export interface PinStep {
-  id: string;
-  title: string;
-  summary: string;
-  points: string[];
-  links: LinkItem[];
-  ground: string;
-}
-
 export type ProjectVisual = 'signoff' | 'limits' | 'clauses' | 'gates' | 'tag' | 'race' | 'forecast';
 
 export interface Project {
@@ -26,7 +16,6 @@ export interface Project {
   facts?: string[];
   visual: ProjectVisual;
   visualLabel: string;
-  ground: string;
   links: LinkItem[];
 }
 
@@ -52,87 +41,51 @@ export const SITE_CONTACT = {
   pdfReport: REPORT,
 };
 
-export const GROUNDS = {
-  hero: '#c3c6ff',
-  turn: '#eceaff',
-} as const;
+export interface Stop {
+  id: string;
+  /** What the lift button says. */
+  button: string;
+  name: string;
+}
 
-export const PIN_STEPS: PinStep[] = [
-  {
-    id: 'security-testing',
-    title: 'Security testing',
-    summary: 'Penetration tests for web apps, APIs and cloud storage, with CVSS-rated reports and fixes you can act on.',
-    points: [
-      '10 sanitized advisories published, up to CVSS 9.3',
-      'GHSA-jr3p-8j9x-v449 in angular/angular-cli',
-      'HackerOne researcher, @kanangandhi93',
-      'SecretHunter AI and an automated CVE watcher',
-    ],
-    links: [
-      { label: 'Browse the findings', href: 'security/index.html' },
-      { label: 'Download the report', href: REPORT, download: REPORT },
-    ],
-    ground: '#ff9a85',
-  },
-  {
-    id: 'ai-agents',
-    title: 'AI agents',
-    summary: 'Four hackathon builds on one theme: software that acts for you should have to prove it’s allowed to.',
-    points: [
-      'SentinelMCP guards the code review',
-      'VeriChain Agent guards the browser',
-      'ClauseGuard AI guards the subscription',
-      'PromptPay Guard guards the payment',
-    ],
-    links: [
-      { label: 'See the four builds', href: '#work' },
-      { label: 'All code on GitHub', href: 'https://github.com/kanangandhi93', external: true },
-    ],
-    ground: '#9ed3ff',
-  },
-  {
-    id: 'angular-dotnet',
-    title: 'Angular and .NET',
-    summary: 'Production debugging, front-end architecture and delivery pipelines that keep releases boring.',
-    points: [
-      'Angular, TypeScript, RxJS and NgRx fixes',
-      '.NET Web APIs and PostgreSQL tuning',
-      'Azure DevOps build and release pipelines',
-      'Reactive Forms and performance audits',
-    ],
-    links: [
-      { label: 'See Angular services', href: 'angular/index.html' },
-      { label: 'Play with the RxJS demo', href: 'angular/demos/rxjs-race-condition.html' },
-    ],
-    ground: '#ffb8dc',
-  },
-  {
-    id: 'test-automation',
-    title: 'Test automation',
-    summary: 'Playwright suites that pass for the right reasons, plus the negative tests most teams skip.',
-    points: [
-      'End-to-end suites in Playwright and TypeScript',
-      'Negative API and schema contract testing',
-      'Manual exploratory QA',
-      'CI quality gates and flaky-test clean-up',
-    ],
-    links: [{ label: 'See QA services', href: 'qa/index.html' }],
-    ground: '#a5e3bd',
-  },
-  {
-    id: 'forecasting',
-    title: 'Forecasting',
-    summary: 'A machine-learning pipeline that forecasts stock prices every day and costs very little to run.',
-    points: [
-      'Feature engineering in Polars, models in LightGBM',
-      'Scheduled with Cloudflare Workers and GitHub Actions',
-    ],
-    links: [{ label: 'See the code on GitHub', href: 'https://github.com/kanangandhi93', external: true }],
-    ground: '#ffd566',
-  },
+/** Every stop of the lift, from the street up. */
+export const STOPS: Stop[] = [
+  { id: 'lobby', button: 'G', name: 'Lobby' },
+  { id: 'security', button: '1', name: 'Security' },
+  { id: 'qa', button: '2', name: 'QA' },
+  { id: 'hackathons', button: '3', name: 'Hackathons' },
+  { id: 'work', button: '4', name: 'Other work' },
+  { id: 'about', button: '5', name: 'About' },
+  { id: 'contact', button: 'T', name: 'Contact' },
 ];
 
-/** The four hackathon builds. They lead the projects section. */
+export const SECURITY_POINTS = [
+  'Web apps, APIs, OAuth and sessions, cloud storage, CORS and firewall bypass',
+  'GHSA-jr3p-8j9x-v449 disclosed in angular/angular-cli',
+  'HackerOne researcher, @kanangandhi93',
+  'SecretHunter AI and an automated CVE watcher',
+];
+
+export const QA_SERVICES = [
+  { title: 'End-to-end suites', text: 'Playwright and TypeScript, with role-based locators, proper waits and runs across browsers.' },
+  { title: 'Functional and regression', text: 'Critical user flows, form boundaries and multi-step journeys that must keep their state.' },
+  { title: 'API and negative testing', text: 'Schema checks, consent and permission rules, and the requests your app should refuse.' },
+  { title: 'CI quality gates', text: 'Tests that run on every change, and a clean-up of the flaky ones.' },
+];
+
+export const ANGULAR_SERVICES = [
+  'Application debugging', 'TypeScript and runtime errors', 'RxJS observables and subscriptions', 'NgRx state problems',
+  'REST API integration', 'Reactive Forms validation', 'Component and UI faults', 'Slow or needless re-rendering',
+  'Request handling and race conditions', 'Unit tests and Playwright support',
+];
+
+export const ABOUT_STEPS = [
+  { title: 'Build', text: 'Angular, TypeScript, RxJS, NgRx, .NET Web APIs, PostgreSQL and Azure DevOps pipelines.' },
+  { title: 'Break', text: 'Web and API penetration testing, access control checks, OAuth and session audits, Burp Suite.' },
+  { title: 'Verify', text: 'Playwright suites, negative API tests and regression checks, so a fix stays fixed.' },
+];
+
+/** The four hackathon builds. They have the third floor to themselves. */
 export const HACKATHON_BUILDS: Project[] = [
   {
     id: 'sentinelmcp',
@@ -147,7 +100,6 @@ export const HACKATHON_BUILDS: Project[] = [
     ],
     visual: 'signoff',
     visualLabel: 'A Jira ticket is flagged for a data access risk, a test is written that expects a 403 response, and the ticket is stamped as verified.',
-    ground: '#9ed3ff',
     links: [
       { label: 'Watch the demo', href: 'https://www.youtube.com/watch?v=X1t-GPEkQaM', external: true },
       { label: 'Devpost', href: 'https://devpost.com/software/sentinelmcp-z2weyo', external: true },
@@ -167,7 +119,6 @@ export const HACKATHON_BUILDS: Project[] = [
     ],
     visual: 'limits',
     visualLabel: 'Spending limits drawn to scale. You sign for 500 dollars, the orchestrator gets 400 and the helper gets 250. A hidden instruction asking for 1,200 dollars is blocked.',
-    ground: '#ffb8dc',
     links: [
       { label: 'Open the live demo', href: 'https://kanangandhi93.github.io/verichain-agent/', external: true },
       { label: 'Watch the demo', href: 'https://youtu.be/6OAwMOxQUIY', external: true },
@@ -188,7 +139,6 @@ export const HACKATHON_BUILDS: Project[] = [
     ],
     visual: 'clauses',
     visualLabel: 'Four policy pages are scanned and the risky clauses in each are highlighted.',
-    ground: '#ffd566',
     links: [
       { label: 'Open the live demo', href: 'https://kanangandhi93.github.io/clauseguard-ai/', external: true },
       { label: 'Watch the demo', href: 'https://youtu.be/8vtmiZuTv-A', external: true },
@@ -209,7 +159,6 @@ export const HACKATHON_BUILDS: Project[] = [
     ],
     visual: 'gates',
     visualLabel: 'One hundred malicious payloads arrive. Thirty-eight are stopped by the first gate and the rest move on to the second.',
-    ground: '#a5e3bd',
     links: [
       { label: 'Watch the demo', href: 'https://youtu.be/2_1kc6dqQbE', external: true },
       { label: 'Devpost', href: 'https://devpost.com/software/promptpay-guard', external: true },
@@ -227,7 +176,6 @@ export const OTHER_WORK: Project[] = [
       'Security research and coordinated disclosure in angular/angular-cli, alongside bug hunting on HackerOne and an automated pipeline that watches for new CVEs.',
     visual: 'tag',
     visualLabel: 'A key tag stamped GHSA-jr3p-8j9x-v449.',
-    ground: '#ff9a85',
     links: [{ label: 'HackerOne profile', href: 'https://hackerone.com/kanangandhi93', external: true }],
   },
   {
@@ -238,7 +186,6 @@ export const OTHER_WORK: Project[] = [
       'Type fast and watch switchMap cancel a stale request that mergeMap would have let through. Then try to get past a Reactive Forms validator that checks fields against each other.',
     visual: 'race',
     visualLabel: 'A slow first request is cancelled as soon as a second one starts, so only the newest answer is shown.',
-    ground: '#c3c6ff',
     links: [
       { label: 'RxJS race demo', href: 'angular/demos/rxjs-race-condition.html' },
       { label: 'Forms demo', href: 'angular/demos/reactive-forms-validation.html' },
@@ -252,7 +199,6 @@ export const OTHER_WORK: Project[] = [
       'A serverless pipeline that wakes up once a day, builds its features in Polars, forecasts with LightGBM and goes back to sleep.',
     visual: 'forecast',
     visualLabel: 'An illustrative price line that continues into a dashed forecast. Not real market data.',
-    ground: '#ffb8dc',
     links: [{ label: 'GitHub profile', href: 'https://github.com/kanangandhi93', external: true }],
   },
 ];
