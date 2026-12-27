@@ -1,9 +1,10 @@
 import * as THREE from 'three';
 import { BASE, Building, LEVEL } from './building';
 import { Gate } from './gate';
-import { INK, Kit, PAPER, Paints } from './kit';
+import { INK, Kit, PAPER, Paints, drawing } from './kit';
 
 const FRONT = -74;
+const PAVING = 0xb9bdc6;
 
 export interface WorldState {
   /** Progress through the arrival: far view, key, gate swinging, walk in, front opening. 0 to 1. */
@@ -32,10 +33,10 @@ interface Hour {
   night: number;
 }
 
-/** Dawn at the gate, night on the terrace. */
+/** Clear morning at the gate, night on the terrace. */
 const HOURS: Hour[] = [
-  { top: '#aeb6ff', low: '#ffd3bd', sun: '#ffc79a', power: 2.3, fill: 0.85, night: 0.12 },
-  { top: '#93c6ff', low: '#ffe6cf', sun: '#ffe2bd', power: 2.8, fill: 1, night: 0 },
+  { top: '#4f97e6', low: '#e3effb', sun: '#fff1dc', power: 2.5, fill: 0.8, night: 0 },
+  { top: '#62a8f0', low: '#e6f2ff', sun: '#fff1dc', power: 2.7, fill: 0.9, night: 0 },
   { top: '#7fc6ff', low: '#dff1ff', sun: '#fff3dd', power: 3, fill: 1.05, night: 0 },
   { top: '#74bdff', low: '#e9f5ff', sun: '#fff6e6', power: 3.1, fill: 1.1, night: 0 },
   { top: '#79b4ff', low: '#ffe9b8', sun: '#ffe3a6', power: 2.9, fill: 1, night: 0.05 },
@@ -67,6 +68,32 @@ function studio(): THREE.Scene {
   return s;
 }
 
+/** Soft streaky cloud, drawn once from layered noise and fading out at the edges. */
+function cloudCover(): THREE.CanvasTexture {
+  const w = 512;
+  const h = 256;
+  return drawing(w, h, (g) => {
+    let seed = 7;
+    const table = Array.from({ length: 4096 }, () => (seed = (seed * 16807) % 2147483647) / 2147483647);
+    const at = (x: number, y: number) => table[(y & 63) * 64 + (x & 63)];
+    const noise = (x: number, y: number) => {
+      const i = Math.floor(x);
+      const j = Math.floor(y);
+      const u = ease(x - i);
+      return mix(mix(at(i, j), at(i + 1, j), u), mix(at(i, j + 1), at(i + 1, j + 1), u), ease(y - j));
+    };
+    const image = g.createImageData(w, h);
+    for (let y = 0; y < h; y++)
+      for (let x = 0; x < w; x++) {
+        let sum = 0;
+        for (let o = 0, k = 0.5, f = 1; o < 6; o++, k /= 2, f *= 2.03) sum += noise((x / 95 + y / 190) * f + 9 * o, (y / 34) * f + 5 * o) * k;
+        const edge = ease(clamp(Math.min(x / 90, (w - x) / 90, y / 50, (h - y) / 70)));
+        image.data.set([255, 255, 255, 255 * clamp((sum - 0.5) * 3.6) * edge], (y * w + x) * 4);
+      }
+    g.putImageData(image, 0, 0);
+  });
+}
+
 export class World {
   readonly state: WorldState = { arrival: 0, level: 0, drift: 0, scroll: 0 };
   /** Sky colours for the page to paint behind the canvas. */
@@ -85,18 +112,21 @@ export class World {
   private readonly stars: THREE.Points;
   private readonly disc: THREE.Mesh<THREE.CircleGeometry, THREE.MeshBasicMaterial>;
   private readonly clouds = new THREE.Group();
-  private readonly cloudMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.9, fog: false });
+  private readonly cloudMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.9, fog: false, depthWrite: false });
   private readonly eye = new THREE.Vector3();
   private readonly aim = new THREE.Vector3();
   private readonly tint = new THREE.Color();
   private width = 1;
   private height = 1;
+  private shadowMark = '';
+  private saving = 0;
 
   constructor(canvas: HTMLCanvasElement) {
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
     this.renderer.toneMapping = THREE.NeutralToneMapping;
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    this.renderer.shadowMap.autoUpdate = false;
     const pmrem = new THREE.PMREMGenerator(this.renderer);
     this.scene.environment = pmrem.fromScene(studio(), 0.03).texture;
     pmrem.dispose();
@@ -125,17 +155,11 @@ export class World {
     );
     this.disc = new THREE.Mesh(new THREE.CircleGeometry(6, 64), new THREE.MeshBasicMaterial({ color: 0xfff0c9, fog: false, transparent: true }));
     this.scene.add(this.stars, this.disc);
-    for (let i = 0; i < 9; i++) {
-      const c = new THREE.Group();
-      for (let j = 0; j < 4; j++) {
-        const puff = new THREE.Mesh(new THREE.CircleGeometry(2 + ((i + j) % 3) * 0.8, 32), this.cloudMat);
-        puff.position.set(j * 2.4 - 3.6, (j % 2) * 0.9, 0);
-        puff.scale.y = 0.62;
-        c.add(puff);
-      }
-      c.position.set(-62 + ((i * 47) % 124), 12 + i * 4.4, FRONT - 60 - (i % 3) * 6);
-      c.scale.setScalar(0.8 + (i % 3) * 0.35);
-      this.clouds.add(c);
+    this.cloudMat.map = cloudCover();
+    for (const [x, y, w] of [[-78, 58, 150], [72, 50, 140], [-4, 84, 190]]) {
+      const sheet = new THREE.Mesh(new THREE.PlaneGeometry(w, w * 0.42), this.cloudMat);
+      sheet.position.set(x, y, FRONT - 125);
+      this.clouds.add(sheet);
     }
     this.scene.add(this.clouds);
   }
@@ -143,19 +167,34 @@ export class World {
   resize(width: number, height: number): void {
     this.width = width;
     this.height = height;
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, [1.75, 1, 0.75][this.saving]));
     this.renderer.setSize(width, height, false);
     this.camera.aspect = width / height;
+  }
+
+  /** Called when frames are arriving slowly: first a coarser picture, then no shadows either. False once there is nothing left to give up. */
+  lighten(): boolean {
+    if (this.saving >= 2) return false;
+    this.saving++;
+    if (this.saving === 2) this.sun.castShadow = false;
+    this.resize(this.width, this.height);
+    return true;
   }
 
   render(): void {
     const { arrival: a, level, scroll } = this.state;
     this.gate.pose(ease(span(a, 0.24, 0.42)), ease(span(a, 0.44, 0.52)), ease(span(a, 0.54, 0.7)));
     this.gate.visible = level < 1;
-    this.building.pose(ease(span(level, 0.05, 0.9)), level - 1, scroll);
+    this.building.pose(level, level - 1, scroll);
     this.clouds.position.x = scroll * 0.35 - 3;
     this.paintSky(level > 0 ? level : a * 0.6);
     this.placeCamera(a, level);
+    // Redrawing shadows is the heaviest part of a frame, so it only happens once things have moved enough to notice.
+    const mark = `${Math.round(a * 70)}/${Math.round(level * 34)}/${Math.round(scroll * 7)}`;
+    if (mark !== this.shadowMark) {
+      this.shadowMark = mark;
+      this.renderer.shadowMap.needsUpdate = true;
+    }
     this.renderer.render(this.scene, this.camera);
   }
 
@@ -200,10 +239,14 @@ export class World {
     const d = (view: number) => view / 2 / Math.tan(THREE.MathUtils.degToRad(15));
     const side = tall ? 0 : 0.235;
     return {
-      gate: { at: [0, tall ? 5 : 3.6, tall ? Math.max(28, 8.4 / Math.tan(THREE.MathUtils.degToRad(15)) / (this.width / this.height)) : 28], look: [0, tall ? -0.6 : 2.35, 0], shift: 0 },
+      // Wide screens see the whole gate, tall ones the spire and the way in.
+      gate: tall
+        ? { at: [4.4, 5, Math.max(30, 9 / Math.tan(THREE.MathUtils.degToRad(15)) / (this.width / this.height))], look: [4.4, 1.4, 0], shift: 0 }
+        : { at: [3, 3.2, Math.max(36, 16 / Math.tan(THREE.MathUtils.degToRad(15)) / (this.width / this.height))], look: [-1, 2.6, 0], shift: 0 },
       lock: { at: [1.9, 2.9, 5.4], look: [0, 1.95, 0.5], shift: 0 },
       way: { at: [0, 3.2, -9], look: [0, 8, FRONT], shift: 0 },
-      whole: { at: [tall ? 0 : -2.5, 11, FRONT + d(36)], look: [0, 14.2, FRONT], shift: tall ? 0 : 0.12 },
+      // From the corner, so the front and the side both show.
+      whole: { at: [tall ? 17 : 24, 7.5, FRONT + d(31)], look: [0, 12.6, FRONT - 2], shift: tall ? 0 : 0.12 },
       floor: (n) => {
         const y = BASE + n * LEVEL + 1.75;
         return { at: [tall ? -1.2 : -3.6, y + 1.2, FRONT + d(tall ? 11 : 8.9)], look: [tall ? 0 : 0.25, y, FRONT - 2.5], shift: side };
@@ -251,36 +294,49 @@ export class World {
     }
     this.sun.target.position.copy(near);
     if (level > 0 || a > 0.8) this.sun.position.set(near.x - 16, near.y + 17, near.z + 30);
-    else this.sun.position.set(-15, 19, -24);
+    else this.sun.position.set(16, 24, 20);
     this.room.position.set(0.6, this.aim.y + 1, FRONT - 1.6);
     const back = Math.max(0, s.gate.at[2] - 28) * (1 - span(a, 0.1, 0.24));
-    this.fog.near = back + mix(18, 70, span(a, 0.55, 0.95));
-    this.fog.far = back + mix(105, 230, span(a, 0.55, 0.95));
+    this.fog.near = back + mix(55, 70, span(a, 0.55, 0.95));
+    this.fog.far = back + mix(200, 230, span(a, 0.55, 0.95));
   }
 
   private grounds(): Kit {
     const k = new Kit(this.paints);
     const p = this.paints;
-    k.box(420, 0.1, 420, p.matte(0xcfe8c4, 1), [0, -0.12, -120]);
-    k.box(60, 0.1, 90, p.matte(0xe6defa, 1), [0, -0.08, 44.6]);
-    k.box(9, 0.1, 82, p.matte(0xe6defa, 1), [0, -0.06, -36]);
+    k.box(420, 0.1, 420, p.surface('grass', 0x7dad62, 3), [0, -0.12, -120]);
+    k.box(120, 0.1, 90, p.surface('paving', PAVING, 6), [0, -0.08, 44.6]);
+    k.box(9, 0.1, 82, p.surface('asphalt', 0x9da2ad, 3), [0, -0.06, -36]);
     for (const s of [-1, 1]) k.box(0.3, 0.2, 72, p.matte(PAPER), [s * 4.6, 0, -37]);
     for (let i = 0; i < 9; i++) k.box(0.18, 0.02, 2.4, p.matte(0xffffff), [0, 0, -5 - i * 7]);
-    k.rod(9.5, 0.12, p.matte(0xe6defa, 1), [0, -0.02, -46], undefined, 9.5, 64);
+    k.rod(9.5, 0.12, p.matte(PAVING, 1), [0, -0.02, -46], undefined, 9.5, 64);
     // Fountain in the forecourt
     k.rod(2.5, 0.5, p.matte(PAPER), [0, 0.25, -46], undefined, 2.5, 48);
     k.rod(2.2, 0.08, p.matte(0x6fb6ff, 0.15), [0, 0.5, -46], undefined, 2.2, 48);
     k.rod(0.24, 1.3, p.brass, [0, 1, -46], undefined, 0.12);
     k.rod(0.4, 0.1, p.brass, [0, 1.65, -46], undefined, 0.85, 32);
+    // Water, forecourt parking and beds by the drive
+    for (let i = 0; i < 8; i++) {
+      const t = (i / 8) * Math.PI * 2;
+      k.rod(0.03, 0.9, p.matte(0xd8ecff, 0.2), [Math.cos(t) * 1.15, 0.95, -46 + Math.sin(t) * 1.15], [Math.sin(t) * 0.55, 0, -Math.cos(t) * 0.55], 0.015, 6);
+    }
+    k.box(8, 0.1, 13, p.surface('asphalt', 0x9da2ad, 3), [13.4, -0.05, -56]);
+    for (let i = 0; i < 5; i++) k.box(5, 0.02, 0.12, p.matte(0xffffff), [14.6, 0.02, -61.6 + i * 2.8]);
+    k.car(0x2459ff, [14.4, 0, -60.2], -Math.PI / 2);
+    k.car(0xf3f4f6, [14.4, 0, -54.6], -Math.PI / 2);
+    k.car(0xe2352b, [-6.9 + 9.1, 0, -30], Math.PI);
+    for (const s of [-1, 1]) for (let i = 0; i < 3; i++) k.shrubs(3.6, [s * (13 + i * 5), 0.15, -68.5], 1, 0xff9ab0);
     for (let i = 0; i < 7; i++)
       for (const s of [-1, 1]) {
-        k.tree([s * 7.6, 0, -9 - i * 8], 1.1 + (i % 3) * 0.12, i % 2 ? 0x2f9b6a : 0x3fae78);
+        // The right side stays low so the building can be seen from its corner.
+        if (s < 0) k.tree([-7.6, 0, -9 - i * 8], 1.1 + (i % 3) * 0.12, i % 2 ? 0x4d8440 : 0x6a9c4a);
+        else k.soft(1, 0.8, 5.6, p.matte(0x4d8440, 1), [7, 0.4, -9 - i * 8], undefined, 0.3);
         k.rod(0.05, 3, p.matte(INK), [s * 5.3, 1.5, -13 - i * 8]);
         k.ball(0.22, p.lamp(0xffe3a1, 0.7, 3), [s * 5.3, 3.1, -13 - i * 8]);
       }
-    for (const s of [-1, 1]) for (let i = 0; i < 4; i++) k.tree([s * (11 + i * 3.6), 0, FRONT - 4 - (i % 2) * 5], 1.3 + (i % 2) * 0.3, 0x268a5c);
+    for (const s of [-1, 1]) for (let i = 0; i < 4; i++) k.tree([s * (14.5 + i * 3.6), 0, FRONT - 3 - (i % 2) * 5], 1.3 + (i % 2) * 0.3, 0x268a5c);
     // The rest of the city
-    const tones = [0xb8b2ea, 0xa79fe0, 0xc9c4f3];
+    const tones = [0xb3c3d8, 0xa3b6cf, 0xc3d0e0];
     for (let i = 0; i < 26; i++) {
       const x = -98 + i * 7.9 + ((i * 13) % 5);
       const h = 9 + ((i * 37) % 23);

@@ -14,6 +14,8 @@ export interface Project {
   description: string;
   /** Three short specifics, shown beside the hackathon builds. */
   facts?: string[];
+  /** When, by whom and with what it was built. */
+  details?: { label: string; text: string }[];
   visual: ProjectVisual;
   visualLabel: string;
   links: LinkItem[];
@@ -98,6 +100,11 @@ export const HACKATHON_BUILDS: Project[] = [
       'Generates Jest or Pytest tests that expect a 403',
       'Runs on Atlassian Forge, with sign-offs hashed in SHA-256',
     ],
+    details: [
+      { label: 'Built', text: 'December 2026, solo' },
+      { label: 'Tools', text: 'Atlassian Forge, MCP, Node.js, Jira and Confluence' },
+      { label: 'How it works', text: 'Three tools: read the threat context, write the tests, record the sign-off' },
+    ],
     visual: 'signoff',
     visualLabel: 'A Jira ticket is flagged for a data access risk, a test is written that expects a 403 response, and the ticket is stamped as verified.',
     links: [
@@ -117,11 +124,17 @@ export const HACKATHON_BUILDS: Project[] = [
       'One click stops every running agent',
       'Receipts can be verified offline, with no server',
     ],
+    details: [
+      { label: 'Built', text: 'December 2026, solo' },
+      { label: 'Tools', text: 'JavaScript, WebCrypto, IndexedDB, Gemini API and a Chrome extension' },
+      { label: 'How it works', text: 'Your browser signs the rules, and each agent down the chain can only narrow them' },
+    ],
     visual: 'limits',
     visualLabel: 'Spending limits drawn to scale. You sign for 500 dollars, the orchestrator gets 400 and the helper gets 250. A hidden instruction asking for 1,200 dollars is blocked.',
     links: [
       { label: 'Open the live demo', href: 'https://kanangandhi93.github.io/verichain-agent/', external: true },
       { label: 'Watch the demo', href: 'https://youtu.be/6OAwMOxQUIY', external: true },
+      { label: 'Check a receipt', href: 'https://kanangandhi93.github.io/verichain-agent/verify-receipt.html', external: true },
       { label: 'Devpost', href: 'https://devpost.com/software/verichain-agent', external: true },
       { label: 'GitHub', href: 'https://github.com/kanangandhi93/verichain-agent', external: true },
     ],
@@ -136,6 +149,11 @@ export const HACKATHON_BUILDS: Project[] = [
       'Checks up to four pages from a single link',
       'Scores the risk from 0 to 100',
       'Keeps scraped text fenced off from its own instructions',
+    ],
+    details: [
+      { label: 'Built', text: 'December 2026' },
+      { label: 'Tools', text: 'n8n Cloud, Olostep, Google Gemini and plain JavaScript' },
+      { label: 'Theme', text: 'Build AI that real people use' },
     ],
     visual: 'clauses',
     visualLabel: 'Four policy pages are scanned and the risky clauses in each are highlighted.',
@@ -157,10 +175,16 @@ export const HACKATHON_BUILDS: Project[] = [
       'If the AI check goes down, payments stop rather than slip through',
       '60 automated test suites',
     ],
+    details: [
+      { label: 'Built', text: 'October 2026, solo' },
+      { label: 'Track', text: 'Autonomous agent commerce and fintech' },
+      { label: 'Tools', text: 'Node.js, Express, PayPal Orders API v2 and Gemini 1.5' },
+    ],
     visual: 'gates',
     visualLabel: 'One hundred malicious payloads arrive. Thirty-eight are stopped by the first gate and the rest move on to the second.',
     links: [
       { label: 'Watch the demo', href: 'https://youtu.be/2_1kc6dqQbE', external: true },
+      { label: 'Longer walkthrough', href: 'https://www.loom.com/share/7d3de0a2bc9f4cd8be16d7e94b46700a', external: true },
       { label: 'Devpost', href: 'https://devpost.com/software/promptpay-guard', external: true },
       { label: 'GitHub', href: 'https://github.com/kanangandhi93/promptpay-guard', external: true },
     ],

@@ -1,5 +1,6 @@
 import * as THREE from 'three';
-import { FONT, INK, Kit, PAPER, Paints, drawing } from './kit';
+import { furnish } from './props';
+import { CHARCOAL, FONT, INK, Kit, PAPER, Paints, STONE, drawing } from './kit';
 
 export const LEVEL = 3.7;
 export const BASE = 0.35;
@@ -31,9 +32,33 @@ const codeScreen = (bg: string, a: string, b: string) =>
     }
   });
 
+/** How far floor `n` has swung open, 0 to 1. Each starts only once the reader has left the floor below. */
+const opened = (level: number, n: number): number => {
+  const t = Math.min(1, Math.max(0, (level - n - 0.2) / 0.75));
+  return t * t * (3 - 2 * t);
+};
+
+const facadeGlass = () =>
+  new THREE.MeshStandardMaterial({ color: 0x7fa3c4, metalness: 0.6, roughness: 0.08, transparent: true, opacity: 0.4, depthWrite: false });
+
+/** Glass is drawn last and lets the sun through. */
+function clear(kit: Kit, glass: THREE.Material): Kit {
+  kit.traverse((o) => {
+    if (o instanceof THREE.Mesh && o.material === glass) {
+      o.castShadow = o.receiveShadow = false;
+      o.renderOrder = 2;
+    }
+  });
+  return kit;
+}
+
 /** Six furnished levels, a terrace with a hoarding, and a front that opens like a doll's house. */
 export class Building extends THREE.Group {
-  private readonly doors: THREE.Group[] = [];
+  /** Ground floor leaves, left then right, and the instanced leaves of the floors above. */
+  private readonly entrance: THREE.Group[] = [];
+  private readonly leaves: THREE.InstancedMesh[][] = [];
+  private readonly extras: ReturnType<typeof furnish>[] = [];
+  private readonly swing = new THREE.Object3D();
   private readonly car = new THREE.Group();
   private readonly wheel = new THREE.Group();
   private readonly belt = new THREE.Group();
@@ -68,16 +93,39 @@ export class Building extends THREE.Group {
       kit.position.y = BASE + 0.1 + i * LEVEL;
       this.add(kit);
     });
+    for (let floor = 0; floor <= WALLS.length; floor++) {
+      const extra = furnish(paints, floor);
+      extra.group.position.y = floor < WALLS.length ? BASE + 0.1 + floor * LEVEL : TOP;
+      this.extras.push(extra);
+      this.add(extra.group);
+    }
     this.movers();
     this.terrace();
     this.front();
+    this.surround();
     this.lift();
   }
 
-  /** @param at level the lift is passing, 0 = ground, 6 = terrace */
-  pose(open: number, at: number, scroll: number): void {
-    this.doors.forEach((d, i) => (d.rotation.y = (i ? 1 : -1) * open * 2.85));
+  /**
+   * @param level where the reader is: floor `n` is reached at `n + 1`, and its front opens on the way there
+   * @param at level the lift is passing, 0 = ground, 6 = terrace
+   */
+  pose(level: number, at: number, scroll: number): void {
+    [-1, 1].forEach((s, side) => {
+      this.entrance[side].rotation.y = s * opened(level, 0) * 2.85;
+      for (let floor = 1; floor < WALLS.length; floor++) {
+        this.swing.position.set((s * W) / 2, BASE + floor * LEVEL, 0.14);
+        this.swing.rotation.y = s * opened(level, floor) * 2.85;
+        this.swing.updateMatrix();
+        for (const part of this.leaves[side]) part.setMatrixAt(floor - 1, this.swing.matrix);
+      }
+      for (const part of this.leaves[side]) part.instanceMatrix.needsUpdate = true;
+    });
     this.car.position.y = BASE + 0.15 + Math.min(6, Math.max(0, at)) * LEVEL;
+    // Only the floors in view need to move
+    this.extras.forEach((extra, floor) => {
+      if (level < 1 || Math.abs(level - 1 - floor) < 1.8) extra.step(scroll);
+    });
     this.wheel.rotation.z = -scroll * 5;
     this.fan.rotation.y = scroll * 16;
     this.arm.rotation.z = Math.sin(scroll * 7) * 0.28;
@@ -180,46 +228,11 @@ export class Building extends THREE.Group {
 
   private hackathon(k: Kit): void {
     const p = this.paints;
-    const names: [string, string, string][] = [
-      ['Sentinel', 'MCP', '#9ed3ff'], ['VeriChain', 'Agent', '#ffb8dc'], ['ClauseGuard', 'AI', '#ff9a85'], ['PromptPay', 'Guard', '#a5e3bd'],
-    ];
-    names.forEach(([a, b, c], i) => {
-      const poster = drawing(420, 560, (g) => {
-        fill(g, c, 420, 560);
-        text(g, a, 34, 86, 62, '#1b1440', 'left', 352);
-        text(g, b, 34, 154, 62, '#1b1440', 'left', 352);
-        g.fillStyle = '#1b1440';
-        g.strokeStyle = '#1b1440';
-        g.lineWidth = 16;
-        if (i === 0) { g.beginPath(); g.arc(210, 370, 104, 0, 7); g.stroke(); g.lineWidth = 26; g.beginPath(); g.moveTo(160, 372); g.lineTo(198, 410); g.lineTo(264, 332); g.stroke(); }
-        if (i === 1) [0, 1, 2].forEach((n) => g.fillRect(50 + n * 112, 370 - (100 - n * 28), 98, (100 - n * 28) * 2));
-        if (i === 2) { g.fillStyle = '#fff'; g.fillRect(100, 240, 220, 270); [0, 1, 2, 3, 4].forEach((n) => { g.fillStyle = n % 2 ? '#e2352b' : '#b9b5d6'; g.fillRect(126, 272 + n * 46, 168 - n * 14, 20); }); }
-        if (i === 3) { g.fillRect(250, 230, 26, 280); for (let n = 0; n < 15; n++) { g.fillStyle = n % 3 ? '#1b1440' : '#e2352b'; g.beginPath(); g.arc(80 + (n % 5) * 34, 290 + Math.floor(n / 5) * 70, 14, 0, 7); g.fill(); } g.beginPath(); g.fillStyle = '#1b1440'; g.arc(338, 370, 24, 0, 7); g.fill(); }
-      });
-      k.screen(1.5, 2, p.picture(poster, 0.45, 0.8), [-3.15 + i * 1.82, 2.05, -6.42], 0, false);
-    });
-    // One long table, four laptops, four people
-    k.desk(6.4, [-0.3, 0, -3.7], 0xffffff, 1.3);
-    [0xe2352b, 0x2459ff, 0x0c8f58, 0xd41f86].forEach((c, i) => {
-      const x = -2.7 + i * 1.6;
-      k.chair(i % 2 ? 0xff7a5f : 0x2459ff, [x, 0, -4.7], 0);
-      k.person(c, [x, 0, -4.65], 0, true, [0xb9784f, 0x8a5636, 0xd09a6e, 0x9b6240][i]);
-      k.soft(0.56, 0.03, 0.4, p.steel, [x, 0.85, -3.75], undefined, 0.01);
-      k.soft(0.56, 0.38, 0.03, p.steel, [x, 1.03, -3.54], [0.25, 0, 0], 0.01);
-      k.rod(0.055, 0.14, p.lit(0xffffff), [x + 0.5, 0.9, -3.5], undefined, 0.065, 14);
-    });
-    k.soft(0.7, 0.07, 0.7, p.lit(0xe9c79a), [-0.3, 0.86, -3.4], [0, 0.4, 0], 0.02);
-    // Bean bags and bunting
+    // Bean bags
     const bag = new THREE.SphereGeometry(0.55, 24, 16);
     bag.scale(1, 0.72, 1);
-    k.put(bag, p.lit(0xd41f86), [3.55, 0.36, -2]);
-    k.put(bag.clone(), p.lit(0x2459ff), [2.4, 0.36, -1.4]);
-    for (let i = 0; i < 14; i++) {
-      const t = i / 13;
-      const flag = new THREE.CylinderGeometry(0.17, 0, 0.36, 3, 1);
-      flag.scale(1, 1, 0.15);
-      k.put(flag, p.lit([0xe2352b, 0x2459ff, 0xffffff, 0x0c8f58][i % 4]), [-4 + t * 8, 3.22 - Math.sin(t * Math.PI * 2) ** 2 * 0.24, -1.1]);
-    }
+    k.put(bag, p.lit(0xd41f86), [3.75, 0.36, -0.95]);
+    k.put(bag.clone(), p.lit(0x2459ff), [-3.65, 0.36, -0.9]);
   }
 
   private workshop(k: Kit): void {
@@ -390,30 +403,188 @@ export class Building extends THREE.Group {
     this.add(k);
   }
 
-  /** The glass front, in two halves hinged at the building's edges. */
+  /**
+   * The facade. Every floor has its own pair of leaves hinged at the building's edges, so the rooms open one at a time.
+   * The ground floor carries the entrance canopy. The five floors above are alike, so they are drawn as instances.
+   */
   private front(): void {
-    const p = this.paints;
-    const glass = new THREE.MeshStandardMaterial({ color: 0x7fb0ff, metalness: 0.75, roughness: 0.16 });
-    const h = TOP - BASE - 0.1;
+    const glass = facadeGlass();
     for (const s of [-1, 1]) {
-      const hinge = new THREE.Group();
-      hinge.position.set((s * W) / 2, BASE, 0.14);
-      const k = new Kit(p);
-      const w = W / 2 - 0.02;
-      const x = (-s * w) / 2;
-      k.box(w, h, 0.07, glass, [x, h / 2, 0]);
-      for (let i = 0; i <= 6; i++) k.box(w, i === 0 || i === 6 ? 0.3 : 0.42, 0.16, p.matte(PAPER), [x, Math.min(h - 0.15, Math.max(0.15, i * LEVEL)), 0]);
-      for (let i = 0; i <= 4; i++) k.box(0.1, h, 0.14, p.matte(INK, 0.5), [-s * Math.min(w - 0.05, Math.max(0.05, (w * i) / 4)), h / 2, 0]);
-      for (let i = 0; i < 6; i++) k.box(w, 0.05, 0.12, p.matte(INK, 0.5), [x, i * LEVEL + 1.25, 0]);
-      WALLS.forEach((c, i) => k.box(w - 0.3, 0.13, 0.18, p.matte(c), [x, i * LEVEL + LEVEL - 0.02, 0.02]));
-      // Entrance
-      k.box(1.2, 2.5, 0.12, p.brass, [-s * (w - 0.62), 1.35, 0.03]);
-      k.box(1.02, 2.3, 0.14, glass, [-s * (w - 0.62), 1.3, 0.04]);
-      hinge.add(k.bake());
-      this.doors.push(hinge);
-      this.add(hinge);
+      const ground = new THREE.Group();
+      ground.position.set((s * W) / 2, BASE, 0.14);
+      ground.add(clear(this.leaf(s, true, glass), glass));
+      this.entrance.push(ground);
+      this.add(ground);
+      const upper: THREE.InstancedMesh[] = [];
+      clear(this.leaf(s, false, glass), glass).children.forEach((o) => {
+        const part = o as THREE.Mesh;
+        const many = new THREE.InstancedMesh(part.geometry, part.material as THREE.Material, WALLS.length - 1);
+        many.castShadow = part.castShadow;
+        many.receiveShadow = part.receiveShadow;
+        many.renderOrder = part.renderOrder;
+        many.frustumCulled = false;
+        upper.push(many);
+        this.add(many);
+      });
+      this.leaves.push(upper);
     }
-    this.doors.reverse();
+  }
+
+  /** One half of one floor's front, with its hinge at the origin. */
+  private leaf(s: number, ground: boolean, glass: THREE.Material): Kit {
+    const p = this.paints;
+    const k = new Kit(p);
+    const dark = p.matte(CHARCOAL, 0.5);
+    const trim = p.matte(0x6a6e78, 0.4);
+    const stone = p.surface('stone', STONE, 3.7);
+    const slot = p.lamp(0xfff1d2, 0.7, 2.6);
+    // Portal pier, measured from the middle: outer edge, inner edge.
+    const [outer, inner] = s < 0 ? [3, 2.05] : [2, 0.9];
+    const w = W / 2 - 0.02;
+    const h = LEVEL - 0.01;
+    /** Box from `a` to `b` out from the middle, `y0` to `y1` up, `z0` to `z1` forward. */
+    const block = (m: THREE.Material, a: number, b: number, y0: number, y1: number, z0: number, z1: number) =>
+      k.box(Math.abs(b - a), y1 - y0, z1 - z0, m, [s * ((a + b) / 2 - W / 2), (y0 + y1) / 2, (z0 + z1) / 2]);
+    block(glass, 0.01, w, 0, h, -0.02, 0.02);
+    // Mullions with bright caps, closer together inside the portal
+    for (let i = 1; i <= 3; i++) {
+      const x = outer + ((w - outer) * i) / 3;
+      block(dark, x - 0.04, x + 0.04, 0, h, -0.05, 0.08);
+      block(trim, x - 0.015, x + 0.015, 0.2, h - 0.4, 0.08, 0.1);
+    }
+    for (let x = 0.01; x < inner; x += 0.68) block(dark, x, x + 0.05, 0, h, -0.05, 0.08);
+    block(dark, 0.01, inner, h - 0.12, h, -0.05, 0.1);
+    block(dark, 0.01, inner, 0, 0.12, -0.05, 0.1);
+    if (!ground) block(dark, 0.01, inner, LEVEL / 2 - 0.03, LEVEL / 2 + 0.03, -0.05, 0.08);
+    block(dark, outer, w, 0.95, 1, -0.05, 0.08);
+    // Charcoal band, with a drip line and a strip of light tucked beneath it
+    const reach = s > 0 ? 0.5 : 0.36;
+    block(dark, outer, W / 2 + 0.3, h - 0.42, h, -0.05, reach);
+    block(trim, outer, W / 2 + 0.31, h - 0.45, h - 0.42, -0.05, reach + 0.015);
+    block(slot, outer + 0.1, w - 0.1, h - 0.47, h - 0.45, 0.14, 0.2);
+    block(dark, outer, W / 2 + 0.3, 0, 0.2, -0.05, reach);
+    // Stone pier
+    block(stone, inner, outer, 0, h, -0.05, 0.95);
+    if (s > 0) block(slot, 1.38, 1.5, ground ? 0.4 : 0, ground ? 2.7 : h, 0.9, 0.98);
+    if (!ground) return k.bake();
+
+    // Entrance canopy: charcoal slab, timber soffit, downlights and a stone-clad pier at the corner
+    const edge = s < 0 ? 4.1 : 3.1;
+    block(dark, 0, edge, h - 0.7, h, 0.1, 2.9);
+    block(trim, 0, edge + 0.01, h - 0.4, h - 0.37, 0.1, 2.915);
+    block(p.surface('planks', 0xb8743f, 2.4, 0.7), 0, edge - 0.12, h - 0.76, h - 0.7, 0.1, 2.8);
+    for (let x = 0.45; x < edge - 0.3; x += 0.9) for (const z of [0.7, 1.45, 2.2]) {
+      block(dark, x - 0.04, x + 0.2, h - 0.78, h - 0.76, z - 0.04, z + 0.2);
+      block(slot, x, x + 0.16, h - 0.79, h - 0.77, z, z + 0.16);
+    }
+    block(p.surface('stone', 0x5b5e67, 1.9), edge - 0.8, edge, -0.05, h - 0.7, 1.75, 2.7);
+    block(slot, edge - 0.84, edge - 0.79, 0.4, h - 1, 2.18, 2.27);
+    // Doors with pull bars and a kick plate
+    for (const x of [0.02, 0.84]) block(p.brass, x, x + 0.05, 0.05, 2.45, 0.02, 0.14);
+    block(p.brass, 0.02, 0.89, 2.4, 2.48, 0.02, 0.14);
+    block(p.brass, 0.07, 0.84, 0.05, 0.25, 0.02, 0.1);
+    block(p.steel, 0.16, 0.2, 0.75, 1.75, 0.14, 0.2);
+    return k.bake();
+  }
+
+  /** What stays put when the front opens: roof edge, side walls and planting. */
+  private surround(): void {
+    const p = this.paints;
+    const k = new Kit(p);
+    const dark = p.matte(CHARCOAL, 0.5);
+    const stone = p.surface('stone', STONE, 3.7);
+    const glass = facadeGlass();
+    // Overhanging roof, with the head of the portal in front of it
+    k.box(0.75, 0.4, D + 0.9, dark, [W / 2 + 0.3, TOP + 0.22, -D / 2 + 0.3]);
+    k.box(0.75, 0.4, D + 0.9, dark, [-W / 2 - 0.3, TOP + 0.22, -D / 2 + 0.3]);
+    k.box(W + 1.3, 0.36, 0.75, dark, [0, TOP + 0.21, 0.55]);
+    k.box(5, 0.5, 1.12, stone, [-0.5, TOP + 0.28, 0.56]);
+    for (const s of [-1, 1]) {
+      this.wing(k, s, glass);
+      // Planters clear of the swinging front
+      k.box(5.4, 0.55, 1.5, dark, [s * 8, 0.27, 3.9]);
+      k.box(5.5, 0.06, 1.6, p.surface('stone', 0xc9cbd0, 2), [s * 8, 0.57, 3.9]);
+      k.shrubs(5, [s * 8, 0.7, 3.9], 1, s > 0 ? 0xffd566 : 0xffffff);
+      // Handrails and slim bollard lights by the steps
+      for (const z of [2.5, 3.6]) k.rod(0.025, 0.95, p.steel, [s * 4.15 - 0.5, 0.55, z], undefined, 0.025, 8);
+      k.rod(0.03, 1.4, p.steel, [s * 4.15 - 0.5, 1.02, 3.05], [Math.PI / 2, 0, 0], 0.03, 8);
+      for (const z of [6.2, 9]) {
+        k.rod(0.08, 0.8, dark, [s * 5.4, 0.4, z]);
+        k.rod(0.085, 0.14, p.lamp(0xffe3a1, 0.8, 3), [s * 5.4, 0.82, z]);
+      }
+      for (const x of [6, 8, 10]) k.ball(0.1, p.lamp(0xffe3a1, 0.6, 3), [s * x, 0.4, 4.7]);
+    }
+    for (let i = 0; i < 3; i++) {
+      k.box(8.2 + i * 0.4, 0.1, 0.5, p.surface('stone', 0xd9dade, 2), [-0.5, 0.25 - i * 0.1, 2.2 + i * 0.45]);
+      k.box(8.2 + i * 0.4, 0.02, 0.05, p.brass, [-0.5, 0.305 - i * 0.1, 2.42 + i * 0.45]);
+    }
+    k.box(2.2, 0.03, 1.2, p.matte(0x3a3d46, 1), [0, 0.365, 1.1]);
+    this.add(clear(k.bake(), glass));
+  }
+
+  /** An office wing beside the rooms, set back so the open front and the lift stand clear of it. */
+  private wing(k: Kit, s: number, glass: THREE.Material): void {
+    const p = this.paints;
+    const dark = p.matte(CHARCOAL, 0.5);
+    const stone = p.surface('stone', STONE, 3.7);
+    const trim = p.matte(0x6a6e78, 0.4);
+    const floors = 5;
+    const front = s > 0 ? -2.8 : -1.9;
+    const back = -9;
+    const wide = 5.4;
+    const deep = front - back;
+    const x = s * (W / 2 + 0.05 + wide / 2);
+    const z = (front + back) / 2;
+    const side = s * (W / 2 + 0.05 + wide);
+    const top = BASE + floors * LEVEL;
+    // Furniture behind the glass throws no shadows, which keeps it cheap
+    const inside = new Kit(p);
+    for (let i = 0; i < floors; i++) {
+      const y = BASE + i * LEVEL;
+      inside.box(wide - 0.3, LEVEL, 0.1, p.lit(0xe8cfa4, 0.75, 0.16), [x, y + LEVEL / 2, back + 1.2]);
+      inside.box(wide - 0.3, 0.12, deep - 0.3, p.lit(0xe4e0d6, 0.4), [x, y + 0.06, z]);
+      for (const d of [0.9, 2.6]) for (const c of [-1.6, 0, 1.6]) inside.box(1, 0.05, 0.14, p.lamp(0xfff3d6, 0.6, 2.2), [x + c, y + LEVEL - 0.5, front - d]);
+      [-1.7, 0, 1.7].forEach((c, n) => {
+        inside.desk(1.3, [x + c, y + 0.1, front - 1.5], 0xd9c3a0, 0.7);
+        inside.box(0.55, 0.36, 0.05, p.lit(INK, 0.2), [x + c, y + 1.2, front - 1.62]);
+        if ((i + n) % 2) inside.person([0x2459ff, 0xff7a5f, 0x1b9a68][(i * 2 + n) % 3], [x + c, y + 0.05, front - 2.3], 0, true, 0xb9784f, false);
+        else inside.chair([0xff7a5f, 0x2459ff, 0xffd566][n], [x + c, y + 0.05, front - 2.3], 0);
+      });
+      inside.plant([x - s * 2.2, y + 0.1, front - 0.7], 1, 0xf6f4ff);
+      // Pictures and a cupboard along the back wall
+      for (const c of [-1.5, 0.4]) inside.box(1.1, 0.75, 0.05, p.lit([0x9ed3ff, 0xffb8dc, 0xa5e3bd, 0xffd566, 0xff9a85][(i + (c > 0 ? 2 : 0)) % 5], 0.6), [x + c, y + 2, back + 1.28]);
+      inside.box(1, 1.7, 0.4, p.lit(0x8a5636, 0.4), [x + 1.8, y + 0.95, back + 1.45]);
+      if (i) k.box(wide + 0.45, 0.66, deep + 0.4, dark, [x + s * 0.2, y - 0.09, z + 0.2]);
+      if (i) k.box(wide + 0.47, 0.03, deep + 0.42, trim, [x + s * 0.2, y - 0.43, z + 0.2]);
+      k.box(wide, 0.05, 0.1, dark, [x, y + 1.05, front]);
+    }
+    k.box(wide + 0.9, 0.5, deep + 1, dark, [x + s * 0.4, top + 0.1, z + 0.4]);
+    inside.bake().children.forEach((o) => (o.castShadow = false));
+    this.add(inside);
+    this.roofPlant(k, x, top + 0.35, front);
+    k.box(wide, top - BASE, 0.03, glass, [x, (top + BASE) / 2, front]);
+    k.box(0.03, top - BASE, deep, glass, [side, (top + BASE) / 2, z]);
+    for (let i = 0; i <= 4; i++) k.box(0.08, top - BASE, 0.1, dark, [x - wide / 2 + (i * wide) / 4, (top + BASE) / 2, front]);
+    for (let d = 0.6; d < deep; d += 2) k.box(0.7, top - BASE, 0.5, stone, [side + s * 0.2, (top + BASE) / 2, front - d - 0.4]);
+  }
+
+  /** Plant on top of a wing: air handlers, a duct, solar panels and a guard rail. */
+  private roofPlant(k: Kit, x: number, y: number, front: number): void {
+    const p = this.paints;
+    const metal = p.matte(0xc6cad2, 0.5);
+    const dark = p.matte(CHARCOAL, 0.5);
+    for (const c of [-1.5, 0.1]) {
+      k.box(1.25, 0.85, 1.1, metal, [x + c, y + 0.5, front - 4.6]);
+      k.rod(0.4, 0.06, dark, [x + c, y + 0.95, front - 4.6], undefined, 0.4, 24);
+      for (let i = 0; i < 5; i++) k.box(1.05, 0.04, 0.04, dark, [x + c, y + 0.25 + i * 0.13, front - 4.03]);
+    }
+    k.box(3.6, 0.32, 0.4, metal, [x - 0.3, y + 0.25, front - 5.5]);
+    for (const c of [-1.6, -0.3, 1]) {
+      k.box(1.15, 0.05, 1.5, p.matte(0x24406e, 0.2), [x + c, y + 0.5, front - 2.2], [0.45, 0, 0]);
+      for (const d of [-0.3, 0, 0.3]) k.box(0.02, 0.06, 1.5, metal, [x + c + d, y + 0.505, front - 2.2], [0.45, 0, 0]);
+    }
+    for (let i = 0; i <= 6; i++) k.rod(0.025, 0.9, p.steel, [x - 2.6 + i * 0.87, y + 0.45, front - 0.1], undefined, 0.025, 8);
+    for (const r of [0.5, 0.9]) k.rod(0.025, 5.2, p.steel, [x, y + r, front - 0.1], [0, 0, Math.PI / 2], 0.025, 8);
   }
 
   /** Outside lift. Its car follows the reader up the building. */
@@ -421,7 +592,7 @@ export class Building extends THREE.Group {
     const p = this.paints;
     const x = W / 2 + 0.95;
     const k = new Kit(p);
-    const dark = p.matte(INK, 0.5);
+    const dark = p.matte(CHARCOAL, 0.5);
     for (const [dx, dz] of [[-0.75, 0], [0.75, 0], [-0.75, -1.5], [0.75, -1.5]]) k.box(0.1, TOP + 1.6, 0.1, dark, [x + dx, (TOP + 1.6) / 2, -1 + dz]);
     for (let i = 0; i <= 6; i++) k.box(1.6, 0.1, 1.6, dark, [x, BASE + i * LEVEL, -1.75]);
     k.soft(1.9, 0.25, 1.9, p.matte(PAPER), [x, TOP + 1.65, -1.75]);

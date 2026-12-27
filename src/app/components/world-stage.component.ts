@@ -12,7 +12,7 @@ import type { World } from '../scene/world';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<div #stage class="stage" aria-hidden="true"><canvas #canvas></canvas></div>`,
   styles: `
-    .stage { position: fixed; inset: 0; height: 100vh; height: 100lvh; background: linear-gradient(var(--sky-top, #aeb6ff), var(--sky-low, #ffd3bd)); }
+    .stage { position: fixed; inset: 0; height: 100vh; height: 100lvh; background: linear-gradient(var(--sky-top, #4f97e6), var(--sky-low, #e3effb)); }
     canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity 0.8s ease; }
     .ready canvas { opacity: 1; }
   `,
@@ -67,6 +67,22 @@ export class WorldStageComponent {
       dirty = true;
     };
 
+    // Average time between frames while the camera is moving. Weak machines get a lighter picture.
+    let pace = 16;
+    let counted = 0;
+    let last = 0;
+    const watch = (moving: boolean) => {
+      const t = performance.now();
+      const gap = t - last;
+      last = t;
+      if (!moving || document.hidden || gap > 1000) return;
+      pace += (gap - pace) * 0.08;
+      if (++counted > 30 && pace > 38 && world?.lighten()) {
+        counted = 0;
+        pace = 16;
+      }
+    };
+
     const tick = () => {
       let moving = false;
       for (const k of ['arrival', 'level', 'drift', 'scroll'] as const) {
@@ -77,6 +93,7 @@ export class WorldStageComponent {
           moving = true;
         }
       }
+      if (world) watch(moving);
       if (!world || !(moving || dirty)) return;
       dirty = false;
       Object.assign(world.state, now);

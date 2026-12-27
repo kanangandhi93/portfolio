@@ -5,6 +5,10 @@ import { LETTERS } from './letters';
 
 export const INK = 0x1b1440;
 export const PAPER = 0xf6f4ff;
+/** The architecture: gate, facade and frames. */
+export const WHITE = 0xf3f4f6;
+export const CHARCOAL = 0x2b2e36;
+export const STONE = 0xa9abb0;
 
 /** Shared materials. Anything made with `lit` glows from within once the sun goes down. */
 export class Paints {
@@ -18,6 +22,24 @@ export class Paints {
     const key = `${color}/${roughness}`;
     let mat = this.solid.get(key);
     if (!mat) this.solid.set(key, (mat = new THREE.MeshStandardMaterial({ color, roughness })));
+    return mat;
+  }
+
+  /** A matte material with a drawn grain, repeated at real size on every box. `size` is the width of one repeat in metres. */
+  surface(kind: Grain, color: number, size: number, night = 0): THREE.MeshStandardMaterial {
+    const key = `${kind}${color}/${size}/${night}`;
+    let mat = this.solid.get(key);
+    if (!mat) {
+      const map = grain(kind);
+      mat = new THREE.MeshStandardMaterial({ color, map, roughness: kind === 'planks' ? 0.55 : 0.9 });
+      mat.userData = { tile: size };
+      if (night) {
+        mat.emissive.set(color);
+        mat.emissiveMap = map;
+        this.glowing.push({ mat, day: 0.08, night });
+      }
+      this.solid.set(key, mat);
+    }
     return mat;
   }
 
@@ -67,7 +89,15 @@ export class Kit extends THREE.Group {
   }
 
   box(w: number, h: number, d: number, mat: THREE.Material, at: At, turn?: At): THREE.Mesh {
-    return this.put(new THREE.BoxGeometry(w, h, d), mat, at, turn);
+    const geo = new THREE.BoxGeometry(w, h, d);
+    const tile = mat.userData['tile'] as number | undefined;
+    if (tile) {
+      // Box faces come in the order +x, -x, +y, -y, +z, -z, four corners each.
+      const uv = geo.attributes['uv'] as THREE.BufferAttribute;
+      const faces = [[d, h], [d, h], [w, d], [w, d], [w, h], [w, h]];
+      for (let i = 0; i < 24; i++) uv.setXY(i, (uv.getX(i) * faces[i >> 2][0]) / tile, (uv.getY(i) * faces[i >> 2][1]) / tile);
+    }
+    return this.put(geo, mat, at, turn);
   }
 
   soft(w: number, h: number, d: number, mat: THREE.Material, at: At, turn?: At, r = 0.08): THREE.Mesh {
@@ -82,7 +112,9 @@ export class Kit extends THREE.Group {
     return this.put(new THREE.SphereGeometry(r, 24, 16), mat, at);
   }
 
-  person(shirt: number, at: At, facing = 0, seated = true, skin = 0xb9784f): void {
+  /** @param fine false for people only ever seen from afar */
+  person(shirt: number, at: At, facing = 0, seated = true, skin = 0xb9784f, fine = true): void {
+    const f = fine ? 1 : 0.5;
     const g = new THREE.Group();
     const m = (geo: THREE.BufferGeometry, mat: THREE.Material, p: At, t: At = [0, 0, 0]) => {
       const x = new THREE.Mesh(geo, mat);
@@ -95,14 +127,14 @@ export class Kit extends THREE.Group {
     const leg = this.paints.lit(INK, 0.35);
     const face = this.paints.lit(skin, 0.4);
     const hip = seated ? 0.62 : 0.95;
-    m(new THREE.CapsuleGeometry(0.2, 0.42, 6, 16), top, [0, hip + 0.38, 0]);
-    m(new THREE.SphereGeometry(0.17, 24, 18), face, [0, hip + 1.0, 0]);
-    m(new THREE.SphereGeometry(0.185, 24, 12, 0, Math.PI * 2, 0, 1.55), leg, [0, hip + 1.03, -0.02], [-0.25, 0, 0]);
+    m(new THREE.CapsuleGeometry(0.2, 0.42, 6 * f, 16 * f), top, [0, hip + 0.38, 0]);
+    m(new THREE.SphereGeometry(0.17, 24 * f, 18 * f), face, [0, hip + 1.0, 0]);
+    m(new THREE.SphereGeometry(0.185, 24 * f, 12 * f, 0, Math.PI * 2, 0, 1.55), leg, [0, hip + 1.03, -0.02], [-0.25, 0, 0]);
     for (const s of [-1, 1]) {
-      m(new THREE.CapsuleGeometry(0.065, 0.36, 4, 10), top, [s * 0.24, hip + 0.4, 0.14], [seated ? -0.9 : -0.15, 0, s * 0.14]);
+      m(new THREE.CapsuleGeometry(0.065, 0.36, 4 * f, fine ? 10 : 6), top, [s * 0.24, hip + 0.4, 0.14], [seated ? -0.9 : -0.15, 0, s * 0.14]);
       if (seated) {
-        m(new THREE.CapsuleGeometry(0.09, 0.32, 4, 10), leg, [s * 0.11, hip, 0.22], [Math.PI / 2, 0, 0]);
-        m(new THREE.CapsuleGeometry(0.08, 0.36, 4, 10), leg, [s * 0.11, hip - 0.3, 0.42]);
+        m(new THREE.CapsuleGeometry(0.09, 0.32, 4 * f, fine ? 10 : 6), leg, [s * 0.11, hip, 0.22], [Math.PI / 2, 0, 0]);
+        m(new THREE.CapsuleGeometry(0.08, 0.36, 4 * f, fine ? 10 : 6), leg, [s * 0.11, hip - 0.3, 0.42]);
       } else m(new THREE.CapsuleGeometry(0.09, 0.66, 4, 10), leg, [s * 0.11, 0.48, 0]);
     }
     g.position.set(...at);
@@ -161,10 +193,53 @@ export class Kit extends THREE.Group {
 
   tree(at: At, size = 1, color = 0x2f9b6a): void {
     const [x, y, z] = at;
-    this.rod(0.16 * size, 1.9 * size, this.paints.matte(0x6b4a3a), [x, y + 0.95 * size, z], undefined, 0.11 * size, 10);
-    const crown = new THREE.IcosahedronGeometry(1.25 * size, 3);
-    crown.scale(1, 1.25, 1);
-    this.put(crown, this.paints.matte(color, 0.9), [x, y + 3.1 * size, z]);
+    const bark = this.paints.matte(0x6b4a3a);
+    this.rod(0.17 * size, 2.3 * size, bark, [x, y + 1.15 * size, z], undefined, 0.09 * size, 10);
+    for (const s of [-1, 1]) this.rod(0.07 * size, 1.1 * size, bark, [x + s * 0.32 * size, y + 2.2 * size, z], [0, 0, -s * 0.6], 0.04 * size, 8);
+    const light = new THREE.Color(color).lerp(new THREE.Color(0xc6dc6a), 0.22).getHex();
+    const shade = new THREE.Color(color).lerp(new THREE.Color(0x1d3b26), 0.25).getHex();
+    for (let i = 0; i < 13; i++) {
+      const a = i * 2.4 + x;
+      const out = 1.12 * Math.sin(((i + 1.2) / 14) * Math.PI) * size;
+      const r = (0.62 + ((i * 7) % 5) * 0.07) * size;
+      const tone = i < 4 ? shade : i % 3 === 0 ? light : color;
+      this.put(new THREE.IcosahedronGeometry(r, 2), this.paints.matte(tone, 0.95), [x + Math.cos(a) * out, y + (2.25 + i * 0.165) * size, z + Math.sin(a) * out], [i, i * 2, 0]);
+    }
+  }
+
+  /** A bed of clipped shrubs with a few flowers, `w` wide. */
+  shrubs(w: number, at: At, d = 1, flower = 0xffffff): void {
+    const [x, y, z] = at;
+    const n = Math.max(2, Math.round(w / 0.62));
+    for (let i = 0; i < n; i++) {
+      const px = x - w / 2 + ((i + 0.5) * w) / n;
+      for (const row of [0, 1]) {
+        const r = 0.36 + ((i * 5 + row * 3) % 4) * 0.045;
+        const pz = z + (row ? 0.28 : -0.25) * d;
+        this.put(new THREE.IcosahedronGeometry(r, 1), this.paints.matte([0x3f6f36, 0x4d8440, 0x6a9c4a][(i + row) % 3], 1), [px, y + (row ? 0.16 : 0.34), pz], [i, row, i]);
+        if (row && i % 2 === 0) for (let f = 0; f < 3; f++) this.put(new THREE.IcosahedronGeometry(0.06, 0), this.paints.matte(flower), [px + (f - 1) * 0.16, y + 0.16 + r * 0.8, pz + r * 0.55]);
+      }
+    }
+  }
+
+  car(color: number, at: At, facing = 0): void {
+    const g = new Kit(this.paints);
+    const body = this.paints.matte(color, 0.3);
+    const dark = this.paints.matte(CHARCOAL, 0.35);
+    g.soft(1.8, 0.62, 4.3, body, [0, 0.62, 0], undefined, 0.2);
+    g.soft(1.56, 0.6, 2.3, dark, [0, 1.12, -0.15], undefined, 0.24);
+    g.soft(1.5, 0.08, 1.7, body, [0, 1.42, -0.15], undefined, 0.04);
+    for (const s of [-1, 1]) {
+      for (const z of [-1.35, 1.35]) {
+        g.rod(0.34, 0.22, dark, [s * 0.83, 0.34, z], [0, 0, Math.PI / 2]);
+        g.rod(0.19, 0.24, this.paints.steel, [s * 0.83, 0.34, z], [0, 0, Math.PI / 2]);
+      }
+      g.soft(0.38, 0.14, 0.08, this.paints.lamp(0xfff6e0, 0.6, 2.4), [s * 0.6, 0.7, 2.13], undefined, 0.03);
+      g.soft(0.38, 0.12, 0.08, this.paints.lamp(0xe2352b, 0.5, 1.8), [s * 0.6, 0.74, -2.13], undefined, 0.03);
+    }
+    g.position.set(...at);
+    g.rotation.y = facing;
+    this.add(g);
   }
 
   /** Replace every still part with one merged mesh per material. */
@@ -227,6 +302,61 @@ export function lettering(text: string, size: number, depth: number): THREE.Buff
   all.translate(-x / 2, 0, 0);
   all.scale(size, size, size);
   return all;
+}
+
+export type Grain = 'stone' | 'paving' | 'planks' | 'grass' | 'asphalt';
+const grains = new Map<Grain, THREE.CanvasTexture>();
+
+/** Small repeating surface drawings. They are near white, so the material's own colour does the tinting. */
+function grain(kind: Grain): THREE.CanvasTexture {
+  const known = grains.get(kind);
+  if (known) return known;
+  const n = 256;
+  const t = drawing(n, n, (g) => {
+    let seed = 5;
+    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    g.fillStyle = '#f2f2f2';
+    g.fillRect(0, 0, n, n);
+    const fleck = (count: number, w: number, h: number, strength: number) => {
+      for (let i = 0; i < count; i++) {
+        g.fillStyle = `rgb(${rnd() > 0.5 ? '255 255 255' : '40 40 50'} / ${rnd() * strength})`;
+        g.fillRect(rnd() * n, rnd() * n, w * (0.5 + rnd()), h * (0.5 + rnd()));
+      }
+    };
+    if (kind === 'stone') {
+      // Two courses of large panels, staggered
+      fleck(6000, 1.2, 1, 0.07);
+      g.fillStyle = 'rgb(40 40 50 / 0.05)';
+      g.fillRect(0, 0, n, n / 2);
+      g.fillStyle = 'rgb(40 40 50 / 0.5)';
+      for (const y of [0, n / 2]) g.fillRect(0, y, n, 2);
+      g.fillRect(n * 0.25, 0, 2, n / 2);
+      g.fillRect(n * 0.75, n / 2, 2, n / 2);
+    } else if (kind === 'paving') {
+      for (let r = 0; r < 4; r++)
+        for (let c = 0; c < 4; c++) {
+          g.fillStyle = `rgb(40 40 60 / ${0.02 + rnd() * 0.07})`;
+          g.fillRect(c * 64, r * 64, 64, 64);
+        }
+      fleck(1500, 2, 2, 0.12);
+      g.fillStyle = 'rgb(40 40 60 / 0.28)';
+      for (let i = 0; i < 4; i++) {
+        g.fillRect(0, i * 64, n, 1.5);
+        g.fillRect(i * 64, 0, 1.5, n);
+      }
+    } else if (kind === 'planks') {
+      for (let i = 0; i < 8; i++) {
+        g.fillStyle = `rgb(70 30 10 / ${rnd() * 0.28})`;
+        g.fillRect(0, i * 32, n, 32);
+      }
+      fleck(500, 60, 1, 0.16);
+      g.fillStyle = 'rgb(40 20 10 / 0.75)';
+      for (let i = 0; i < 8; i++) g.fillRect(0, i * 32, n, 2);
+    } else fleck(kind === 'grass' ? 5200 : 4200, 2, kind === 'grass' ? 5 : 2, kind === 'grass' ? 0.3 : 0.22);
+  });
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  grains.set(kind, t);
+  return t;
 }
 
 /** Draws onto a canvas and hands it back as a texture. */

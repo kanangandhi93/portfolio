@@ -179,6 +179,16 @@
         }
       </ul>
     }
+    @if (project.details) {
+      <dl class="details">
+        @for (d of project.details; track d.label) {
+          <div>
+            <dt>{{ d.label }}</dt>
+            <dd>{{ d.text }}</dd>
+          </div>
+        }
+      </dl>
+    }
     <p class="more">
       @for (link of project.links; track link.href) {
         <a [href]="link.href" [attr.target]="link.external ? '_blank' : null" [attr.rel]="link.external ? 'noopener noreferrer' : null">{{ link.label }}</a>
